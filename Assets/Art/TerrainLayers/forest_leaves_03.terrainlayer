@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1953259897 &8574412962073106934
+TerrainLayer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: forest_leaves_03
+  m_DiffuseTexture: {fileID: 2800000, guid: 394b36f4811fd7e4d8bd68adc89769e6, type: 3}
+  m_NormalMapTexture: {fileID: 2800000, guid: 29bc554c3ebc559439722529360863cf, type: 3}
+  m_MaskMapTexture: {fileID: 2800000, guid: 22d18003166e0244fbd463a28f1552ea, type: 3}
+  m_TileSize: {x: 3.2, y: 3.2}
+  m_TileOffset: {x: 0, y: 0}
+  m_Specular: {r: 0, g: 0, b: 0, a: 0}
+  m_Metallic: 0
+  m_Smoothness: 0
+  m_NormalScale: 1.3
+  m_DiffuseRemapMin: {x: 0, y: 0, z: 0, w: 0}
+  m_DiffuseRemapMax: {x: 0.837, y: 0.75600004, z: 0.62100005, w: 1.0125}
+  m_MaskMapRemapMin: {x: 0, y: 0, z: 0, w: 0}
+  m_MaskMapRemapMax: {x: 0, y: 1, z: 1, w: 0.35}
+  m_SmoothnessSource: 1

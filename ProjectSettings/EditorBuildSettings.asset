@@ -6,7 +6,19 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Scenes/Boot.unity
+    guid: 07ce30d91a26ab34596a53e5bc148541
+  - enabled: 1
+    path: Assets/Scenes/Transit.unity
+    guid: a4479c56b90b69943a27ea237b1c60e7
+  - enabled: 1
+    path: Assets/Scenes/Woodland.unity
+    guid: 0ffd74426dc76bf45a8858f976a1fda0
+  - enabled: 1
+    path: Assets/Scenes/Hall.unity
+    guid: bfb0e386fe862c447990e83e115b8c83
+  - enabled: 1
+    path: Assets/Scenes/HospitalRoom.unity
+    guid: e41f34346aa4ab6478cc5a1e223c854a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
