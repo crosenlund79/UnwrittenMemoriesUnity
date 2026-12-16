@@ -45,6 +45,7 @@ namespace UnwrittenMemories.EditorTools
             a.forceToMono = !music && !prepared; a.loadInBackground = music;       // prepared clips already have the channels and level they need
             s.compressionFormat = AudioCompressionFormat.Vorbis; s.quality = .75f;
             s.loadType = music ? AudioClipLoadType.Streaming : bed || size > 900000 ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
+            if (assetPath.Contains("/Staging/")) s.loadType = AudioClipLoadType.DecompressOnLoad;   // AudioPrep reads the samples
             a.defaultSampleSettings = s;
         }
     }

@@ -41,7 +41,10 @@ namespace UnwrittenMemories.EditorTools
             td.SetAlphamaps(0, 0, a); td.SetDetailResolution(16, 16); var g = Terrain.CreateTerrainGameObject(td); g.name = "Ground"; GameObjectUtility.SetStaticEditorFlags(g, 0); g.transform.SetParent(parent, false); g.transform.localPosition = new Vector3(-Size / 2, lo, -Size / 2); var ter = g.GetComponent<Terrain>(); string mp = "Assets/Art/Materials/Custom/terrain.mat"; var mat = AssetDatabase.LoadAssetAtPath<Material>(mp); if (!mat) { mat = new Material(Shader.Find("HDRP/TerrainLit")); AssetDatabase.CreateAsset(mat, mp); } mat.EnableKeyword("_TERRAIN_BLEND_HEIGHT"); mat.SetFloat("_EnableHeightBlend", 1); mat.SetFloat("_HeightTransition", .35f); ter.materialTemplate = mat; ter.heightmapPixelError = 3; ter.basemapDistance = 160; ter.drawInstanced = true; ter.shadowCastingMode = ShadowCastingMode.TwoSided; var s2 = g.AddComponent<Surface>(); s2.kind = SurfaceKind.Forest; s2.pebblesBelow = .42f; return ter;
         }
         /// distance from the worn path: porch steps down to the pier
-        public static float Path(float x, float z) { if (z > -1.5f || z < -25) return 99; float px = -2.4f + 1.5f * Mathf.Sin(z * .16f) + (z + 1.5f) * -.14f; return Mathf.Abs(x - px); }
+        /// A further worn path for scenes that reuse this ground (the U001 forest); null for the woodland itself.
+        public static System.Func<float, float, float> ExtraPath;
+        public static float Path(float x, float z) => Mathf.Min(PierPath(x, z), ExtraPath?.Invoke(x, z) ?? 99);
+        static float PierPath(float x, float z) { if (z > -1.5f || z < -25) return 99; float px = -2.4f + 1.5f * Mathf.Sin(z * .16f) + (z + 1.5f) * -.14f; return Mathf.Abs(x - px); }
 
         // ---- prefabs
         static GameObject Prefab(string name, string model, int child, float cull, bool shadows, float radius = 0, float yoff = 0)

@@ -10,7 +10,10 @@ Design notes only. None of these is implemented. A memory may turn out to be gen
 | M004 | 5224 | Burn Room | Fire, smoke, muffled screaming, and a covered figure. |
 | M005 | 6012 | The Drowning | Rising water, confined spaces, submersion. |
 | M006 | 6017 | Sound Room | A near pitch-black maze found by ear: whispers, children crying and laughing, and a cheerful clown: "Beep beep, Claire!" |
-| M007 | none yet | Sleep Paralysis | An unfamiliar bedroom. She cannot move. Something unseen comes closer. |
+| M007 | 4713 | Sleep Paralysis | An unfamiliar bedroom. She cannot move. Something unseen comes closer. |
+| M008 | 4712 | The Carnival | Lights outside a window; a balloon; something behind her. |
+| M009 | 4714 | The Walking Cane | A cane, and everyone running for the doors. |
+| M010 | 4715 | The Forest | A day in the woods that ends too soon; a mirror in a shed. |
 
-M007 has no door on purpose: it can begin anywhere she lies down.
-Doors 4712 to 4715 are reserved. 4711 leads to the abandoned hospital room.
+U001 built each of these as a standalone experiment (`Assets/Scripts/Core/Experiments.cs`); they are not yet memories in the story.
+4711 leads to the abandoned hospital room.

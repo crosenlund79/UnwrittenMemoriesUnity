@@ -14,7 +14,7 @@ namespace UnwrittenMemories.EditorTools
         public static void Build()
         {
             Begin("Hall"); var r = Group("Hall"); Shell(r); Doors(r); South(r); Lobby(r); East(r); Lights(r); SoundScape(r); Acoustics(r);
-            var pc = Player(V(0, .02f, 1.2f), 0); var env = Root_(EnvironmentId.Hall, "Hall of Memories", pc, V(0, .02f, 1.2f), 0); env.entries = new[] { Stage.Point("from 4711", V(-.7f, .02f, 4.7f), env.transform, 90) };
+            var pc = Player(V(0, .02f, 1.2f), 0); var env = Root_(EnvironmentId.Hall, "Hall of Memories", pc, V(0, .02f, 1.2f), 0); var entries = new System.Collections.Generic.List<Transform> { Stage.Point("from 4711", V(-.7f, .02f, 4.7f), env.transform, 90) }; foreach (var (at, into, n) in ways) entries.Add(Stage.Point("from " + n, at + into * .8f + V(0, .02f, 0), env.transform, Quaternion.LookRotation(into).eulerAngles.y)); env.entries = entries.ToArray();
             env.thoughts = new[] { new EnvironmentRoot.Objective { cue = "vo_claire_not_cabin", subtitle = "Wait... this isn't my cabin.", delay = 2.2f } }; Ward.Apply(Ward.Air("Hall air", 34, -1.3f, 3.6f, .1f, new Color(.80f, .88f, .84f))); Bake.Probes(V(8, 1.7f, 12), V(32, 4.6f, 29), r, .5f); End();
         }
         // how far the east corridor has closed in by x
@@ -39,11 +39,14 @@ namespace UnwrittenMemories.EditorTools
         }
         static Geo.Damage Floor(Ward.Leak[] leaks, float general) => p => { float mid = Mathf.Exp(-Mathf.Pow((p.z > 18 && p.x < 4 ? p.x * .5f : p.x > 4 ? p.z - 22 : p.x) / .7f, 2)), n = Mathf.PerlinNoise(p.x * .8f + 5, p.z * .8f), paint = general * (.3f + .6f * mid) * (.4f + n), damp = .15f + .3f * (1 - mid) * n; foreach (var l in leaks) { float k = Mathf.SmoothStep(1, 0, new Vector2(p.x - l.at.x, p.z - l.at.z).magnitude / l.r); paint = Mathf.Max(paint, k * l.paint * .8f); damp = Mathf.Max(damp, k * l.damp); } return new Color(Mathf.Clamp01(paint), Mathf.Clamp01(damp), .3f, 1); };
 
+        static readonly System.Collections.Generic.List<(Vector3 at, Vector3 into, string n)> ways = new();
         static void Doors(Transform r)
         {
             var g = Group("Doorways", r); Door Lock(Door d) { d.locked = true; return d; } var d1 = Ward.DoorSet(g, V(-1.5f, 0, 4.7f), Vector3.right, "4711"); d1.travels = true; d1.destination = EnvironmentId.HospitalRoom;
-            Lock(Ward.DoorSet(g, V(-1.5f, 0, 9.2f), Vector3.right, "4713")); Lock(Ward.DoorSet(g, V(-1.5f, 0, 14f), Vector3.right, "4715")); Lock(Ward.DoorSet(g, V(1.5f, 0, 4.7f), Vector3.left, "4712")); Lock(Ward.DoorSet(g, V(1.5f, 0, 9.2f), Vector3.left, "4714")); Lock(Ward.DoorSet(g, V(1.5f, 0, 14.2f), Vector3.left, "4716")); Lock(Ward.DoorSet(g, V(-4, 0, 22), Vector3.right, "4718"));
-            Lock(Ward.DoorSet(g, V(8.5f, 0, EastZ(8.5f, 1)), Vector3.back, "5213")); Lock(Ward.DoorSet(g, V(14.5f, 0, EastZ(14.5f, 1)), Vector3.back, "5224")); Lock(Ward.DoorSet(g, V(10.5f, 0, EastZ(10.5f, -1)), Vector3.forward, "6012")); Lock(Ward.DoorSet(g, V(17.5f, 0, EastZ(17.5f, -1)), Vector3.forward, "6017"));
+            // U001: every numbered door opens on its experiment (see Experiments.All)
+            ways.Clear(); ways.AddRange(new (Vector3, Vector3, string)[] { (V(-1.5f, 0, 9.2f), Vector3.right, "4713"), (V(-1.5f, 0, 14f), Vector3.right, "4715"), (V(1.5f, 0, 4.7f), Vector3.left, "4712"), (V(1.5f, 0, 9.2f), Vector3.left, "4714"), (V(1.5f, 0, 14.2f), Vector3.left, "4716"), (V(-4, 0, 22), Vector3.right, "4718"),
+                (V(8.5f, 0, EastZ(8.5f, 1)), Vector3.back, "5213"), (V(14.5f, 0, EastZ(14.5f, 1)), Vector3.back, "5224"), (V(10.5f, 0, EastZ(10.5f, -1)), Vector3.forward, "6012"), (V(17.5f, 0, EastZ(17.5f, -1)), Vector3.forward, "6017") });
+            foreach (var (at, into, n) in ways) { var d = Ward.DoorSet(g, at, into, n); var e = Experiments.All.First(x => x.door == n); d.travels = true; d.destination = e.id; }
             // the door she came through: her own bathroom door, in a wall it does not belong to
             var b = new GameObject("doorway back").transform; b.SetParent(g, false); b.localPosition = V(0, 0, 0); b.localRotation = Quaternion.Euler(0, 180, 0); var bd = WoodlandBuilder.DoorAt(b, "door_flush", V(-.44f, .012f, .03f), 0, 90, false, "Bathroom door", false); bd.locked = true; bd.lockedVoice = ""; bd.lockedSubtitle = ""; var t = new Geo(); foreach (int s in new[] { -1, 1 }) t.Box("wood_trim", V(s * .505f, 1.06f, -.012f), V(.09f, 2.12f, .03f)); t.Box("wood_trim", V(0, 2.125f, -.012f), V(1.1f, .09f, .03f)); t.Box("void_black", V(0, 1.1f, .2f), V(1.4f, 2.4f, .02f)); t.Build("trim", b);
             // something is lit behind one of them

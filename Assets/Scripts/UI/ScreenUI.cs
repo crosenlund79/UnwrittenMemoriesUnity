@@ -72,9 +72,15 @@ namespace UnwrittenMemories
         void ShowShowcase()
         {
             var c = Column("Environment Showcase", "showcase", .35f); back = ShowMenu;
-            Item(c, "Woodland Cabin", () => Game.I.Go(EnvironmentId.Woodland, PlayMode.Showcase), "The lake, the forest, and the house she writes in."); Item(c, "Hall of Memories", () => Game.I.Go(EnvironmentId.Hall, PlayMode.Showcase), "Eleven numbered doors, and a map that does not agree."); Item(c, "Hospital Room", () => Game.I.Go(EnvironmentId.HospitalRoom, PlayMode.Showcase), "Wait a while."); Item(c, "Back", ShowMenu).style.marginTop = 24;
+            Item(c, "Woodland Cabin", () => Game.I.Go(EnvironmentId.Woodland, PlayMode.Showcase), "The lake, the forest, and the house she writes in."); Item(c, "Hall of Memories", () => Game.I.Go(EnvironmentId.Hall, PlayMode.Showcase), "Eleven numbered doors, and a map that does not agree."); Item(c, "Hospital Room", () => Game.I.Go(EnvironmentId.HospitalRoom, PlayMode.Showcase), "Wait a while."); Item(c, "Horror Experiments", ShowExperiments, "Ten proofs of concept, each on its own.").style.marginTop = 10; Item(c, "Back", ShowMenu).style.marginTop = 24;
         }
-        void ShowPause() { Time.timeScale = 0; paused = true; Cursor_(true); dot.style.display = DisplayStyle.None; var c = Column("Paused", "pause", .62f); back = Resume; Item(c, "Continue", Resume); Item(c, "Settings", () => ShowSettings(ShowPause)); Item(c, "Main Menu", () => Game.I.Go(EnvironmentId.Woodland, PlayMode.Menu)); Item(c, "Quit", () => Game.I.Quit()); }
+        void ShowExperiments()
+        {
+            var c = Column("Horror Experiments", "experiments", .5f); back = ShowShowcase; c.style.top = Length.Percent(7); c.style.width = 1500; var grid = new VisualElement(); grid.style.flexDirection = FlexDirection.Row; grid.style.flexWrap = Wrap.Wrap; c.Add(grid); Label first = null;
+            foreach (var e in Experiments.All) { var cell = new VisualElement(); cell.style.width = 700; cell.style.marginRight = 30; grid.Add(cell); var id = e.id; var b = Item(cell, $"{e.number:00}  {e.title}", () => Game.I.Go(id, PlayMode.Showcase), $"Door {e.door}. {e.note}"); b.style.fontSize = 27; first ??= b; }
+            Item(c, "Back", ShowShowcase).style.marginTop = 14; first?.schedule.Execute(() => first.Focus()).ExecuteLater(50);
+        }
+        void ShowPause() { Time.timeScale = 0; paused = true; Cursor_(true); dot.style.display = DisplayStyle.None; var c = Column("Paused", "pause", .62f); back = Resume; Item(c, "Continue", Resume); if (Game.I.Environment && Game.IsExperiment(Game.I.Environment.id)) { Item(c, "Restart experiment", () => Game.I.Restart()); Item(c, "Return to the Hall", () => Game.I.ReturnToHall()); } Item(c, "Settings", () => ShowSettings(ShowPause)); Item(c, "Main Menu", () => Game.I.Go(EnvironmentId.Woodland, PlayMode.Menu)); Item(c, "Quit", () => Game.I.Quit()); }
         void Resume() => ShowGame();
 
         void ShowSettings(Action ret)

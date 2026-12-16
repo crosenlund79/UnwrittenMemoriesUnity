@@ -7,7 +7,7 @@ namespace UnwrittenMemories
     public class EnvironmentRoot : MonoBehaviour
     {
         public EnvironmentId id;
-        public string displayName;
+        public string displayName; [Tooltip("Hall door number this environment is entered by, for Return to the Hall.")] public string door;
         public PlayerController player;
         public Transform spawn; [Tooltip("Named arrivals, e.g. the door one came back through.")] public Transform[] entries = System.Array.Empty<Transform>();
         public MenuShot menuShot;

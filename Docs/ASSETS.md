@@ -8,6 +8,9 @@ Everything here is free to use commercially in Unity. Nothing was purchased.
 | Made for this project | Everything in `Assets/Art/Kit`, `Assets/Art/Models/Conifers`, `Assets/Art/Meshes`, custom textures | Project-owned | Built by `Tools/blender` and `Tools/*.py`. The conifers are rebuilt from Poly Haven's `fir_tree_01` and fir saplings. The mirror figure uses the head of `marble_bust_01`. |
 | HorrorHospital (Godot) | `Assets/Audio/Legacy`, and `Derived` clips cut from it | Project-owned | See the open question below. Per-file source in `audio_catalogue.csv`. |
 | ElevenLabs | `Assets/Audio/Generated` | Commercial use granted to output made on a paid plan | Made on the project's existing account. No extra credits were bought. AI-generated: declare it on the Steam content survey. |
+| HorrorHospital (Godot), U001 | `Assets/Art/Models/Mannequins` (male, female, child mannequins, cane) | Project-owned | Modelled procedurally in Blender for the Godot project. Converted from glb to FBX by `Tools/blender/convert_mannequins.py` (hierarchy kept, decimated). |
+| ElevenLabs, U001 | `Assets/Audio/Generated/U001` (183 takes) | As ElevenLabs above | Prompts, voices and credits per file in `Docs/audio_u001_manifest.csv`. Claire's voice `zwXJekcXXhKWo2NhxDc5`; the clown is the premade voice "Callum". |
+| Made for this project, U001 | Spiders, the burn blanket, the dust, the mattress, all generated at run time in code | Project-owned | `Assets/Scripts/Horror`. |
 | [Steam Audio 4.8.1](https://github.com/ValveSoftware/steam-audio) | `Assets/Plugins/SteamAudio` | Apache 2.0 | Unmodified. |
 | EB Garamond | Font | SIL OFL 1.1 | Licence text beside the font. |
 | Special Elite, Astigmatic | Font | Apache 2.0 | |

@@ -16,7 +16,7 @@ namespace UnwrittenMemories.EditorTools
             {
                 var f = raw.Trim().Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries); if (f.Length < 7) continue; float F(int i) => float.Parse(f[i], System.Globalization.CultureInfo.InvariantCulture);
                 var g = new GameObject("shot") { hideFlags = HideFlags.HideAndDontSave }; var c = g.AddComponent<Camera>(); var d = g.AddComponent<HDAdditionalCameraData>(); d.antialiasing = HDAdditionalCameraData.AntialiasingMode.TemporalAntialiasing; d.TAAQuality = HDAdditionalCameraData.TAAQualityLevel.High; d.taaSharpenStrength = .45f; d.dithering = true; d.hasPersistentHistory = true;
-                c.nearClipPlane = .05f; c.farClipPlane = 900; c.fieldOfView = f.Length > 7 ? F(7) : 60; c.targetTexture = rt; g.transform.position = new Vector3(F(1), F(2), F(3)); g.transform.rotation = Quaternion.LookRotation(new Vector3(F(4), F(5), F(6)) - g.transform.position);
+                c.nearClipPlane = .05f; c.farClipPlane = 900; c.cullingMask &= ~(1 << 31); /* as the player sees: reflection-only figures stay in the mirror */ c.fieldOfView = f.Length > 7 ? F(7) : 60; c.targetTexture = rt; g.transform.position = new Vector3(F(1), F(2), F(3)); g.transform.rotation = Quaternion.LookRotation(new Vector3(F(4), F(5), F(6)) - g.transform.position);
                 for (int pass = 0; pass < 6; pass++)
                 {
                     for (int i = 0; i < frames; i++) { c.Render(); await Task.Delay(12); }

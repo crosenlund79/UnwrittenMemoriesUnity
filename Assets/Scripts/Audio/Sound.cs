@@ -18,7 +18,13 @@ namespace UnwrittenMemories
 
         void Awake() { I = this; NewRoot(); }
         void NewRoot() { root = new GameObject("Voices").transform; root.SetParent(transform, false); }
-        float Group(SoundGroup g) { var d = GraphicsOptions.I ? GraphicsOptions.I.Data : null; if (d == null) return 1; return d.master * (g == SoundGroup.Music ? d.music : g == SoundGroup.Voice ? d.voice : d.effects); }
+        float Group(SoundGroup g) { var d = GraphicsOptions.I ? GraphicsOptions.I.Data : null; float k = duck[(int)g]; if (d == null) return k; return k * d.master * (g == SoundGroup.Music ? d.music : g == SoundGroup.Voice ? d.voice : d.effects); }
+        readonly float[] duck = { 1, 1, 1, 1 }, duckGoal = { 1, 1, 1, 1 }, duckRate = { 1, 1, 1, 1 }; AudioLowPassFilter muffle; float muffleGoal = 22000, muffleRate = 1e5f;
+        /// Takes a whole group of sounds down (or back up) over a time. Zero seconds is a cut: the sudden disappearance of the air.
+        public void Duck(SoundGroup g, float level, float seconds) { duckGoal[(int)g] = level; duckRate[(int)g] = seconds <= 0 ? 1e6f : 1 / seconds; }
+        /// Low-passes everything the listener hears: water over the ears, pressure, fainting. 22000 Hz is open.
+        public void Muffle(float cutoff, float seconds) { muffleGoal = cutoff; muffleRate = Mathf.Abs((muffle ? muffle.cutoffFrequency : 22000) - cutoff) / Mathf.Max(.01f, seconds); }
+        public float Length(string cue) { var c = Game.I.Bank.Find(cue); return c != null && c.clips.Length > 0 && c.clips[0] ? c.clips[0].length : 0; }
 
         Voice Make(Cue c)
         {
@@ -43,10 +49,10 @@ namespace UnwrittenMemories
             c = new AnimationCurve(k); for (int i = 0; i < k.Length; i++) c.SmoothTangents(i, 0); return curves[key] = c;
         }
 
-        public AudioSource Play(string cue, Vector3 at, float volume = 1, float delay = 0)
+        public AudioSource Play(string cue, Vector3 at, float volume = 1, float delay = 0, float pitch = 1)
         {
             var c = Game.I.Bank.Find(cue); var clip = c?.Pick(); if (!clip) return null; int n = 0; foreach (var x in voices) if (x.src && x.src.isPlaying && x.cue == c) n++; if (n >= c.limit) return null;
-            var v = Make(c); if (v == null) return null; v.src.transform.position = at; v.src.clip = clip; v.src.loop = false; v.src.pitch = c.pitch + Random.Range(-c.pitchJitter, c.pitchJitter);
+            var v = Make(c); if (v == null) return null; v.src.transform.position = at; v.src.clip = clip; v.src.loop = false; v.src.pitch = (c.pitch + Random.Range(-c.pitchJitter, c.pitchJitter)) * pitch;
             v.vol = c.volume * volume * (1 - Random.Range(0, c.volumeJitter)); v.src.volume = v.vol * Group(c.group) * world; if (v.steam) v.steam.enabled = true; v.started = Time.unscaledTime + delay; if (delay > 0) v.src.PlayDelayed(delay); else v.src.Play(); return v.src;
         }
 
@@ -79,6 +85,7 @@ namespace UnwrittenMemories
         {
             if (talking != null) { StopCoroutine(talking); talking = null; Game.I.UI.Subtitle(null); }
             foreach (var l in loops) l.Source = null; voices.Clear(); loops.Clear(); Retire(root.gameObject); NewRoot();
+            for (int i = 0; i < 4; i++) { duckGoal[i] = 1; duckRate[i] = .5f; } muffleGoal = 22000; muffleRate = 1e5f;
         }
 
         void Update()
@@ -95,6 +102,10 @@ namespace UnwrittenMemories
                 l.gain = Mathf.MoveTowards(l.gain, l.goal, l.rate * dt); if (l.goal <= 0 && l.gain <= 0) { Retire(l.Source.gameObject); l.Source = null; loops.RemoveAt(i); continue; }
                 if (l.Follow) l.Source.transform.position = l.Follow.position; l.Source.volume = l.baseVolume * l.Volume * l.gain * l.gain * Group(l.cue.group) * world;
             }
+            for (int i = 0; i < 4; i++) duck[i] = Mathf.MoveTowards(duck[i], duckGoal[i], duckRate[i] * dt);
+            var lis = Camera.main ? Camera.main.GetComponent<AudioListener>() : null;
+            if (lis && (!muffle || muffle.gameObject != lis.gameObject)) { muffle = lis.GetComponent<AudioLowPassFilter>(); if (!muffle) muffle = lis.gameObject.AddComponent<AudioLowPassFilter>(); muffle.cutoffFrequency = 22000; muffle.lowpassResonanceQ = 1; }
+            if (muffle) { muffle.cutoffFrequency = Mathf.MoveTowards(muffle.cutoffFrequency, muffleGoal, muffleRate * dt); muffle.enabled = muffle.cutoffFrequency < 21000; }
             AudioListener.pause = paused;
         }
     }

@@ -20,5 +20,35 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/HospitalRoom.unity
     guid: e41f34346aa4ab6478cc5a1e223c854a
+  - enabled: 1
+    path: Assets/Scenes/E01_Sink.unity
+    guid: cf58f93ebbe07fb4dab11b53b6ae8faa
+  - enabled: 1
+    path: Assets/Scenes/E02_Carnival.unity
+    guid: bae15c427b4afd74492cccf9ee75aad5
+  - enabled: 1
+    path: Assets/Scenes/E03_BurnWard.unity
+    guid: 0ef0cf61b7de792438267cb40dd43dc1
+  - enabled: 1
+    path: Assets/Scenes/E04_Cane.unity
+    guid: e3bdfe58f8f6d2440afad538b264d068
+  - enabled: 1
+    path: Assets/Scenes/E05_MannequinMaze.unity
+    guid: 572cfe82425ea594d9eab4ca48644052
+  - enabled: 1
+    path: Assets/Scenes/E06_Balancing.unity
+    guid: 86816730ed4c9e34ab930664f1938708
+  - enabled: 1
+    path: Assets/Scenes/E07_Drowning.unity
+    guid: 4d9ac9f220cde2f418399e58c35e1654
+  - enabled: 1
+    path: Assets/Scenes/E08_SoundMaze.unity
+    guid: 2990bd197986cee429971c4c5922f1f7
+  - enabled: 1
+    path: Assets/Scenes/E09_SleepParalysis.unity
+    guid: 7aa27401676fc6e48b17aefe4e1e1757
+  - enabled: 1
+    path: Assets/Scenes/E10_Forest.unity
+    guid: 8a63f111bce8f2144bd9cd052a42768a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

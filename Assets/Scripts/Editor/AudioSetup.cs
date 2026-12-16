@@ -8,13 +8,13 @@ using UnityEngine;
 namespace UnwrittenMemories.EditorTools
 {
     /// The sound bank, Steam Audio's settings and each scene's acoustic geometry. Volumes are the mix: clips are already level-matched.
-    public static class AudioSetup
+    public static partial class AudioSetup
     {
         static List<Cue> cues; const string G = "Assets/Audio/Generated/", D = "Assets/Audio/Derived/", L = "Assets/Audio/Legacy/";
         static Cue Add(string name, string files, float volume, bool world, float min, float max, SoundGroup group, float pitchJitter = .04f, float pitch = 1, bool reflect = false, int limit = 4, bool occlude = true)
         {
             var clips = new List<AudioClip>();
-            foreach (var f in files.Split(' ')) { int cut = f.LastIndexOf('/'); string dir = f.Substring(0, cut), pat = f.Substring(cut + 1); foreach (var p in System.IO.Directory.GetFiles(dir, pat + ".ogg").OrderBy(x => x)) { var c = AssetDatabase.LoadAssetAtPath<AudioClip>(p.Replace('\\', '/')); if (c) clips.Add(c); } }
+            foreach (var f in files.Split(' ')) { int cut = f.LastIndexOf('/'); string dir = f.Substring(0, cut), pat = f.Substring(cut + 1); foreach (var p in System.IO.Directory.GetFiles(dir, pat + ".ogg").Concat(System.IO.Directory.GetFiles(dir, pat + ".wav")).OrderBy(x => x)) { var c = AssetDatabase.LoadAssetAtPath<AudioClip>(p.Replace('\\', '/')); if (c) clips.Add(c); } }
             if (clips.Count == 0) Debug.LogWarning("cue without a recording: " + name);
             var q = new Cue { name = name, clips = clips.ToArray(), group = group, volume = volume, volumeJitter = group == SoundGroup.Effects ? .12f : 0, pitch = pitch, pitchJitter = pitchJitter, min = min, max = max, world = world, occlude = occlude, reflect = reflect, limit = limit }; cues.Add(q); return q;
         }
@@ -45,6 +45,7 @@ namespace UnwrittenMemories.EditorTools
             // music
             Add("music_menu", L + "Music/mus_ward_2", .34f, false, 1, 10, SoundGroup.Music, 0); Add("music_intro", L + "Music/mus_ward_1", .26f, false, 1, 10, SoundGroup.Music, 0);
 
+            U001();
             var bank = Asset<SoundBank>("Assets/Resources/SoundBank.asset"); bank.cues = cues; EditorUtility.SetDirty(bank); Engine(); AssetDatabase.SaveAssets(); Debug.Log($"sound bank: {cues.Count} cues, {cues.Sum(c => c.clips.Length)} clips");
         }
         internal static T Asset<T>(string path) where T : ScriptableObject { System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path)); var a = AssetDatabase.LoadAssetAtPath<T>(path); if (!a) { a = ScriptableObject.CreateInstance<T>(); AssetDatabase.CreateAsset(a, path); } return a; }

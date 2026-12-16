@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: M007
   m_EditorClassIdentifier: Assembly-CSharp::UnwrittenMemories.MemoryDefinition
   id: M007
-  doorNumber: 
+  doorNumber: 4713
   title: Sleep Paralysis
   sceneName: 
   designNote: 

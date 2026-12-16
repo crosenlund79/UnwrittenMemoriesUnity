@@ -14,7 +14,8 @@ namespace UnwrittenMemories
         public EnvironmentRoot Environment { get; set; }
         public ScreenUI UI { get; private set; }
         public SoundBank Bank { get; private set; }
-        public static readonly string[] SceneNames = { "Woodland", "Hall", "HospitalRoom" };
+        public static readonly string[] SceneNames = { "Woodland", "Hall", "HospitalRoom", "E01_Sink", "E02_Carnival", "E03_BurnWard", "E04_Cane", "E05_MannequinMaze", "E06_Balancing", "E07_Drowning", "E08_SoundMaze", "E09_SleepParalysis", "E10_Forest" };
+        public static bool IsExperiment(EnvironmentId id) => (int)id >= (int)EnvironmentId.Sink;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics() { I = null; }
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -30,7 +31,7 @@ namespace UnwrittenMemories
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.playModeStateChanged -= Leaving; UnityEditor.EditorApplication.playModeStateChanged += Leaving;
 #endif
-            gameObject.AddComponent<GraphicsOptions>(); gameObject.AddComponent<Sound>(); UI = gameObject.AddComponent<ScreenUI>(); gameObject.AddComponent<PerformanceOverlay>();
+            gameObject.AddComponent<GraphicsOptions>(); gameObject.AddComponent<Sound>(); gameObject.AddComponent<Perception>(); UI = gameObject.AddComponent<ScreenUI>(); gameObject.AddComponent<PerformanceOverlay>();
         }
 
         IEnumerator Start()
@@ -45,7 +46,7 @@ namespace UnwrittenMemories
         {
             Busy = true; Time.timeScale = 1; UI.CloseAll(); if (PlayerController.I) PlayerController.I.Locked = true;
             Sound.I.FadeWorld(0, .9f); yield return UI.Fade(1, .9f);
-            Sound.I.StopAll();                                                    // every voice ends before its scene does
+            Sound.I.StopAll(); Perception.I.Clear();                              // every voice ends before its scene does, and every disturbance with it
             yield return new WaitForSecondsRealtime(.35f); yield return SceneManager.LoadSceneAsync("Transit", LoadSceneMode.Single); // releases the old geometry and acoustic scene
             yield return null; yield return Resources.UnloadUnusedAssets(); System.GC.Collect();
             Mode = mode; State.environment = id; if (mode == PlayMode.Story) State.Save();
@@ -57,6 +58,11 @@ namespace UnwrittenMemories
             Busy = false; Sound.I.FadeWorld(1, 2.2f); if (Environment) Environment.Enter(mode, entry);
             yield return UI.Fade(0, 1.6f);
         }
+
+        /// Replays the current environment from a fresh load, so every encounter starts from its authored state.
+        public void Restart() { if (Environment) Go(Environment.id, Mode == PlayMode.Menu ? PlayMode.Showcase : Mode); }
+        /// Back to the Hall of Memories, in front of the door this experiment belongs to.
+        public void ReturnToHall() { string door = Environment ? Environment.door : null; Go(EnvironmentId.Hall, Mode == PlayMode.Story ? PlayMode.Story : PlayMode.Showcase, string.IsNullOrEmpty(door) ? null : "from " + door); }
 
         static bool QuietFirst() { if (!Application.isEditor) { AudioListener.volume = 0; Sound.Drain(); } return true; }
 #if UNITY_EDITOR
