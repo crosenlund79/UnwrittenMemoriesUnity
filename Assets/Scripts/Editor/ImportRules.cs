@@ -42,7 +42,9 @@ namespace UnwrittenMemories.EditorTools
             var a = (AudioImporter)assetImporter; var s = a.defaultSampleSettings; long size = new System.IO.FileInfo(assetPath).Length;
             string n = System.IO.Path.GetFileName(assetPath).ToLowerInvariant();
             bool music = assetPath.Contains("/Music/"), prepared = !assetPath.Contains("/Legacy/"), bed = n.StartsWith("bed_") || n.Contains("_loop");
-            a.forceToMono = !music && !prepared; a.loadInBackground = music;       // prepared clips already have the channels and level they need
+            // lake_lap_loop is a stereo take played as a positioned Steam Audio source: keep it mono like the other world sounds
+            bool spatialStereo = n == "lake_lap_loop.ogg";
+            a.forceToMono = !music && (!prepared || spatialStereo); a.loadInBackground = music;      // prepared clips already have the channels and level they need
             s.compressionFormat = AudioCompressionFormat.Vorbis; s.quality = .75f;
             s.loadType = music ? AudioClipLoadType.Streaming : bed || size > 900000 ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
             if (assetPath.Contains("/Staging/")) s.loadType = AudioClipLoadType.DecompressOnLoad;   // AudioPrep reads the samples
