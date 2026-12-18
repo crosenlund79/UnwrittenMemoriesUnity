@@ -15,5 +15,17 @@ Design notes only. None of these is implemented. A memory may turn out to be gen
 | M009 | 4714 | The Walking Cane | A cane, and everyone running for the doors. |
 | M010 | 4715 | The Forest | A day in the woods that ends too soon; a mirror in a shed. |
 
-U001 built each of these as a standalone experiment (`Assets/Scripts/Core/Experiments.cs`); they are not yet memories in the story.
+U001 built each of these as a standalone experiment (`Assets/Scripts/Core/Experiments.cs`).
 4711 leads to the abandoned hospital room.
+
+## In the story (U002)
+In Story mode the Hall's doors lead to the author's drafts (`Chapter.Door`); the showcase still reaches every experiment as before. Plan: `Docs/STORY.md`.
+
+| Door | Story mode | Chapter |
+|---|---|---|
+| 4711 | Hospital room: an alternative opening | One |
+| 4712 | **Sunday** (E12), her birthday, drafts A and B. Replaces the Carnival on this door in the story | One |
+| 4713 | Sleep paralysis: "not decided" | One |
+| 4715 | Forest: "start again" | One |
+| 5224 | Burn ward: opens after the typewriter; "It said I would come here" | Two |
+| others | Unwritten (locked; "Not yet") | Two to Four |

@@ -9,9 +9,12 @@ namespace UnwrittenMemories.EditorTools
     /// world sounds mono, trimmed and peak-matched with room for the reverb tail; loops seamless; voice level-matched. Safe to re-run.
     public static class AudioPrep
     {
-        const string Raw = "Tools/audio_raw/u001", Stage = "Assets/Audio/Staging", Out = "Assets/Audio/Generated/U001";
+        const string Stage = "Assets/Audio/Staging";
         [MenuItem("Unwritten Memories/Audio/Prepare U001 takes")]
-        public static string Run()
+        public static string Run() => Run("Tools/audio_raw/u001", "Assets/Audio/Generated/U001");
+        [MenuItem("Unwritten Memories/Audio/Prepare U002 takes")]
+        public static string RunU002() => Run("Tools/audio_raw/u002", "Assets/Audio/Generated/U002");
+        public static string Run(string Raw, string Out)
         {
             if (!Directory.Exists(Raw)) return "no takes in " + Raw; Directory.CreateDirectory(Stage); Directory.CreateDirectory(Out); int n = 0, skipped = 0;
             var todo = Directory.GetFiles(Raw, "*.mp3").Select(Path.GetFileNameWithoutExtension).Where(x => !File.Exists($"{Out}/{x}.wav")).ToList(); skipped = Directory.GetFiles(Raw, "*.mp3").Length - todo.Count;

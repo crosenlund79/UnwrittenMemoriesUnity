@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f46f5765b36bd3a40a1aea6556756f07, type: 3}
+  m_Name: StoryKit
+  m_EditorClassIdentifier: Assembly-CSharp::UnwrittenMemories.StoryKit
+  page: {fileID: 919132149155446097, guid: e8ad4cb852947294cb0a4528621638e7, type: 3}
+  typed: {fileID: 2100000, guid: 53cad71045cbee7429e21d2d8e824d75, type: 2}
+  notes: {fileID: 2100000, guid: 1f045a2f31ab35644a46f227bff05a72, type: 2}
+  signBlank: {fileID: 2100000, guid: 2249d5bb5533e5a45aaffa6fbfd6435c, type: 2}
+  photos:
+  - {fileID: 2100000, guid: 1d063deb52e556e43a349e558035cdf4, type: 2}
+  - {fileID: 2100000, guid: 0557b4ca6b49ec9428c3d81a4609213d, type: 2}
+  - {fileID: 2100000, guid: 3db7d6ede9e40fe469b8f2994431bb2f, type: 2}

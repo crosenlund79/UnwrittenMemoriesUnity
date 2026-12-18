@@ -14,7 +14,7 @@ namespace UnwrittenMemories
         public EnvironmentRoot Environment { get; set; }
         public ScreenUI UI { get; private set; }
         public SoundBank Bank { get; private set; }
-        public static readonly string[] SceneNames = { "Woodland", "Hall", "HospitalRoom", "E01_Sink", "E02_Carnival", "E03_BurnWard", "E04_Cane", "E05_MannequinMaze", "E06_Balancing", "E07_Drowning", "E08_SoundMaze", "E09_SleepParalysis", "E10_Forest", "E11_ShadowLab" };
+        public static readonly string[] SceneNames = { "Woodland", "Hall", "HospitalRoom", "E01_Sink", "E02_Carnival", "E03_BurnWard", "E04_Cane", "E05_MannequinMaze", "E06_Balancing", "E07_Drowning", "E08_SoundMaze", "E09_SleepParalysis", "E10_Forest", "E11_ShadowLab", "E12_Sunday" };
         public static bool IsExperiment(EnvironmentId id) => (int)id >= (int)EnvironmentId.Sink;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics() { I = null; }
@@ -49,7 +49,7 @@ namespace UnwrittenMemories
             Sound.I.StopAll(); Perception.I.Clear();                              // every voice ends before its scene does, and every disturbance with it
             yield return new WaitForSecondsRealtime(.35f); yield return SceneManager.LoadSceneAsync("Transit", LoadSceneMode.Single); // releases the old geometry and acoustic scene
             yield return null; yield return Resources.UnloadUnusedAssets(); System.GC.Collect();
-            Mode = mode; State.environment = id; if (mode == PlayMode.Story) State.Save();
+            Mode = mode; if (mode == PlayMode.Story) { State.environment = id; State.Save(); }   // only the story remembers where she was
             var op = SceneManager.LoadSceneAsync(SceneNames[(int)id], LoadSceneMode.Single); op.allowSceneActivation = false;
             while (op.progress < .9f) yield return null;
             op.allowSceneActivation = true; while (!op.isDone) yield return null;

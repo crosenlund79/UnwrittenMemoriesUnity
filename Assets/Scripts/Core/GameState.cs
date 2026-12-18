@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace UnwrittenMemories
 {
-    public enum EnvironmentId { Woodland, Hall, HospitalRoom, Sink, Carnival, BurnWard, Cane, MannequinMaze, Balancing, Drowning, SoundMaze, SleepParalysis, Forest, ShadowLab }
+    public enum EnvironmentId { Woodland, Hall, HospitalRoom, Sink, Carnival, BurnWard, Cane, MannequinMaze, Balancing, Drowning, SoundMaze, SleepParalysis, Forest, ShadowLab, Sunday }
     public enum PlayMode { Menu, Story, Showcase }
     public enum MemoryOutcome { Unvisited, Entered, Completed, Abandoned }
 
@@ -19,6 +19,8 @@ namespace UnwrittenMemories
         public bool introSeen, hospitalEventSeen;
         public EnvironmentId environment = EnvironmentId.Woodland;
         public List<MemoryResult> memories = new();
+        // U002, the story: how far Claire has understood (Story.Stage), what she has recovered, and what has already happened once
+        public int stage; public List<string> found = new(), flags = new();
 
         public MemoryResult Memory(string id)
         {

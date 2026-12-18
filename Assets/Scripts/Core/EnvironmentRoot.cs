@@ -24,7 +24,7 @@ namespace UnwrittenMemories
         {
             if (menuShot) menuShot.gameObject.SetActive(mode == PlayMode.Menu);
             if (mode == PlayMode.Menu) { player.gameObject.SetActive(false); menuShot.Begin(); Game.I.UI.ShowMenu(); return; }
-            if (mode == PlayMode.Story && intro) { player.gameObject.SetActive(false); intro.Begin(); return; }
+            if (mode == PlayMode.Story && intro && !Game.I.State.introSeen) { player.gameObject.SetActive(false); intro.Begin(); return; }
             foreach (var e in entries) if (e && e.name == entry) spawn = e;
             Play();
             if (mode == PlayMode.Showcase) Game.I.UI.Title(displayName);

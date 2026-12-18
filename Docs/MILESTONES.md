@@ -5,7 +5,17 @@ Statuses: Proposed -> Approved -> In progress -> Delivered -> Accepted (or Rejec
 
 ## Current
 
+### U002 - The Unwritten Life
+- Branch: `milestone/u002-the-unwritten-life` (from U001, not yet merged).
+- Status: Delivered 2026-12-18 for owner playtest; not yet released.
+- Scope (owner brief): turn the experiments into one psychological horror story about Claire as a character in an unfinished novel. Five stages, from "something is wrong" to "she tries to change it". The Hall is the author's drafts and the cabin is the sanctuary. A roadmap for the whole game, with the opening chapter playable.
+- Built: Chapter One "The First Draft". Twelve fragments (typed pages, the author's notes, photographs, a card) read in a paper reader and kept in a manuscript at the cabin desk. Stages are unlocked by what she finds. Doors 4711, 4712, 4713 and 4715 are written; door 5224 opens after the chapter. A new quiet memory, E12 Sunday (door 4712; draft A and draft B; a garden that ends in white paper). The cabin changes as the story moves on. The typewriter climax and chapter card. Continue and New Game in the main menu. Plan: `Docs/STORY.md`.
+- Out of scope: Chapters Two to Four (planned only), new combat, inventory or puzzles.
+- ElevenLabs: 2,364 credits used (57 takes). Total since U001 11,294 of the 15,000 authorised.
+- Build required: yes (Win64).
+
 ### U001 - Horror Experiments
+- Superseded as the active milestone by U002; U002 keeps all of it.
 - Branch: `milestone/u001-horror-experiments` (from U000, tag `u000`).
 - Status: Delivered 2026-12-16 (pre-release `u001`); owner to confirm acceptance.
 - Scope expansion 2026-12-18, Shadows of Death (owner brief): persistent near-black figures that hold to walls, ceilings and corners (Watcher, Stalker, Mimic, Intruder, Hunter); a handheld violet motion detector (Q raise, right mouse focus); encounters without combat (whisper, silence, distortion, seizure, rush, false reading, rearrangement, blackout, expulsion to the Hall); reusable via `ShadowSites` and shown in the Hall, the Woodland, the Hospital Room and a new showcase scene E11 Shadow Lab; F8 developer console. Status: built 2026-12-18, awaiting owner playtest; not yet released.

@@ -45,7 +45,7 @@ namespace UnwrittenMemories.EditorTools
             // music
             Add("music_menu", L + "Music/mus_ward_2", .34f, false, 1, 10, SoundGroup.Music, 0); Add("music_intro", L + "Music/mus_ward_1", .26f, false, 1, 10, SoundGroup.Music, 0);
 
-            U001(); Shadows();
+            U001(); Shadows(); U002();
             var bank = Asset<SoundBank>("Assets/Resources/SoundBank.asset"); bank.cues = cues; EditorUtility.SetDirty(bank); Engine(); AssetDatabase.SaveAssets(); Debug.Log($"sound bank: {cues.Count} cues, {cues.Sum(c => c.clips.Length)} clips");
         }
         internal static T Asset<T>(string path) where T : ScriptableObject { System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path)); var a = AssetDatabase.LoadAssetAtPath<T>(path); if (!a) { a = ScriptableObject.CreateInstance<T>(); AssetDatabase.CreateAsset(a, path); } return a; }

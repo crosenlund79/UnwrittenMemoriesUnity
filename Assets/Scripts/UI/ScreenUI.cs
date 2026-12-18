@@ -9,7 +9,7 @@ using UnityEngine.UIElements;
 namespace UnwrittenMemories
 {
     /// The whole interface, built in code: quiet type on the left, nothing over the picture that does not need to be there.
-    public class ScreenUI : MonoBehaviour
+    public partial class ScreenUI : MonoBehaviour
     {
         VisualElement root, fade, page, shade, skipBar, skip; Label subtitle, prompt, title, perf; VisualElement dot; Font serif, type; bool paused; string screen = ""; Coroutine titling; Action back;
         static readonly Color Ink = new(.86f, .84f, .78f), Dim = new(.86f, .84f, .78f, .55f);
@@ -47,7 +47,7 @@ namespace UnwrittenMemories
         void Cursor_(bool free) { UnityEngine.Cursor.lockState = free ? CursorLockMode.None : CursorLockMode.Locked; UnityEngine.Cursor.visible = free; }
         public void ShowGame() { CloseAll(); Cursor_(false); dot.style.display = DisplayStyle.Flex; }
         public void ShowCinema() { CloseAll(); Cursor_(false); dot.style.display = DisplayStyle.None; }
-        public void CloseAll() { if (page == null) return; page.Clear(); Backdrop(0); paused = false; Time.timeScale = 1; screen = ""; dot.style.display = DisplayStyle.None; prompt.style.opacity = 0; title.style.opacity = 0; Skip(0, false); back = null; }
+        public void CloseAll() { if (page == null) return; page.Clear(); paperClose = null; paperTurn = null; Backdrop(0); paused = false; Time.timeScale = 1; screen = ""; dot.style.display = DisplayStyle.None; prompt.style.opacity = 0; title.style.opacity = 0; Skip(0, false); back = null; }
         void Backdrop(float a) => shade.style.backgroundColor = new Color(.012f, .014f, .014f, a);
 
         // ---- pages
@@ -66,13 +66,14 @@ namespace UnwrittenMemories
         }
         public void ShowMenu()
         {
-            CloseAll(); Cursor_(true); var c = Column("Unwritten Memories", "menu", .0f); var f = Item(c, "New Game", () => { Game.I.State.introSeen = false; Game.I.Go(EnvironmentId.Woodland, PlayMode.Story); });
+            CloseAll(); Cursor_(true); var c = Column("Unwritten Memories", "menu", .0f); Label f = null; if (Story.CanContinue) f = Item(c, "Continue", () => { var at = Game.I.State.environment; Game.I.Go(at == EnvironmentId.Woodland || at == EnvironmentId.Hall ? at : EnvironmentId.Hall, PlayMode.Story, at == EnvironmentId.Woodland ? "bathroom" : null); }, $"{Chapter.Title}, {Chapter.Subtitle}   ·   {Story.Found} of {Chapter.Count} recovered");
+            var ng = Item(c, "New Game", () => { Story.Begin(); Game.I.Go(EnvironmentId.Woodland, PlayMode.Story); }); f ??= ng;
             Item(c, "Environment Showcase", ShowShowcase); Item(c, "Settings", () => ShowSettings(ShowMenu)); Item(c, "Quit", () => Game.I.Quit()); f.schedule.Execute(() => f.Focus()).ExecuteLater(50);
         }
         void ShowShowcase()
         {
             var c = Column("Environment Showcase", "showcase", .35f); back = ShowMenu;
-            Item(c, "Woodland Cabin", () => Game.I.Go(EnvironmentId.Woodland, PlayMode.Showcase), "The lake, the forest, and the house she writes in."); Item(c, "Hall of Memories", () => Game.I.Go(EnvironmentId.Hall, PlayMode.Showcase), "Eleven numbered doors, and a map that does not agree."); Item(c, "Hospital Room", () => Game.I.Go(EnvironmentId.HospitalRoom, PlayMode.Showcase), "Wait a while."); Item(c, "Horror Experiments", ShowExperiments, "Ten proofs of concept, each on its own.").style.marginTop = 10; Item(c, "Shadows of Death", () => Game.I.Go(EnvironmentId.ShadowLab, PlayMode.Showcase), "A laboratory for what holds to the walls. Q for the detector, F8 for the controls."); Item(c, "Back", ShowMenu).style.marginTop = 24;
+            Item(c, "Woodland Cabin", () => Game.I.Go(EnvironmentId.Woodland, PlayMode.Showcase), "The lake, the forest, and the house she writes in."); Item(c, "Hall of Memories", () => Game.I.Go(EnvironmentId.Hall, PlayMode.Showcase), "Eleven numbered doors, and a map that does not agree."); Item(c, "Hospital Room", () => Game.I.Go(EnvironmentId.HospitalRoom, PlayMode.Showcase), "Wait a while."); Item(c, "Horror Experiments", ShowExperiments, "Ten proofs of concept, each on its own.").style.marginTop = 10; Item(c, "Shadows of Death", () => Game.I.Go(EnvironmentId.ShadowLab, PlayMode.Showcase), "A laboratory for what holds to the walls. Q for the detector, F8 for the controls."); Item(c, "Sunday", () => Game.I.Go(EnvironmentId.Sunday, PlayMode.Showcase), "U002. A birthday in the garden, and where the garden stops. Each visit is another draft."); Item(c, "Back", ShowMenu).style.marginTop = 24;
         }
         void ShowExperiments()
         {
@@ -106,7 +107,7 @@ namespace UnwrittenMemories
 
         void Update()
         {
-            if (Game.I.Busy || root == null) return; bool esc = Keyboard.current?.escapeKey.wasPressedThisFrame == true || Gamepad.current?.startButton.wasPressedThisFrame == true; if (!esc) return;
+            if (Game.I.Busy || root == null) return; if (PaperInput()) return; bool esc = Keyboard.current?.escapeKey.wasPressedThisFrame == true || Gamepad.current?.startButton.wasPressedThisFrame == true; if (!esc) return;
             if (back != null) { var b = back; b(); } else if (screen == "" && PlayerController.I && !PlayerController.I.Locked) ShowPause();
         }
         void OnApplicationFocus(bool f) { if (!f && !Application.isEditor && screen == "" && PlayerController.I && !PlayerController.I.Locked && !Game.I.Busy) ShowPause(); }
