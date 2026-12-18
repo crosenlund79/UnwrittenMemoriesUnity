@@ -25,7 +25,7 @@ namespace UnwrittenMemories.EditorTools
             GraphicsSettings.defaultRenderPipeline = assets[2];
             QualityLevels(assets);
             PlayerSettings.companyName = "Unwritten Memories"; PlayerSettings.productName = "Unwritten Memories";
-            PlayerSettings.colorSpace = ColorSpace.Linear; PlayerSettings.bundleVersion = "0.0.0-U000";
+            PlayerSettings.colorSpace = ColorSpace.Linear; PlayerSettings.bundleVersion = "0.2.0-U002";
             PlayerSettings.enableFrameTimingStats = true; PlayerSettings.runInBackground = true;
             PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow; PlayerSettings.defaultIsNativeResolution = true;
             PlayerSettings.SetGraphicsAPIs(BuildTarget.StandaloneWindows64, new[] { GraphicsDeviceType.Direct3D12 });
