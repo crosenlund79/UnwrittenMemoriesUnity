@@ -50,5 +50,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/E10_Forest.unity
     guid: 8a63f111bce8f2144bd9cd052a42768a
+  - enabled: 1
+    path: Assets/Scenes/E11_ShadowLab.unity
+    guid: b140ad5def7168543816553d95606837
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

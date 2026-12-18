@@ -32,7 +32,7 @@ namespace UnwrittenMemories
 
         public void Play()
         {
-            player.gameObject.SetActive(true); player.Place(spawn); player.Locked = false; Game.I.UI.ShowGame(); onPlay?.Invoke();
+            player.gameObject.SetActive(true); player.Place(spawn); player.Locked = false; Game.I.UI.ShowGame(); onPlay?.Invoke(); ShadowHaunt.Inhabit(this);
             if (Game.I.Mode == PlayMode.Story) foreach (var t in thoughts) StartCoroutine(Say(t));
         }
         System.Collections.IEnumerator Say(Objective t) { yield return new WaitForSeconds(t.delay); Sound.I.Speak(t.cue, t.subtitle); }

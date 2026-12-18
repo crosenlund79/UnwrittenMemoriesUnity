@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 462228bbb95ea2a4da047ad845a91b42, type: 3}
+  m_Name: ShadowKit
+  m_EditorClassIdentifier: Assembly-CSharp::UnwrittenMemories.ShadowKit
+  bodies:
+  - {fileID: 315007560581787704, guid: 1421c149bb740ae4bb5bfd40d43e2450, type: 3}
+  - {fileID: 1892405981058413385, guid: 6d2c2d65605adee4f8928738dfb6653f, type: 3}
+  - {fileID: 7722071148813751489, guid: 1946fe6f17ff1424592a44f540973ec8, type: 3}
+  grain: {fileID: 2100000, guid: 00933d3e218675c42b43568e46ecbf43, type: 2}
+  soot: {fileID: 2100000, guid: 5915f3547e56b65448985e801a90df5c, type: 2}
+  footprints: {fileID: 2100000, guid: c578e2436abbcea4196c642896f8562f, type: 2}
+  skin: {fileID: 2100000, guid: 072198847136b7e46b7573545ae79e29, type: 2}
+  deviceBody: {fileID: 2100000, guid: 5ddc5e2e125606d4c93cf97eaf7927c7, type: 2}
+  deviceRubber: {fileID: 2100000, guid: aaeaa5a9c2758d1479ced6414450aa9f, type: 2}
+  deviceMetal: {fileID: 2100000, guid: 737afe7f12074154aac12347dc8a1051, type: 2}
+  deviceScreen: {fileID: 2100000, guid: 98109409a341778429b8bd868e9ec328, type: 2}
+  deviceLed: {fileID: 2100000, guid: 43b280eea09f6294da7ca2429006c010, type: 2}
+  deviceGlass: {fileID: 2100000, guid: 799c41dded30db14aa7d4062d158dbf2, type: 2}

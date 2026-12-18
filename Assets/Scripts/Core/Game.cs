@@ -14,7 +14,7 @@ namespace UnwrittenMemories
         public EnvironmentRoot Environment { get; set; }
         public ScreenUI UI { get; private set; }
         public SoundBank Bank { get; private set; }
-        public static readonly string[] SceneNames = { "Woodland", "Hall", "HospitalRoom", "E01_Sink", "E02_Carnival", "E03_BurnWard", "E04_Cane", "E05_MannequinMaze", "E06_Balancing", "E07_Drowning", "E08_SoundMaze", "E09_SleepParalysis", "E10_Forest" };
+        public static readonly string[] SceneNames = { "Woodland", "Hall", "HospitalRoom", "E01_Sink", "E02_Carnival", "E03_BurnWard", "E04_Cane", "E05_MannequinMaze", "E06_Balancing", "E07_Drowning", "E08_SoundMaze", "E09_SleepParalysis", "E10_Forest", "E11_ShadowLab" };
         public static bool IsExperiment(EnvironmentId id) => (int)id >= (int)EnvironmentId.Sink;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics() { I = null; }

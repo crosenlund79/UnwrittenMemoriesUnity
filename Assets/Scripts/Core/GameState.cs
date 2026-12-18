@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace UnwrittenMemories
 {
-    public enum EnvironmentId { Woodland, Hall, HospitalRoom, Sink, Carnival, BurnWard, Cane, MannequinMaze, Balancing, Drowning, SoundMaze, SleepParalysis, Forest }
+    public enum EnvironmentId { Woodland, Hall, HospitalRoom, Sink, Carnival, BurnWard, Cane, MannequinMaze, Balancing, Drowning, SoundMaze, SleepParalysis, Forest, ShadowLab }
     public enum PlayMode { Menu, Story, Showcase }
     public enum MemoryOutcome { Unvisited, Entered, Completed, Abandoned }
 

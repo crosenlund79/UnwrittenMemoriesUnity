@@ -72,7 +72,7 @@ namespace UnwrittenMemories
         void ShowShowcase()
         {
             var c = Column("Environment Showcase", "showcase", .35f); back = ShowMenu;
-            Item(c, "Woodland Cabin", () => Game.I.Go(EnvironmentId.Woodland, PlayMode.Showcase), "The lake, the forest, and the house she writes in."); Item(c, "Hall of Memories", () => Game.I.Go(EnvironmentId.Hall, PlayMode.Showcase), "Eleven numbered doors, and a map that does not agree."); Item(c, "Hospital Room", () => Game.I.Go(EnvironmentId.HospitalRoom, PlayMode.Showcase), "Wait a while."); Item(c, "Horror Experiments", ShowExperiments, "Ten proofs of concept, each on its own.").style.marginTop = 10; Item(c, "Back", ShowMenu).style.marginTop = 24;
+            Item(c, "Woodland Cabin", () => Game.I.Go(EnvironmentId.Woodland, PlayMode.Showcase), "The lake, the forest, and the house she writes in."); Item(c, "Hall of Memories", () => Game.I.Go(EnvironmentId.Hall, PlayMode.Showcase), "Eleven numbered doors, and a map that does not agree."); Item(c, "Hospital Room", () => Game.I.Go(EnvironmentId.HospitalRoom, PlayMode.Showcase), "Wait a while."); Item(c, "Horror Experiments", ShowExperiments, "Ten proofs of concept, each on its own.").style.marginTop = 10; Item(c, "Shadows of Death", () => Game.I.Go(EnvironmentId.ShadowLab, PlayMode.Showcase), "A laboratory for what holds to the walls. Q for the detector, F8 for the controls."); Item(c, "Back", ShowMenu).style.marginTop = 24;
         }
         void ShowExperiments()
         {

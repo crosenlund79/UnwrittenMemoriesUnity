@@ -8,9 +8,10 @@ Statuses: Proposed -> Approved -> In progress -> Delivered -> Accepted (or Rejec
 ### U001 - Horror Experiments
 - Branch: `milestone/u001-horror-experiments` (from U000, tag `u000`).
 - Status: Delivered 2026-12-16 (pre-release `u001`); owner to confirm acceptance.
+- Scope expansion 2026-12-18, Shadows of Death (owner brief): persistent near-black figures that hold to walls, ceilings and corners (Watcher, Stalker, Mimic, Intruder, Hunter); a handheld violet motion detector (Q raise, right mouse focus); encounters without combat (whisper, silence, distortion, seizure, rush, false reading, rearrangement, blackout, expulsion to the Hall); reusable via `ShadowSites` and shown in the Hall, the Woodland, the Hospital Room and a new showcase scene E11 Shadow Lab; F8 developer console. Status: built 2026-12-18, awaiting owner playtest; not yet released.
 - Scope: ten separate horror experiments, each its own scene, reached from the Environment Showcase and from the Hall's numbered doors: Sink (4718), Carnival (4712), Burn Ward (5224), Walking Cane (4714), Mannequin Maze (5213), Balancing Act (4716), Drowning (6012), Sound Maze (6017), Sleep Paralysis (4713), Forest (4715). Restart and return to the Hall from the pause menu.
 - Out of scope: puzzles, inventory, stress, narrative links between experiments, progression.
-- ElevenLabs budget: 15,000 credits. Used: 6,939.
+- ElevenLabs budget: 15,000 credits. Used: 8,930 (6,939 before the Shadows of Death expansion).
 - Build required: yes (Win64), GitHub release.
 - Notes: the forest experiment reuses the U000 woodland without an APV bake (its probe volume lives in the shared woodland root); the mannequin dust is CPU-instanced meshes plus local volumetric fog rather than VFX Graph (no package change).
 
