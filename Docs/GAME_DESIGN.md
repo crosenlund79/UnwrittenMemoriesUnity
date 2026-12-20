@@ -1,6 +1,6 @@
 # Unwritten Memories — Game Design Document
 
-**Revision:** 1.2 — 20 December 2026  
+**Revision:** 1.3 — 20 December 2026  
 **Project:** UnwrittenMemoriesUnity (Unity, Windows x64)  
 **Status:** New creative direction; implementation milestones require owner approval.  
 **Audience:** Chris / FrogBox Games, Claude and other development collaborators. **FULL STORY SPOILERS.**
@@ -49,7 +49,7 @@ A fictional isolated property in the Stabbursdalen area of northern Norway, in t
 ### Forest
 The forest should be considerably denser than U000 while remaining traversable. Trees should almost always be close, with irregular spacing, undergrowth and occluding trunks rather than tree-grid corridors. Nearby routes allow exploration of the shoreline, woods and outbuildings. The forest is both a place to investigate and a source of dread; the cabin remains a recognizable anchor.
 
-Farther from the cabin, fog gradually thickens and visibility decreases. If Claire continues walking away (particularly holding W), gently bias her direction until she naturally finds herself walking back toward the cabin. It should evoke being lost in a supernatural forest, never an obvious invisible wall, abrupt teleport, camera snap, or control error. Respect active player input, use continuous subtle steering only when appropriate, and release the effect as the player returns. The practical balance between free exploration and the supernatural loop must be playtested.
+Farther from the cabin, fog gradually thickens until it conceals the property and surrounding landmarks. Never steer, rotate, teleport or otherwise take control of Claire or her camera. Instead, when Claire has gone far enough, conceal the original cabin and relocate the same property ahead of her within the fog. The first identifiable thing in the distance is a light, gradually revealing the familiar cabin. Preserve the same household, clocks, doors, objects, progress and logical property; no duplicate cabin. If she turns away and deliberately continues into the fog, repeat the phenomenon. On the third deliberate refusal to approach the returned cabin, Claire remarks that it is strange she keeps coming back to it. On the fifth refusal, original surface-like shadows emerge from the ground, seize Claire and drag her beneath the snow, ending the run (game over; checkpoint/retry behavior to be tuned). Do not spoil the fact that she is already dead. Returning to the cabin ends the active cycle; reset rules and thresholds should be tuned for a fair, readable experience. No old shadow detector or humanoid models.
 
 ## 4. Visual direction (Established)
 
@@ -62,6 +62,8 @@ Farther from the cabin, fog gradually thickens and visibility decreases. If Clai
 - Claire has no visible first-person body, reaching hands, or ordinary mirrored reflection. No visible humanoid meshes for the family. Their movements are represented by sound, interaction and physical traces.
 - The opening/loading/menu view starts much closer to the cabin, with the cabin itself recognizable in the dark snowy woods and a restrained short move toward it on New Game rather than a distant establishing flight. No hospital silhouette.
 - Completely remove the scanning/beeping device (old purple detector), including its model, UI, pings, input bindings, tutorials and gameplay dependencies. Do not use the U001 shadow creatures or their animated humanoid geometry. Reference the atmospheric idea of agonized wall shadows from the film Ghost, not its specific visuals or assets; create original silhouettes and audio.
+
+Claire emits an extremely faint, soft, very short-range personal illumination (an initial tuning range around 0.8–1.2 m is proposed) to help locate nearby switches, handles and props without a flashlight or visible beam. This belongs only to her perceived reality. Preserve near-black distance and existing darkness.
 
 **Proposed:** use restrained depth-of-field/distant haze to obscure distant forms if it improves perception without making navigation or accessibility worse. Darkness must be reviewed in a playable build; expose sensible brightness and graphics settings without erasing the intended aesthetic.
 
@@ -97,6 +99,9 @@ Mix everyday autonomous behavior with authored narrative sequences. Script impor
 Steam Audio and spatial emitters should make the location, distance, occlusion and movement of each family member credible. Hear footsteps from above, from the room next door or from stairs; differentiate Claire, Daniel and Emily's apparent footsteps or other traces. Doors and walls muffle sound. Escalating footsteps upstairs can be particularly unsettling.
 
 Most substantial dialogue is delivered while Claire is within plausible listening distance, but optional talk can happen elsewhere. Never broadcast every line globally or make the family follow Claire unnaturally just to deliver dialogue. If speech is not intended to be understood, play muffled indistinct conversation rather than fully intelligible words; subtitles show e.g. [Distant conversation], not the private content. Subtitle every intelligible line, including Claire's, and caption important nonverbal sounds where appropriate. Emily's muffled memory replies are a specific authored exception: subtitles may convey the words Daniel believes he heard when that is narratively intended. Otherwise use a neutral caption such as [Indistinct reply] and preserve the uncertainty. Ensure central plot revelations remain discoverable if the player misses an optional conversation (revisit, alternative clue, or another believable conversation).
+
+### Musical identity (Established goal; composition proposed)
+Create an original recognizable musical theme for the game. A sparse, melancholic piano motif, distant cello and restrained ambience are proposed to communicate family loss and longing as well as dread. Use sparingly: a menu cue and occasional variations or fragments in gameplay should leave room for silence and spatial family audio. Do not copy existing compositions.
 
 ## 7. Two realities and shared objects (Established)
 
@@ -140,6 +145,8 @@ Mirrors do not reflect Claire or behave like normal mirrors. They act as impossi
 
 Use the unsettling view mismatch to reinforce the two realities. Keep the majority of mirror moments quiet; make the special encounters rare enough to matter. Render alternate camera views economically and only when needed. Do not revive expensive always-active real-time mirrors or accidentally render Claire's body.
 
+The mirror's exterior view must be live, not a photograph or fixed video plane: perspective responds to Claire's viewpoint and actual trees, fog and aurora move in the view at the intended nighttime exposure. Render selectively according to visibility and graphics settings.
+
 ### Shadows (Established)
 These are primarily black, surface-bound silhouettes roaming on walls, ceilings, tree trunks or snow, accompanied by agonized moaning and spatial movement. They stay near edges and retreat into deep shadows. They should feel like something wrong with a surface or its lighting rather than literal black 3D people running around. Never reuse the previous conspicuously humanoid shadow models. No motion detector.
 
@@ -179,7 +186,7 @@ Suggested systems, not mandatory class names:
 - **Manifestation director:** capacity, intensity, event eligibility, reactions and persistent consequences.
 - **Audio dialogue service:** per-speaker spatial origin, distance/occlusion, priority/interrupts, subtitle audibility, avoiding redundant chatter and voices from unloaded objects.
 
-Prefer a single continuous compact property over memory scenes and portal transitions. Load only what is needed; avoid constant mirror rendering, costly hidden effects, repeated per-frame searches and unintended audio emitters. Save and restore narrative progress, meaningful object state and family schedule coherently. Keep New Game / Continue, basic input and interaction prompts, subtitles and meaningful graphics settings including a conservative Performance mode for laptop playtesting. Keep developer tools out of normal play; testing aids may be opt-in.
+Prefer a single continuous compact property over memory scenes and portal transitions. Load only what is needed; avoid constant mirror rendering, costly hidden effects, repeated per-frame searches and unintended audio emitters. Save and restore narrative progress, meaningful object state and family schedule coherently. Keep New Game / Continue, basic input and interaction prompts, subtitles and meaningful graphics settings including a conservative Performance mode for laptop playtesting. Keep developer tools out of normal play. An opt-in cheat/debug menu enabled in Settings must show the current in-game time/date and story stage, allow advancing or setting time, pausing time, advancing story and triggering implemented events coherently. Optional useful diagnostics include Daniel's location/activity and the forest counter.
 
 Don't add expensive paid assets, change Unity/HDRP configuration, or consume an unapproved new voice budget simply to implement a proposal. Use existing or appropriately licensed free assets, prioritizing cohesive visuals and sound over asset quantity.
 
@@ -225,6 +232,7 @@ Before the relevant milestone, discuss with the owner:
 These questions do not block U003 environment work or the first believable family-life slice once its commission is approved. Do not invent final answers merely to fill the document.
 
 ## Revision history
+- 1.3 (2026-12-20): Replaced forest steering with fog-concealed relocation of the existing cabin and escalating refusals; added opt-in testing/cheat menu, a very faint short-range Claire-only personal light, live impossible mirror views, and an original musical theme direction. See U004_REFINEMENT.md for playtest findings.
 - 1.2 (2026-12-20): Closer cabin menu/start composition; significantly darker default atmosphere; complete detector removal; rare light-switch-triggered environmental anomalies.
 - 1.1 (2026-12-20): Both parents are already dead. Consolidated the family to one daughter, Emily; minimal intelligible dialogue, faded memory replies and Daniel's apparently normal responses. Reopened the ending and Emily's actual fate.
 - 1.0 (2026-12-20): Consolidated the owner's cabin-haunting redesign and recorded proposed roadmap, implementation guidance and unresolved story questions; supersedes U002's creative direction.
