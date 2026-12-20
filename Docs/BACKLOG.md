@@ -23,4 +23,7 @@ Findings recorded during approved work. An entry here is never permission to imp
 | 2026-12-20 | Summer foliage (ferns, grass, shrubs, moss) is unused in the winter scene but kept for flashbacks or other seasons, if the story wants them. | U003 cleanup |
 | 2026-12-20 | Unity's default DirectX 12 device filter refuses cards with under 3.6 GB of video memory, and the build has no DirectX 11 shaders. The game now says so and closes. Supporting such cards would need a filter asset or DX11 shaders (a ProjectSettings decision). | U004 smoke run |
 | 2026-12-20 | The development laptop (Quadro P520, 2 GB) can only test builds with `-force-d3d12`, about 13-29 fps on Performance and 3 on High, where its memory overflows. Measure on the RTX machine with `-um-smoke`. | U004 smoke run |
+| 2026-12-20 | ElevenLabs music generation needs a permission the project's key does not have. The theme is a local synthesis; a recorded or generated one can replace the three `theme_*` files. | U004-R1 |
+| 2026-12-20 | Towards the lake the open water is still the edge of the walk (about 40-46 m from the house, inside clear view). Further out, where the fog has closed, reaching it brings the house round like any other direction. | U004-R1 |
+| 2026-12-20 | `WrongMirror` can show any place (`place`), so other viewpoints are possible without new code. Only the forest is used. | U004-R1 |
 | 2026-12-20 | `HDRenderPipelineGlobalSettings.asset` is still rewritten by the Editor (a list emptied) and still left uncommitted. | U004 |

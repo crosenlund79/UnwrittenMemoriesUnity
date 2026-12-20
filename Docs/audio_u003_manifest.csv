@@ -272,3 +272,12 @@ end_tone_1.mp3,sfx,,eleven_text_to_sound_v2,12,False,132,"One lonely soft felt p
 menu_loop_1.mp3,sfx,,eleven_text_to_sound_v2,28,True,308,"Extremely quiet dark ambient bed for a winter horror game, low bowed metal and distant breath like wind, sparse, sorrowful, no rhythm, no melody."
 vo_e_bf_4_1.mp3,tts,rYEwTT6Fkd9hp6h3uz0H,eleven_v3,,,13,[giggles softly] Hehe! Hehehe.
 vo_e_bf_4_2.mp3,tts,rYEwTT6Fkd9hp6h3uz0H,eleven_v3,,,13,[giggles softly] Hehe! Hehehe.
+vo_c_forest_3_2.mp3,tts,zwXJekcXXhKWo2NhxDc5,eleven_v3,,,70,"[quiet, confused, breath catching] No... [pause] that's our cabin. [pause] How is that possible? [under her breath, frightened] I've been walking away from it."
+vo_c_forest_3_1.mp3,tts,zwXJekcXXhKWo2NhxDc5,eleven_v3,,,70,"[quiet, confused, breath catching] No... [pause] that's our cabin. [pause] How is that possible? [under her breath, frightened] I've been walking away from it."
+shadow_groan_1.mp3,sfx,,eleven_text_to_sound_v2,5,False,55,"A deep layered inhuman groan rising from under the ground, many low strained throats and bending timber, slow, close, no words. Close-mic, dry, no reverb, no music."
+shadow_groan_3.mp3,sfx,,eleven_text_to_sound_v2,5,False,55,"A deep layered inhuman groan rising from under the ground, many low strained throats and bending timber, slow, close, no words. Close-mic, dry, no reverb, no music."
+shadow_groan_2.mp3,sfx,,eleven_text_to_sound_v2,5,False,55,"A deep layered inhuman groan rising from under the ground, many low strained throats and bending timber, slow, close, no words. Close-mic, dry, no reverb, no music."
+shadow_seize_1.mp3,sfx,,eleven_text_to_sound_v2,3,False,33,"Something soft and heavy rushes in across snow from all sides and tightens, cloth and breath and a low choking rumble, then a dull thump. Close-mic, dry, no reverb, no music."
+snow_gust_2.mp3,sfx,,eleven_text_to_sound_v2,6,False,66,"A sudden dense gust of wind driving fine dry snow through a spruce forest at night, swelling and then dying away."
+snow_drag_1.mp3,sfx,,eleven_text_to_sound_v2,7,False,77,"A body dragged down into deep snow, heavy compressing crunches, muffled scraping that closes over and goes silent. Close-mic, dry, no reverb, no music."
+snow_gust_1.mp3,sfx,,eleven_text_to_sound_v2,6,False,66,"A sudden dense gust of wind driving fine dry snow through a spruce forest at night, swelling and then dying away."

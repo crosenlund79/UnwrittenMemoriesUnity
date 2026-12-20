@@ -7,7 +7,7 @@ namespace UnwrittenMemories
     public class Property : MonoBehaviour
     {
         public Camera menu; public Transform menuTo; public PlayerController player; public Evening evening;
-        Vector3 from; Quaternion face; LoopHandle music; float held; bool gliding;
+        Vector3 from; Quaternion face; LoopHandle music, air; float held; bool gliding;
 
         void Awake() { Game.I.Property = this; from = menu.transform.position; face = menu.transform.rotation; player.gameObject.SetActive(false); menu.gameObject.SetActive(true); }
         IEnumerator Start() { yield return null; if (!Game.I.Busy) { Enter(Game.I.Mode); StartCoroutine(Game.I.UI.Fade(0, 2)); } }   // opened directly in the Editor
@@ -16,7 +16,7 @@ namespace UnwrittenMemories
         public void Enter(PlayMode mode)
         {
             bool story = mode == PlayMode.Story; menu.gameObject.SetActive(!story); player.gameObject.SetActive(story);
-            if (story) evening.Begin(); else { player.Locked = true; evening.porch.Snap(true); music = Sound.I.Loop("menu", Vector3.zero, 6); Game.I.UI.ShowMenu(); }
+            if (story) evening.Begin(); else { player.Locked = true; evening.porch.Snap(true); music = Sound.I.Loop("theme", Vector3.zero, 2); air = Sound.I.Loop("menu", Vector3.zero, 6); Game.I.UI.ShowMenu(); }
         }
         void Update()
         {
@@ -27,7 +27,7 @@ namespace UnwrittenMemories
         public void Arrive() { if (!gliding) StartCoroutine(Glide()); }
         IEnumerator Glide()
         {
-            gliding = true; Game.I.UI.ShowCinema(); music?.Stop(6); Vector3 a = menu.transform.position; var r = menu.transform.rotation; bool fading = false; const float s = 9;
+            gliding = true; Game.I.UI.ShowCinema(); music?.Stop(7); air?.Stop(6); Vector3 a = menu.transform.position; var r = menu.transform.rotation; bool fading = false; const float s = 9;
             for (float t = 0; t < 1; t += Time.deltaTime / s)
             {
                 float e = t * t * (3 - 2 * t); menu.transform.SetPositionAndRotation(Vector3.Lerp(a, menuTo.position, e), Quaternion.Slerp(r, menuTo.rotation, e));

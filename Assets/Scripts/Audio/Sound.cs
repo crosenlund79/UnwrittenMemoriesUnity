@@ -63,6 +63,8 @@ namespace UnwrittenMemories
             Setup(v); v.src.clip = clip; v.src.loop = true; v.src.volume = 0; if (clip.loadType != AudioClipLoadType.Streaming) v.src.time = Random.Range(0, clip.length * .9f); v.src.pitch = c.pitch + Random.Range(-c.pitchJitter, c.pitchJitter); v.src.Play(); h.Source = v.src; h.baseVolume = c.volume; loops.Add(h); return h;
         }
 
+        /// The property has been moved by d: what sounds in it goes with it, what sounds near Claire stays.
+        public void Shift(Vector3 d, Vector3 claire, float near) { foreach (var v in voices) if (v.src && v.cue.world && (v.src.transform.position - claire).sqrMagnitude > near * near) v.src.transform.position += d; foreach (var l in loops) if (l.Alive && l.cue.world && !l.Follow) l.Source.transform.position += d; }
         public void FadeWorld(float to, float seconds) { worldGoal = to; worldRate = 1 / Mathf.Max(.01f, seconds); }
         /// The mixer thread may still be inside Steam Audio's spatialiser when a source stops. Its native handles are freed only after several more buffers.
         internal static void Retire(GameObject g) { foreach (var a in g.GetComponentsInChildren<AudioSource>()) a.Stop(); Destroy(g, .3f); }

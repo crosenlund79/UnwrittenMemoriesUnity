@@ -49,10 +49,16 @@ namespace UnwrittenMemories.EditorTools
             }
             g.name = name; if (col == 'b') { var q = g.transform.rotation; g.transform.rotation = Quaternion.identity; var b = Bounds(g); var bc = g.AddComponent<BoxCollider>(); bc.center = g.transform.InverseTransformPoint(b.center); var s = g.transform.lossyScale; bc.size = new Vector3(b.size.x / s.x, b.size.y / s.y, b.size.z / s.z); g.transform.rotation = q; }
             else if (col == 'm') foreach (var f in g.GetComponentsInChildren<MeshFilter>()) f.gameObject.AddComponent<MeshCollider>().sharedMesh = f.sharedMesh;
-            if (!moving) foreach (var t in g.GetComponentsInChildren<Transform>()) GameObjectUtility.SetStaticEditorFlags(t.gameObject, StaticEditorFlags.ContributeGI | StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ReflectionProbeStatic | StaticEditorFlags.BatchingStatic);
+            if (!moving) foreach (var t in g.GetComponentsInChildren<Transform>()) GameObjectUtility.SetStaticEditorFlags(t.gameObject, StaticEditorFlags.ContributeGI | StaticEditorFlags.ReflectionProbeStatic);
             foreach (var r in g.GetComponentsInChildren<MeshRenderer>()) r.receiveGI = ReceiveGI.LightProbes; return g;
         }
         public static Bounds Bounds(GameObject g) { var r = g.GetComponentsInChildren<Renderer>(); if (r.Length == 0) return new Bounds(g.transform.position, Vector3.zero); var b = r[0].bounds; foreach (var x in r) b.Encapsulate(x.bounds); return b; }
+        /// Heights of the level boards of a shelf or rack, in the given frame: every upward face that covers a fair part of the footprint.
+        public static float[] Levels(GameObject g, Transform frame)
+        {
+            var bins = new SortedDictionary<int, float>(); var b = Bounds(g); foreach (var f in g.GetComponentsInChildren<MeshFilter>()) { var m = f.sharedMesh; var v = m.vertices.Select(f.transform.TransformPoint).ToArray(); for (int s = 0; s < m.subMeshCount; s++) { var t = m.GetTriangles(s); for (int i = 0; i < t.Length; i += 3) { Vector3 n = Vector3.Cross(v[t[i + 1]] - v[t[i]], v[t[i + 2]] - v[t[i]]); float a = n.magnitude / 2; if (a < 1e-7f || n.y / (2 * a) < .93f) continue; int k = Mathf.RoundToInt((v[t[i]].y + v[t[i + 1]].y + v[t[i + 2]].y) / 3 * 100); bins.TryGetValue(k, out float o); bins[k] = o + a; } } }
+            float need = b.size.x * b.size.z * .3f; var r = new List<float>(); int last = -99; float area = 0, sum = 0; void Close() { if (area > need) r.Add(sum / area / 100 - frame.position.y); area = sum = 0; } foreach (var (k, a) in bins) { if (k - last > 3) Close(); area += a; sum += a * k; last = k; } Close(); return r.ToArray();
+        }
         public static Vector3 Top(GameObject g, float dx = 0, float dz = 0) { var b = Bounds(g); return new(b.center.x + dx, b.max.y, b.center.z + dz); }
         /// Repaint every slot whose current material name contains the key (or all when key is empty).
         public static GameObject Paint(GameObject g, string key, string mat) { var m = MaterialBuilder.Find(mat); if (!m) Debug.LogWarning("no material " + mat); foreach (var r in g.GetComponentsInChildren<Renderer>()) r.sharedMaterials = r.sharedMaterials.Select(x => key == "" || !x || x.name.Contains(key) ? m : x).ToArray(); return g; }
@@ -108,7 +114,7 @@ namespace UnwrittenMemories.EditorTools
         // ---- player, volumes
         public static PlayerController Player(Vector3 spawn, float yaw, float near = .05f)
         {
-            var g = new GameObject("Player") { layer = 2, tag = "Player" }; g.transform.position = spawn; var cc = g.AddComponent<CharacterController>(); cc.radius = .24f; cc.height = 1.76f; cc.center = Vector3.up * .88f; cc.stepOffset = .28f; cc.slopeLimit = 42; cc.skinWidth = .02f; var pc = g.AddComponent<PlayerController>(); g.AddComponent<Interactor>(); g.AddComponent<Footsteps>(); g.AddComponent<Voice>();
+            var g = new GameObject("Player") { layer = 2, tag = "Player" }; g.transform.position = spawn; var cc = g.AddComponent<CharacterController>(); cc.radius = .24f; cc.height = 1.76f; cc.center = Vector3.up * .88f; cc.stepOffset = .28f; cc.slopeLimit = 42; cc.skinWidth = .02f; var pc = g.AddComponent<PlayerController>(); g.AddComponent<Interactor>(); g.AddComponent<Footsteps>(); g.AddComponent<Voice>(); g.AddComponent<NearLight>();
             var c = Cam("Eyes", g.transform, 66, near); c.transform.localPosition = Vector3.up * 1.62f; pc.cam = c; return pc;
         }
         public static Camera Cam(string n, Transform p, float fov, float near = .05f)

@@ -78,6 +78,7 @@ c_cupboard|1|Locked. ...There's cold air coming from under it.|[wary] Locked. [p
 c_mirror|2|That's... outside. Those are the trees. ...Where am I?|[slow, bewildered] That's... outside. Those are the trees. [pause, very small] Where am I?
 c_forest_1|2|No. ...I was walking away from it.|[disoriented, breathless] No. [pause] I was walking away from it.
 c_forest_2|1|There it is again. The same light.|[hushed, resigned dread] There it is again. The same light.
+c_forest_3|2|No... that's our cabin. How is that possible? I've been walking away from it.|[quiet, confused, breath catching] No... [pause] that's our cabin. [pause] How is that possible? [under her breath, frightened] I've been walking away from it.
 c_snowman|1|Em gave him my scarf.|[small fond laugh] Em gave him my scarf.
 c_lake|1|Listen to the ice.|[hushed] Listen to the ice.
 c_stove|2|The fire's lit. ...Why can't I feel it?|[quiet] The fire's lit. [pause, uneasy] Why can't I feel it?

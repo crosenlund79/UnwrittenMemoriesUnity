@@ -24,10 +24,10 @@ namespace UnwrittenMemories
             {
                 var n = House.I.nodes[path[i]]; var e = House.I.Between(path[i - 1], path[i]);
                 if (e?.door && !e.door.open && !e.door.locked) { e.door.Set(true, transform.position, weight); yield return new WaitForSeconds(.75f); shut = e.door; shutAfter = 1.1f; if (mine != trip) yield break; }
-                Vector3 a = transform.position, d = n.at - a; float len = d.magnitude; if (len < .01f) { Node = path[i]; continue; } bool stairs = Mathf.Abs(d.y) / len > .25f; float v = speed * hurry * (stairs ? .72f : 1); d.y = 0; if (d.sqrMagnitude > .01f) Facing = d.normalized;
+                Vector3 off = House.I.Offset, a = transform.position, d = n.at - a; float len = d.magnitude; if (len < .01f) { Node = path[i]; continue; } bool stairs = Mathf.Abs(d.y) / len > .25f; float v = speed * hurry * (stairs ? .72f : 1); d.y = 0; if (d.sqrMagnitude > .01f) Facing = d.normalized;
                 for (float t = 0; t < 1; t += Time.deltaTime * v / len)
                 {
-                    transform.position = Vector3.Lerp(a, n.at, t); along += v * Time.deltaTime; if (along > (stairs ? .34f : stride)) { along = 0; Foot(stairs, n.floor); }
+                    transform.position = Vector3.Lerp(a + House.I.Offset - off, n.at, t); along += v * Time.deltaTime; if (along > (stairs ? .34f : stride)) { along = 0; Foot(stairs, n.floor); }
                     if (shut) { shutAfter -= v * Time.deltaTime; if (shutAfter <= 0) { if (shut.open) shut.Set(false, transform.position, weight); shut = null; } }
                     var p = PlayerController.I; if (p && !p.Locked && Time.time > crossedAt + 25) { Vector3 q = p.transform.position - transform.position; if (Mathf.Abs(q.y) < 1.2f && q.x * q.x + q.z * q.z < .3f) { crossedAt = Time.time; Crossed?.Invoke(); } }
                     yield return null; if (mine != trip) yield break;

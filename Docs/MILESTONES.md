@@ -5,6 +5,15 @@ Statuses: Proposed -> Approved -> In progress -> Delivered -> Accepted (or Rejec
 
 ## Current
 
+### U004 Refinement (R1)
+- Branch: `milestone/u004-refinement` (from U003/U004; not merged into `main`). Not U005: no new story.
+- Status: Delivered as pre-release `u004-r1` (version 0.3.1-U004-R1) for developer playtesting. Not creatively approved or accepted yet.
+- Scope: the 35 playtest observations in `Docs/U004_REFINEMENT.md`.
+- Forest: `World/Forest.cs`, a small state machine (Home, Ahead, Seen, Taken), tunable in the Inspector and, for distances, in the developer tools. Nothing turns or moves the player, except the fall in the final death. Beyond 66 m in closed fog the whole property (house, yard, lake, woods, family, paths, sounds, Steam Audio geometry) moves as one rigid piece to 72 m ahead of her; the ground and trees around her stay. A refusal counts only after the house has really been in view. Going indoors, or five seconds at the door, forgets the count. Continue and retry begin by the house.
+- Decided here, open to change: a weak lamp on the back wall, because the returned house must show a light from any side; 3/4/5 refusals for the line, the pressure and the death.
+- ElevenLabs: 547 credits (Claire's forest line, shadow and snow sounds). Music generation was not permitted for the key, so the theme was composed and synthesised locally with `Tools/compose_theme.py`, at no cost. Replace `theme_main_1`, `theme_broken_1` and `theme_close_1` to change it.
+- Checked: see the release notes.
+
 ### U003 + U004 - The Cabin Haunting (one commission)
 - Branch: `milestone/u003-u004-cabin-haunting` (from `design/cabin-haunting`; not merged into `main`).
 - Status: Delivered as pre-release `u004` (version 0.3.0-U004) for developer playtesting. Not creatively approved or accepted yet.

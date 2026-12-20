@@ -36,7 +36,11 @@ namespace UnwrittenMemories.EditorTools
             Fx("clock_glitch", N + "clock_glitch_*", .55f, 1.2f, 20); Fx("pass_through", N + "pass_through_*", .8f, 1.2f, 14, false); Fx("room_gone", N + "room_gone_*", .8f, 2, 24, false); Add("dread_swell", N + "dread_swell_*", .5f, false, 1, 10, SoundGroup.Effects, .02f); Add("end_tone", N + "end_tone_*", .7f, false, 1, 10, SoundGroup.Music, 0);
             Fx("house_frost", N + "house_frost_*", .6f, 2, 34, true, .07f); Fx("cabin_creak", D + "cabin_creak_*", .38f, 1.4f, 20, true, .1f); Fx("pipes", D + "pipes_*", .4f, 2, 30, true, .08f);
             // air and weather
-            Bed("winter_forest", N + "winter_forest_loop*", .62f); Bed("forest_deep", N + "forest_deep_loop*", .8f); Bed("house_night", N + "house_night_loop*", .5f); Bed("loft_air", N + "loft_loop*", .55f); Bed("garage_air", N + "garage_loop*", .5f); Bed("wind_muffled", D + "bed_wind_muffled", .36f); Add("menu", N + "menu_loop*", .5f, false, 1, 10, SoundGroup.Music, 0);
+            Bed("winter_forest", N + "winter_forest_loop*", .62f); Bed("forest_deep", N + "forest_deep_loop*", .8f); Bed("house_night", N + "house_night_loop*", .5f); Bed("loft_air", N + "loft_loop*", .55f); Bed("garage_air", N + "garage_loop*", .5f); Bed("wind_muffled", D + "bed_wind_muffled", .36f); Add("menu", N + "menu_loop*", .26f, false, 1, 10, SoundGroup.Ambience, 0);
+            // the theme: whole in the menu, remembered wrongly once in the house, and at the end of the evening. Replace a recording and nothing else changes
+            Add("theme", N + "theme_main_*", .62f, false, 1, 10, SoundGroup.Music, 0, limit: 1); Add("theme_broken", N + "theme_broken_*", .34f, false, 1, 10, SoundGroup.Music, 0, limit: 1); Add("theme_close", N + "theme_close_*", .6f, false, 1, 10, SoundGroup.Music, 0, limit: 1);
+            // what is in the trees
+            Fx("shadow_groan", N + "shadow_groan_*", .95f, 2.2f, 46, true, .07f, limit: 4); Fx("shadow_seize", N + "shadow_seize_*", 1, 2, 30, false, 0); Fx("snow_drag", N + "snow_drag_*", 1, 2, 30, false, 0); Fx("snow_gust", N + "snow_gust_*", .8f, 4, 60, false);
             Src("stove", G + "stove_fire_loop", .62f, 1.1f, 14); Src("clock", G + "clock_tick_loop", .34f, .8f, 11, 1, true); Src("clock_deep", G + "clock_tick_loop", .5f, 1, 15, .62f, true); Src("bulb_hum", N + "bulb_hum_loop*", .22f, .7f, 8); Src("draught", N + "draught_loop*", .42f, .8f, 9); Src("open_water", N + "open_water_loop*", .6f, 5, 60);
             Fx("trunk_crack", N + "trunk_crack_*", .6f, 4, 70, false, .08f); Fx("snow_fall", N + "snow_fall_*", .55f, 3, 50, false, .08f); Fx("roof_snow", N + "roof_snow_*", .7f, 2.5f, 40, false); Fx("ice_boom", N + "ice_boom_*", .9f, 14, 260, false, .06f); Fx("ice_tick", N + "ice_tick_*", .5f, 3, 40, false); Fx("branches", G + "branches_creak_*", .45f, 4, 60, false, .1f);
             // voices: Claire is close; the others are in the room
@@ -57,10 +61,11 @@ namespace UnwrittenMemories.EditorTools
         public static string Export(string scene)
         {
             string at = $"Assets/Scenes/{scene}.unity"; var sc = UnityEngine.SceneManagement.SceneManager.GetActiveScene(); if (sc.path != at) { Stage.SaveOpenScenes(); sc = EditorSceneManager.OpenScene(at); }
-            SteamAudioStaticMesh mesh = null; foreach (var r in sc.GetRootGameObjects()) if (!mesh) mesh = r.GetComponentInChildren<SteamAudioStaticMesh>(true); if (!mesh) { var g = new GameObject("Steam Audio Static Mesh"); UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(g, sc); mesh = g.AddComponent<SteamAudioStaticMesh>(); }
-            if (!mesh.asset) mesh.asset = Asset<SerializedData>($"Assets/Scenes/{scene}/{scene}_Acoustics.asset"); mesh.sceneNameWhenExported = scene; EditorUtility.SetDirty(mesh);
-            SteamAudioManager.ExportScene(sc, false); EditorUtility.SetDirty(mesh.asset); EditorSceneManager.MarkSceneDirty(sc); if (!EditorSceneManager.SaveScene(sc)) throw new System.Exception("not saved: " + at); AssetDatabase.SaveAssets();
-            var m = Object.FindFirstObjectByType<SteamAudioStaticMesh>(); return $"{scene}: acoustic mesh {(m && m.asset ? m.asset.name + " " + m.asset.data.Length + " B" : "MISSING")}, geometry {Object.FindObjectsByType<SteamAudioGeometry>(FindObjectsSortMode.None).Length}";
+// the house can be moved (see Forest), so its acoustic boxes are a dynamic object, not part of a static scene
+            foreach (var old in Object.FindObjectsByType<SteamAudioStaticMesh>(FindObjectsInactive.Include, FindObjectsSortMode.None)) Object.DestroyImmediate(old.gameObject);
+            var body = Object.FindFirstObjectByType<SteamAudioDynamicObject>(); if (!body) return scene + ": nothing to export"; if (!body.asset) body.asset = Asset<SerializedData>($"Assets/Scenes/{scene}/{scene}_Acoustics.asset"); EditorUtility.SetDirty(body);
+            SteamAudioManager.ExportDynamicObject(body, false); EditorUtility.SetDirty(body.asset); EditorSceneManager.MarkSceneDirty(sc); if (!EditorSceneManager.SaveScene(sc)) throw new System.Exception("not saved: " + at); AssetDatabase.SaveAssets();
+            return $"{scene}: acoustic body {body.asset.name} {body.asset.data.Length} B, geometry {Object.FindObjectsByType<SteamAudioGeometry>(FindObjectsSortMode.None).Length}";
         }
     }
 }

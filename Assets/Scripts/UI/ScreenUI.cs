@@ -53,7 +53,7 @@ namespace UnwrittenMemories
         void Cursor_(bool free) { UnityEngine.Cursor.lockState = free ? CursorLockMode.None : CursorLockMode.Locked; UnityEngine.Cursor.visible = free; }
         public void ShowGame() { CloseAll(); Cursor_(false); dot.style.display = DisplayStyle.Flex; }
         public void ShowCinema() { CloseAll(); Cursor_(false); dot.style.display = DisplayStyle.None; }
-        public void CloseAll() { if (page == null) return; page.Clear(); Backdrop(0); paused = false; Time.timeScale = 1; screen = ""; dot.style.display = DisplayStyle.None; prompt.style.opacity = 0; title.style.opacity = 0; Skip(0, false); back = null; }
+        public void CloseAll() { if (page == null) return; page.Clear(); page.PlaceBehind(prompt); Backdrop(0); paused = false; Time.timeScale = 1; screen = ""; dot.style.display = DisplayStyle.None; prompt.style.opacity = 0; title.style.opacity = 0; Skip(0, false); back = null; }
         void Backdrop(float a) => shade.style.backgroundColor = new Color(.012f, .014f, .014f, a);
 
         // ---- pages
@@ -79,6 +79,8 @@ namespace UnwrittenMemories
         void Confirm() { var c = Column("Begin again?", "confirm", .3f); back = ShowMenu; Item(c, "Begin again", () => Game.I.NewGame(), "The evening so far will be forgotten."); Item(c, "Back", ShowMenu); }
         void ShowPause() { Time.timeScale = 0; paused = true; Cursor_(true); dot.style.display = DisplayStyle.None; var c = Column("Paused", "pause", .62f); back = Resume; Item(c, "Continue", Resume); Item(c, "Settings", () => ShowSettings(ShowPause)); Item(c, "Main Menu", () => Game.I.ToMenu()); Item(c, "Quit", () => Game.I.Quit()); }
         void Resume() => ShowGame();
+        /// The forest has kept her. The evening itself is untouched: it is taken up where it was last kept, by the house.
+        public void ShowTaken() { CloseAll(); Cursor_(true); var c = Column("The snow closed over.", "taken", 0); c.BringToFront(); page.BringToFront(); subtitle.BringToFront(); back = null; var f = Item(c, "Go back to the house", () => Game.I.Retry(), "The evening goes on from where it was last kept."); Item(c, "Main Menu", () => { Game.I.State.refusals = 0; Game.I.Load(PlayMode.Menu); }); f.schedule.Execute(() => f.Focus()).ExecuteLater(50); }
 
         void ShowSettings(Action ret)
         {
@@ -89,6 +91,7 @@ namespace UnwrittenMemories
             Row(c, "Render scale", $"{d.renderScale * 100:0}%", s => { d.renderScale = Mathf.Clamp(Mathf.Round(d.renderScale * 20 + s) / 20, .5f, 1); Redo(); }); Row(c, "Shadows", sh[d.shadows], s => { d.shadows = Mathf.Clamp(d.shadows + s, 0, 3); Redo(); }); Row(c, "Reflections", lv[d.reflections], s => { d.reflections = Mathf.Clamp(d.reflections + s, 0, 3); Redo(); }); Row(c, "Volumetric fog", lv[d.volumetrics], s => { d.volumetrics = Mathf.Clamp(d.volumetrics + s, 0, 3); Redo(); }); Row(c, "Post-processing", po[d.post], s => { d.post = Mathf.Clamp(d.post + s, 0, 2); Redo(); });
             Gap(c); Slide(c, "Brightness", -.3f, .3f, d.gamma, v => { d.gamma = v; }); Slide(c, "Mouse sensitivity", .2f, 3, d.sensitivity, v => d.sensitivity = v); Slide(c, "Camera motion", 0, 1, d.cameraMotion, v => d.cameraMotion = v);
             Gap(c); Slide(c, "Master volume", 0, 1, d.master, v => d.master = v); Slide(c, "Music", 0, 1, d.music, v => d.music = v); Slide(c, "Effects and ambience", 0, 1, d.effects, v => d.effects = v); Slide(c, "Voice", 0, 1, d.voice, v => d.voice = v); Row(c, "Subtitles", d.subtitles ? "On" : "Off", _ => { d.subtitles = !d.subtitles; o.Commit(); ShowSettings(ret); });
+            Row(c, "Developer tools (F8)", d.cheats ? "On" : "Off", _ => { d.cheats = !d.cheats; o.Commit(); ShowSettings(ret); });
             var b = Item(c, "Back", ret); b.style.marginTop = 18;
         }
         static List<Vector2Int> Screen_ { get { var l = UnityEngine.Screen.resolutions.Select(r => new Vector2Int(r.width, r.height)).Distinct().ToList(); return l; } }

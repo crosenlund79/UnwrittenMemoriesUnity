@@ -482,8 +482,10 @@ def rowboat():        # 3.4 m clinker boat, bow +x
     return o
 @kit
 def counter():        # kitchen run 2.0 x .6 x .9 with an enamel sink; wall at +y
-    o = [box((0, 0, .88), (2.04, .64, .045), 'wood_counter', .008, 3, wob=.001), box((0, .02, .05), (1.96, .5, .1), 'paint_cabinet', .003)]; n = 4
-    o += [box((0, .01, .48), (2.0, .56, .77), 'paint_cabinet', .003)]
+    # the worktop is cut out round the bowl, and the carcass is hollow under it
+    hx, hy, hw, hd = .45, -.01, .47, .37; o = [box((0, .02, .05), (1.96, .5, .1), 'paint_cabinet', .003)]; n = 4
+    for x0, x1, y0, y1 in ((-1.02, hx-hw/2, -.32, .32), (hx+hw/2, 1.02, -.32, .32), (hx-hw/2, hx+hw/2, hy+hd/2, .32), (hx-hw/2, hx+hw/2, -.32, hy-hd/2)): o.append(box(((x0+x1)/2, (y0+y1)/2, .88), (x1-x0, y1-y0, .045), 'wood_counter', .0015))
+    o += [box((0, .01, .395), (2.0, .56, .6), 'paint_cabinet', .003), box((0, -.262, .78), (2.0, .016, .17), 'paint_cabinet', .002), box((0, .282, .78), (2.0, .016, .17), 'paint_cabinet', .002)]+[box((s*.992, .01, .78), (.016, .56, .17), 'paint_cabinet', .002) for s in (-1, 1)]
     for i in range(n):
         x = -.75+i*.5; o += [box((x, -.282, .73), (.47, .02, .16), 'paint_cabinet', .004), lathe([(.006, 0), (.006, .012), (.015, .018), (.014, .028), (0, .031)], 'brass_aged', 18, (x, -.292, .73), rot=Matrix.Rotation(PI/2, 4, 'X'))]
         o += [box((x, -.28, .37), (.47, .012, .52), 'paint_cabinet', .002)]
@@ -510,6 +512,8 @@ def firewood():       # split logs, stacked, 1.4 wide
             for f in cut: f.material_index = 1
             bmesh.ops.recalc_face_normals(bm, faces=bm.faces); me = bpy.data.meshes.new('w'); bm.to_mesh(me); bm.free(); ob = add(me, 'bark_log', smooth=40); me.materials.append(mat('wood_cut')); ob.matrix_world = Matrix.Translation((x, rnd.uniform(-.03, .03), .07+r*.118)) @ Matrix.Rotation(a, 4, 'Y'); o.append(ob)
     return o
+
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kit_refinement.py'), encoding='utf8').read(), 'kit_refinement.py', 'exec'))
 
 for n, f in K.items():
     if ONLY and n not in ONLY: continue

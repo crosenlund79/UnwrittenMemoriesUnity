@@ -22,6 +22,8 @@ namespace UnwrittenMemories
         void OnDisable() { Door.Moved -= Redraw; loop?.Stop(0); loop = null; }
         void Redraw(Vector3 at) { if (level < .01f) return; for (int i = 0; i < lights.Length; i++) if (hd[i] && lights[i].shadows != LightShadows.None && hd[i].shadowUpdateMode == ShadowUpdateMode.OnDemand && (lights[i].transform.position - at).sqrMagnitude < 90) hd[i].RequestShadowMapRendering(); }
 
+        /// After the lamp itself has been moved.
+        public void Redraw() { for (int i = 0; i < lights.Length; i++) if (hd[i] && lights[i].shadows != LightShadows.None && hd[i].shadowUpdateMode == ShadowUpdateMode.OnDemand) hd[i].RequestShadowMapRendering(); }
         public void Set(bool claire, bool family) { Lit = claire; FamilyLit = family; }
         public void Snap(bool on) { Lit = FamilyLit = on; level = on ? 1 : 0; if (ready) Show(); }
         /// A fresh log, a surge: brighter for a while.

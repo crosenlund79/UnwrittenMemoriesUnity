@@ -20,6 +20,9 @@ namespace UnwrittenMemories
 
         void Awake() { I = this; index = null; }
         void OnDestroy() { if (I == this) I = null; }
+        /// How far the whole property has been moved since the scene was loaded. Anything that remembers a point across frames adds the difference.
+        public Vector3 Offset { get; private set; }
+        public void Shift(Vector3 d) { Offset += d; foreach (var n in nodes) n.at += d; foreach (var r in rooms) for (int i = 0; i < r.boxes.Length; i++) r.boxes[i].center += d; }
         public int Find(string n) { if (index == null) { index = new(); for (int i = 0; i < nodes.Length; i++) index[nodes[i].name] = i; } if (index.TryGetValue(n, out int k)) return k; Debug.LogWarning("no place called " + n); return 0; }
         public Vector3 At(string n) => nodes[Find(n)].at;
 

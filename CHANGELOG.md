@@ -4,6 +4,16 @@ Game versions (`bundleVersion`) per `.frogbox/docs/CONVENTIONS.md`. Newest first
 
 ## [Unreleased]
 
+## 0.3.1-U004-R1 - 2026-12-20 (pre-release `u004-r1`, awaiting developer playtesting)
+- U004 refinement after the first playtest: all 35 observations in `Docs/U004_REFINEMENT.md`.
+- The forest no longer steers. Claire walks where she likes; far out, in closed fog, the one and only property is moved ahead of her. Three refusals make her say so, four wake something in the ground, the fifth is the end of that walk, with a way back to the evening.
+- A live bathroom mirror: the real forest, its fog and its aurora, in correct perspective, at night exposure.
+- What Claire can make out at arm's length: a very faint light with no direction, about a metre.
+- New or rebuilt: cast-iron wood stove with a fire, clock dial, kitchen counters, sink, toilet, beds, soft toys, doll, shoes, skis, toolbox, suitcases, woodpile, chopping block and axe, desk lamps, garage tube light. Books, boxes, rocks, logs and branches rest on what is under them. Stray solid triangles removed from the conifers. Christmas tree stands still indoors.
+- A small back-wall lamp, so the returned house shows a light from behind too.
+- An original theme for the menu, with a short broken variant in the story.
+- Developer tools (Settings, off by default, then F8): time, story stage, events, forest, places.
+
 ## 0.3.0-U004 - 2026-12-20 (pre-release `u004`, awaiting developer playtesting)
 - U003 + U004 The Cabin Haunting: a new beginning. Claire, Daniel and Emily in a snowbound cabin in northern Norway, five days before Christmas, played from waking to the porch light, and then for as long as you stay.
 - New cabin, loft, toolshed, garage, yard, lake shore and snowy woods; near-black lighting with small warm pools; a moving aurora that lights the snow.

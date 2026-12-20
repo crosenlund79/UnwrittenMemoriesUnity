@@ -46,7 +46,13 @@ namespace UnwrittenMemories.EditorTools
                 foreach (var o in opens.Where(o => y > o.bottom - .06f && y < o.top + .06f).OrderBy(o => o.at)) { g.Log("log_wall", "wood_cut", a + d * u + Vector3.up * y, a + d * (o.at - o.width / 2 - .01f) + Vector3.up * y, LogR); u = o.at + o.width / 2 + .01f; }
                 g.Log("log_wall", "wood_cut", a + d * u + Vector3.up * y, a + d * end + Vector3.up * y, LogR);
             }
+            foreach (var o in opens) Reveal(g, a + d * o.at, Quaternion.LookRotation(Vector3.Cross(d, Vector3.up)), o);
             Vector3 left = Vector3.Cross(d, Vector3.up) * .068f; g.Wall(a + left, b + left, height + .1f, new[] { (height + .2f, "chinking") }, opens, null, 0, null, .6f); g.Wall(b - left, a - left, height + .1f, new[] { (height + .2f, "chinking") }, Flip(opens, len), null, 0, null, .6f);
+        }
+        /// Sawn boards round a hole in the logs: the round logs leave a hollow there that nothing else closes.
+        static void Reveal(Geo g, Vector3 at, Quaternion q, O o)
+        {
+            float w = o.width + .10f; void B(float x, float y, float sx, float sy) => g.Box("wood_trim", at + q * V(x, 0, 0) + Vector3.up * y, V(sx, sy, .272f), q); if (o.bottom > .1f) B(0, o.bottom - .10f, w + .14f, .20f); B(0, o.top + .10f, w + .14f, .20f); foreach (int e in new[] { -1, 1 }) B(e * (o.width / 2 + .035f), (o.bottom + o.top) / 2, .07f, o.top - o.bottom + .02f);
         }
         /// A wall across the x axis whose top follows a line (a gable, the side of a stair). to: +1 is seen from +x, -1 from -x.
         static void Sloped(Geo g, string mat, float x, float z0, float z1, float y0, Func<float, float> top, int to, params O[] opens)
@@ -102,6 +108,7 @@ namespace UnwrittenMemories.EditorTools
             var r = new Geo(); foreach (var (x, o) in new[] { (0f, LoftLeft), (W, LoftRight) })
             {
                 for (int i = 0; i < 16; i++) { float y = Knee + .07f + i * Pitch, half = (Ridge - y) / Tan; if (half < .25f) break; float z0 = Mid - half + .06f, z1 = Mid + half - .06f; if (y > o.bottom - .06f && y < o.top + .06f) { r.Log("log_wall", "wood_cut", V(x, y, z0), V(x, y, o.at - o.width / 2), LogR); r.Log("log_wall", "wood_cut", V(x, y, o.at + o.width / 2), V(x, y, z1), LogR); } else r.Log("log_wall", "wood_cut", V(x, y, z0), V(x, y, z1), LogR); }
+                Reveal(r, V(x, 0, o.at), Quaternion.Euler(0, 90, 0), o);
                 foreach (int s in new[] { -1, 1 }) Sloped(r, "chinking", x + s * .068f, .05f, D - .05f, Knee, Under, s, o);
             }
             r.Build("gables", C, false);
@@ -119,7 +126,7 @@ namespace UnwrittenMemories.EditorTools
                 foreach (float x in new[] { -.72f, W + .72f }) r.Box("wood_trim", V(x, mid.y, mid.z) + q * Vector3.up * -.02f, V(.04f, .2f, run + .02f), q); r.Box("wood_trim", V(W / 2, Ridge + .12f, Mid) + q * V(0, -.02f, s * run), V(W + 1.48f, .16f, .035f), q);
                 foreach (float x in new[] { -.55f, -.3f, W + .3f, W + .55f }) r.Box("wood_trim", V(x, mid.y, mid.z) - q * Vector3.up * .1f, V(.07f, .14f, run - .06f), q);
                 // what the winter has left there: thick, sagging over the eaves, thin along the ridge
-                int side = s; Drape("roof snow", "snow", C, 60, 26, (u, v) => { float x = Mathf.Lerp(-.8f, W + .8f, u), z = v * (run + .1f), e = Mathf.Min(1, Mathf.Min(u, 1 - u) * 22) * Mathf.Min(1, (1 - v) * 12); return V(x, Ridge + .12f, Mid) + q * V(0, .085f + Mathf.Sqrt(Mathf.Max(0, e)) * (.2f + .12f * v + Nz(x, z * side, .6f) * .12f) - (1 - Mathf.Min(1, (1 - v) * 12)) * .05f, side * z); });
+                int side = s; Drape("roof snow", "snow", C, 60, 26, (u, v) => { float x = Mathf.Lerp(-.8f, W + .8f, u), z = v * (run + .1f), e = Mathf.Min(1, Mathf.Min(u, 1 - u) * 22) * Mathf.Min(1, (1 - v) * 12); return V(x, Ridge + .12f, Mid) + q * V(0, .135f + Mathf.Sqrt(Mathf.Max(0, e)) * (.16f + .12f * v + Nz(x, z * side, .6f) * .12f) - (v > .999f ? .02f : 0), side * z); });
             }
             for (float y = -.5f; y < 7.9f; y += .6f) { bool low = y < 2.2f; r.Box("chimney_stone", V(-.5f, y + .3f, Mid) + V(Geo.R(-.015f, .015f), 0, Geo.R(-.015f, .015f)), V(low ? .95f : .62f, .61f, low ? 1.3f : .66f), default, 1, false); }
             r.Build("roof", C, false); Drape("chimney snow", "snow", C, 8, 8, (u, v) => V(-.83f + u * .66f, 8.21f + .1f * Mathf.Sin(u * 3.14f) * Mathf.Sin(v * 3.14f), Mid - .35f + v * .7f));
@@ -134,7 +141,8 @@ namespace UnwrittenMemories.EditorTools
             var b = new Geo(); b.Sheet("cabin_bathtile", X2, 1.7f, W - .05f, 4.2f, .008f, true, null, .6f); b.Build("bath floor", C, true, SurfaceKind.Tile);
             var u = new Geo(); u.Sheet("cabin_floor", .05f, .6f, X1, D - .6f, Up, true, null, .6f, null, true); u.Sheet("cabin_floor", X2, .6f, W - .05f, D - .6f, Up, true, null, .6f, null, true); foreach (var h in HallDeck) u.Sheet("cabin_floor", h.x0, Mathf.Max(.6f, h.z0), h.x1, Mathf.Min(D - .6f, h.z1), Up, true, null, .6f, null, true); u.Build("loft floor", C, true, SurfaceKind.Wood);
             var c = new Geo(); c.Sheet("cabin_ceiling", .02f, .02f, X1, D - .02f, H, false, null, .8f, null, true); c.Sheet("cabin_ceiling", X2, .02f, W - .02f, D - .02f, H, false, null, .8f, null, true); foreach (var h in HallDeck) c.Sheet("cabin_ceiling", h.x0, h.z0, h.x1, h.z1, H, false, null, .8f, null, true);
-            foreach (var (at, s) in new[] { (V(6.0f, 2.675f, 3.8f), V(.04f, .3f, 3.64f)), (V(5.5f, 2.675f, 2.0f), V(1.0f, .3f, .04f)), (V(5.5f, 2.675f, 5.6f), V(1.0f, .3f, .04f)) }) c.Box("wood_trim", at, s);
+            foreach (var (at, s) in new[] { (V(6.0f, 2.675f, 3.8f), V(.04f, .3f, 3.64f)), (V(5.5f, 2.675f, 2.0f), V(1.0f, .3f, .04f)), (V(5.5f, 2.66f, 5.6f), V(1.0f, .27f, .04f)) }) c.Box("wood_trim", at, s);
+            c.Box("wood_trim", V(X1, 2.675f, 3.8f), V(.112f, .30f, 3.68f));   // between the two storeys, above the stairs: here there is no ceiling to hide the joint
             for (int i = 0; i < 6; i++) c.Log("log_wall", null, V(.05f, H - .07f, .7f + i * 1.4f), V(X1 - .03f, H - .07f, .7f + i * 1.4f), .085f, 12); c.Build("ceiling", C, false);
         }
         // ---------------------------------------------------------------- inside walls

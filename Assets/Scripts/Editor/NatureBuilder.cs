@@ -47,7 +47,37 @@ namespace UnwrittenMemories.EditorTools
         public static float Trodden(float x, float z) { float m = 99; var p = new Vector2(x + (N(x, z, .4f, 3) - .5f) * .5f, z); foreach (var w in Ways) for (int i = 0; i < w.Length - 1; i++) { Vector2 a = w[i], d = w[i + 1] - a; m = Mathf.Min(m, (p - a - d * Mathf.Clamp01(Vector2.Dot(p - a, d) / d.sqrMagnitude)).magnitude); } return m; }
         static float Path(float x, float z) => Mathf.Min(Trodden(x, z), Mathf.Abs(Road(x, z)) - 1.1f);
 
+        // ---- lying on the ground
+        static readonly Dictionary<GameObject, Vector3[]> soles = new();
+        /// The underside of a prop, as points in its own space: the lowest vertex in each small cell of its footprint.
+        static Vector3[] Sole(GameObject p)
+        {
+            if (soles.TryGetValue(p, out var s)) return s; var b = Stage.Bounds(p); float c = Mathf.Max(b.size.x, b.size.z) / 14; var low = new Dictionary<(int, int), Vector3>(); foreach (var f in p.GetComponentsInChildren<MeshFilter>()) { var m = p.transform.worldToLocalMatrix * f.transform.localToWorldMatrix; foreach (var v in f.sharedMesh.vertices) { var q = m.MultiplyPoint3x4(v); var k = (Mathf.RoundToInt(q.x / c), Mathf.RoundToInt(q.z / c)); if (!low.TryGetValue(k, out var o) || q.y < o.y) low[k] = q; } } return soles[p] = low.Values.ToArray();
+        }
+        static float Reach(GameObject p) { var b = Stage.Bounds(p); return Mathf.Max(b.extents.x, b.extents.z); }
+        /// Height at which most of the underside is in the snow: nothing hangs, and no more is buried than has to be.
+        static float Rest(GameObject p, float x, float z, Quaternion q, float s) { var gaps = Sole(p).Select(v => { var w = q * (v * s); return Height(x + w.x, z + w.z) - w.y; }).OrderBy(g => g).ToArray(); return gaps[(int)(gaps.Length * .22f)]; }
+
         // ---- prefabs
+        static readonly Dictionary<Mesh, Mesh> pruned = new();
+        /// The conifers came with stray faces: flat solid triangles, up to a metre and a half across, far out among the branches, where a twig was simplified away. By aurora light they hang in the air. They are left out.
+        static void Prune(MeshFilter f)
+        {
+            var m = f.sharedMesh; var r = f.GetComponent<MeshRenderer>(); if (!m || !r) return; if (pruned.TryGetValue(m, out var done)) { f.sharedMesh = done; return; } var v = m.vertices; var uv = m.uv; Vector3 sc = f.transform.lossyScale; var keep = new List<int>[m.subMeshCount]; int cut = 0;
+            for (int s = 0; s < m.subMeshCount; s++)
+            {
+                var mat = r.sharedMaterials[Mathf.Min(s, r.sharedMaterials.Length - 1)]; var t = m.GetTriangles(s); keep[s] = new List<int>(t); if (!mat || mat.name.Contains("cards")) continue; bool holes = mat.HasProperty("_AlphaCutoffEnable") && mat.GetFloat("_AlphaCutoffEnable") > 0; float th = holes ? mat.GetFloat("_AlphaCutoff") : 0; Texture2D alpha = null;
+                if (holes && mat.GetTexture("_BaseColorMap") is Texture tx) { var rt = RenderTexture.GetTemporary(512, 512, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear); Graphics.Blit(tx, rt); var was = RenderTexture.active; RenderTexture.active = rt; alpha = new Texture2D(512, 512, TextureFormat.RGBA32, false, true); alpha.ReadPixels(new Rect(0, 0, 512, 512), 0, 0); alpha.Apply(); RenderTexture.active = was; RenderTexture.ReleaseTemporary(rt); }
+                keep[s].Clear(); for (int i = 0; i < t.Length; i += 3)
+                {
+                    Vector3 a = Vector3.Scale(v[t[i]], sc), b = Vector3.Scale(v[t[i + 1]], sc), c = Vector3.Scale(v[t[i + 2]], sc), e = (a + b + c) / 3; float wide = Mathf.Max((a - b).magnitude, Mathf.Max((b - c).magnitude, (a - c).magnitude)), across = Vector3.Cross(b - a, c - a).magnitude / Mathf.Max(wide, 1e-4f); bool stray = across > .12f && e.y > (holes ? .3f : 1.5f) && new Vector2(e.x, e.z).magnitude > .42f;
+                    if (stray && alpha) { int solid = 0; for (int k = 0; k < 28; k++) { float x = (k * 37 % 28 + .5f) / 28, y = (k + .5f) / 28; if (x + y > 1) { x = 1 - x; y = 1 - y; } var q = uv[t[i]] * (1 - x - y) + uv[t[i + 1]] * x + uv[t[i + 2]] * y; if (alpha.GetPixelBilinear(q.x - Mathf.Floor(q.x), q.y - Mathf.Floor(q.y)).a > th) solid++; } stray = solid > 22; }
+                    if (stray) cut++; else { keep[s].Add(t[i]); keep[s].Add(t[i + 1]); keep[s].Add(t[i + 2]); }
+                }
+                if (alpha) Object.DestroyImmediate(alpha);
+            }
+            if (cut == 0) { pruned[m] = m; return; } var n = Object.Instantiate(m); n.name = m.name; for (int s = 0; s < keep.Length; s++) n.SetTriangles(keep[s], s, false); Directory.CreateDirectory("Assets/Art/Meshes/Nature"); string path = $"Assets/Art/Meshes/Nature/{m.name}.asset"; AssetDatabase.DeleteAsset(path); AssetDatabase.CreateAsset(n, path); pruned[m] = n; f.sharedMesh = n; Debug.Log($"[UM] {m.name}: {cut} stray faces left out");
+        }
         static GameObject Prefab(string name, string model, int child, float cull, bool shadows, float radius = 0, float yoff = 0)
         {
             Directory.CreateDirectory(Pre); var src = AssetDatabase.LoadAssetAtPath<GameObject>(model); if (!src) { Debug.LogWarning("no nature model " + model); return null; } var root = new GameObject(name); GameObject k;
@@ -56,6 +86,7 @@ namespace UnwrittenMemories.EditorTools
             else { k = Object.Instantiate(src, root.transform); k.transform.localPosition = Vector3.zero; }
             foreach (var g in k.GetComponentsInChildren<LODGroup>()) Object.DestroyImmediate(g); var rs = root.GetComponentsInChildren<MeshRenderer>(); foreach (var r in rs) { r.shadowCastingMode = shadows ? ShadowCastingMode.On : ShadowCastingMode.Off; r.receiveGI = ReceiveGI.LightProbes; r.gameObject.layer = 0; }
             var lg = root.AddComponent<LODGroup>(); lg.fadeMode = LODFadeMode.CrossFade; lg.animateCrossFading = true;
+            if (tree) foreach (var f in root.GetComponentsInChildren<MeshFilter>()) Prune(f);
             if (tree) { float[] h = { .62f, .26f, .13f, .006f }; var lods = new List<LOD>(); for (int i = 0; i < 4; i++) { var lr = rs.Where(r => r.name.EndsWith("LOD" + i)).ToArray(); if (i == 3) foreach (var r in lr) r.shadowCastingMode = ShadowCastingMode.On; if (lr.Length > 0) lods.Add(new LOD(h[i], lr)); } lg.SetLODs(lods.ToArray()); }
             else lg.SetLODs(new[] { new LOD(cull, rs) });
             lg.RecalculateBounds(); if (radius > 0) { var c = root.AddComponent<CapsuleCollider>(); c.radius = radius; c.height = 5; c.center = Vector3.up * 2; } var p = PrefabUtility.SaveAsPrefabAsset(root, Pre + name + ".prefab"); Object.DestroyImmediate(root); return p;
@@ -68,17 +99,18 @@ namespace UnwrittenMemories.EditorTools
             for (int i = 0; i < count; i++)
             {
                 var src = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/Models/" + models[0]); var kids = src.GetComponentsInChildren<MeshFilter>(); var mf = kids[rng.Next(kids.Length)]; mat ??= mf.GetComponent<MeshRenderer>().sharedMaterial; float an = R(0, 6.283f), r = radius * Mathf.Sqrt(R(0, 1)), sc = R(s0, s1) * Mathf.Lerp(1.15f, .6f, r / radius); var b = mf.sharedMesh.bounds; var m0 = Matrix4x4.TRS(Vector3.zero, mf.transform.rotation, mf.transform.lossyScale); Vector3 c = m0.MultiplyPoint(b.center), e = m0.MultiplyVector(b.extents); y0 = c.y - Mathf.Abs(e.y);
-                var outw = Quaternion.AngleAxis(R(.3f, 1) * lean * (.4f + r / radius), new Vector3(Mathf.Sin(an), 0, -Mathf.Cos(an))); var m = Matrix4x4.TRS(new Vector3(Mathf.Cos(an) * r, -.012f, Mathf.Sin(an) * r), outw * Quaternion.Euler(0, R(0, 360), 0), Vector3.one * sc) * Matrix4x4.Translate(new Vector3(-c.x, -y0, -c.z)) * m0; var ci = new CombineInstance { mesh = mf.sharedMesh, transform = m }; parts.Add(ci); if (i % 3 == 0) small.Add(ci); if (i % 12 == 0) sparse.Add(new CombineInstance { mesh = mf.sharedMesh, transform = Matrix4x4.Scale(new Vector3(1.7f, 1, 1.7f)) * m });
+                var outw = Quaternion.AngleAxis(R(.3f, 1) * lean * (.4f + r / radius), new Vector3(Mathf.Sin(an), 0, -Mathf.Cos(an))); var m = Matrix4x4.TRS(new Vector3(Mathf.Cos(an) * r, -.012f, Mathf.Sin(an) * r), outw * Quaternion.Euler(0, R(0, 360), 0), Vector3.one * sc) * Matrix4x4.Translate(new Vector3(-c.x, -y0, -c.z)) * m0; var ci = new CombineInstance { mesh = mf.sharedMesh, transform = m }; parts.Add(ci); if (i % 3 == 0) small.Add(ci); if (i % 5 == 0) sparse.Add(ci);
             }
             Mesh Merge(List<CombineInstance> l, string n) { var m = new Mesh { name = n, indexFormat = IndexFormat.UInt32 }; m.CombineMeshes(l.ToArray(), true, true); m.RecalculateBounds(); MeshUtility.Optimize(m); Directory.CreateDirectory("Assets/Art/Meshes/Nature"); string p = $"Assets/Art/Meshes/Nature/{n}.asset"; AssetDatabase.DeleteAsset(p); AssetDatabase.CreateAsset(m, p); return m; }
             var root = new GameObject(name); Renderer L(Mesh m, string n, bool sh) { var g = new GameObject(n); g.transform.SetParent(root.transform); g.AddComponent<MeshFilter>().sharedMesh = m; var r = g.AddComponent<MeshRenderer>(); r.sharedMaterial = mat; r.receiveGI = ReceiveGI.LightProbes; r.shadowCastingMode = sh ? ShadowCastingMode.On : ShadowCastingMode.Off; return r; }
             var lg = root.AddComponent<LODGroup>(); lg.fadeMode = LODFadeMode.CrossFade; lg.animateCrossFading = true; var a0 = L(Merge(parts, name + "_0"), "LOD0", true); var a1 = L(Merge(small, name + "_1"), "LOD1", false); var a2 = L(Merge(sparse, name + "_2"), "LOD2", false);
-            // a blade is thinner than a pixel beyond some 25 m: a few broad sprigs read the same and cost a tenth
-            lg.SetLODs(new[] { new LOD(.14f, new[] { a0 }), new LOD(.06f, new[] { a1 }), new LOD(.03f, new[] { a2 }) }); lg.RecalculateBounds(); Debug.Log($"[UM] {name}: {parts.Sum(x => (int)x.mesh.GetIndexCount(0) / 3)} tris, far {small.Sum(x => (int)x.mesh.GetIndexCount(0) / 3)}"); var pf = PrefabUtility.SaveAsPrefabAsset(root, Pre + name + ".prefab"); Object.DestroyImmediate(root); return pf;
+            // the far versions are the same sprigs, fewer of them, never widened: a stretched one hangs in the air as a dark triangle and is gone when one comes near
+            lg.SetLODs(new[] { new LOD(.12f, new[] { a0 }), new LOD(.055f, new[] { a1 }), new LOD(.036f, new[] { a2 }) }); lg.RecalculateBounds(); Debug.Log($"[UM] {name}: {parts.Sum(x => (int)x.mesh.GetIndexCount(0) / 3)} tris, far {small.Sum(x => (int)x.mesh.GetIndexCount(0) / 3)}"); var pf = PrefabUtility.SaveAsPrefabAsset(root, Pre + name + ".prefab"); Object.DestroyImmediate(root); return pf;
         }
 
         public static void Forest(Transform parent, string scene)
         {
+            soles.Clear(); pruned.Clear();
             var rng = new System.Random(41); float R(float a, float b) => a + (float)rng.NextDouble() * (b - a); string M = "Assets/Art/Models/"; var data = ScriptableObject.CreateInstance<ScatterData>(); var layers = new Dictionary<string, ScatterField.Layer>();
             void Reg(string n, string model, int child, float cull, bool shadow, float rad = 0, float yo = 0) { var p = Prefab(n, M + model, child, cull, shadow, rad, yo); if (p) layers[n] = new ScatterField.Layer { prefab = p }; }
             foreach (var v in new[] { "a", "b", "c" }) { Reg("Fir_" + v, $"Conifers/Fir_{v}.fbx", -1, 0, true); Reg("FirNear_" + v, $"Conifers/Fir_{v}.fbx", -1, 0, true, .26f); Reg("FirYoung_" + v, $"Conifers/FirYoung_{v}.fbx", -1, 0, true, .12f); Reg("FirTiny_" + v, $"Conifers/FirTiny_{v}.fbx", -1, 0, true); }
@@ -86,7 +118,7 @@ namespace UnwrittenMemories.EditorTools
             for (int i = 0; i < 4; i++) Cl("grassB_" + i, "grass_medium_02", 12, .36f, 1.2f, 2.1f, 22, 30 + i); for (int i = 0; i < 3; i++) Cl("shrubA_" + i, "shrub_03", 9, .34f, 1.3f, 2.4f, 24, 40 + i);
             for (int i = 0; i < 6; i++) { Reg("rockA_" + i, F("rock_moss_set_01"), i, .005f, true); Reg("rockB_" + i, F("rock_moss_set_02"), i, .005f, true); } Reg("boulder_0", F("boulder_01"), -1, .005f, true); Reg("boulder_1", F("namaqualand_boulder_02"), -1, .005f, true); Reg("stone_0", F("stone_01"), -1, .005f, false); for (int i = 0; i < 3; i++) Reg("branches_" + i, F("dry_branches_medium_01"), i, .005f, true); Reg("log_0", F("dead_tree_trunk"), -1, .005f, true); Reg("log_1", F("dead_tree_trunk_02"), -1, .005f, true); Reg("stump_0", F("tree_stump_01"), -1, .005f, true); Reg("stump_1", F("tree_stump_02"), -1, .005f, true);
 
-            void Add(string n, float x, float z, float s, float sink = 0, float tilt = 3, bool follow = false, float yaw = -1) { if (!layers.TryGetValue(n, out var l)) return; Vector2 t = new(R(-tilt, tilt), R(-tilt, tilt)); if (follow) { float e = .5f; t = Vector2.zero; float gx = (Height(x + e, z) - Height(x - e, z)) / (2 * e), gz = (Height(x, z + e) - Height(x, z - e)) / (2 * e); float yy = yaw < 0 ? R(0, 360) : yaw; var q = Quaternion.FromToRotation(Vector3.up, new Vector3(-gx, 1, -gz).normalized) * Quaternion.Euler(0, yy, 0); var eu = q.eulerAngles; l.items.Add(new ScatterField.Item { position = new(x, Height(x, z) - sink, z), yaw = eu.y, scale = s, tilt = new(eu.x, eu.z) }); return; } l.items.Add(new ScatterField.Item { position = new(x, Height(x, z) - sink, z), yaw = yaw < 0 ? R(0, 360) : yaw, scale = s, tilt = t }); }
+            void Add(string n, float x, float z, float s, float sink = 0, float tilt = 3, bool follow = false, float yaw = -1) { if (!layers.TryGetValue(n, out var l)) return; Vector2 t = new(R(-tilt, tilt), R(-tilt, tilt)); if (follow) { float e = Mathf.Clamp(Reach(l.prefab) * s * .8f, .15f, 2.5f); t = Vector2.zero; float gx = (Height(x + e, z) - Height(x - e, z)) / (2 * e), gz = (Height(x, z + e) - Height(x, z - e)) / (2 * e); float yy = yaw < 0 ? R(0, 360) : yaw; var q = Quaternion.FromToRotation(Vector3.up, new Vector3(-gx, 1, -gz).normalized) * Quaternion.Euler(0, yy, 0); var eu = q.eulerAngles; l.items.Add(new ScatterField.Item { position = new(x, Rest(l.prefab, x, z, q, s) - sink * .4f, z), yaw = eu.y, scale = s, tilt = new(eu.x, eu.z) }); return; } l.items.Add(new ScatterField.Item { position = new(x, Height(x, z) - sink, z), yaw = yaw < 0 ? R(0, 360) : yaw, scale = s, tilt = t }); }
             string Abc() => "abc"[rng.Next(3)].ToString(); bool Cabin(float x, float z, float m) => x > -6.6f - m && x < 13f + m && z > -3.4f - m && z < 10.4f + m; bool View(float x, float z) => z < -2 && Mathf.Abs(x + 1) < 7 + -z * .3f && z > -40;  // the gap that keeps cabin and lake in sight of one another
             var trunks = new List<Vector2>();
             for (float gz = -298; gz < 298; gz += 3.7f) for (float gx = -298; gx < 298; gx += 3.7f)

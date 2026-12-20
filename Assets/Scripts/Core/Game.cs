@@ -11,6 +11,8 @@ namespace UnwrittenMemories
         public GameState State { get; private set; }
         public PlayMode Mode { get; set; } = PlayMode.Menu;
         public bool Busy { get; private set; }
+        /// The evening has ended badly: nothing may be saved until it is taken up again.
+        public bool Holding { get; set; }
         public Property Property { get; set; }
         public ScreenUI UI { get; private set; }
         public SoundBank Bank { get; private set; }
@@ -27,13 +29,15 @@ namespace UnwrittenMemories
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.playModeStateChanged -= Leaving; UnityEditor.EditorApplication.playModeStateChanged += Leaving;
 #endif
-            gameObject.AddComponent<GraphicsOptions>(); gameObject.AddComponent<Sound>(); gameObject.AddComponent<Dialogue>(); UI = gameObject.AddComponent<ScreenUI>(); gameObject.AddComponent<PerformanceOverlay>();
+            gameObject.AddComponent<GraphicsOptions>(); gameObject.AddComponent<Sound>(); gameObject.AddComponent<Dialogue>(); UI = gameObject.AddComponent<ScreenUI>(); gameObject.AddComponent<PerformanceOverlay>(); gameObject.AddComponent<CheatMenu>();
         }
         IEnumerator Start() { yield return null; if (SceneManager.GetActiveScene().name == "Boot") Load(PlayMode.Menu); }
 
         public void NewGame() { State = new GameState { started = true }; State.Save(); if (Property && Mode == PlayMode.Menu) Property.Arrive(); else Load(PlayMode.Story); }
         public void Continue() => Load(PlayMode.Story);
         public void ToMenu() { Remember(); Load(PlayMode.Menu); }
+        /// Back to where the evening was last kept: near the house, before the trees.
+        public void Retry() { State = GameState.Load(); State.refusals = 0; State.Save(); Load(PlayMode.Story); }
         public void Load(PlayMode mode) { if (!Busy) StartCoroutine(Travel(mode)); }
 
         IEnumerator Travel(PlayMode mode)
@@ -46,7 +50,7 @@ namespace UnwrittenMemories
             var op = SceneManager.LoadSceneAsync(Scene, LoadSceneMode.Single); op.allowSceneActivation = false;
             while (op.progress < .9f) yield return null;
             op.allowSceneActivation = true; while (!op.isDone) yield return null;
-            GraphicsOptions.I.Apply(); if (Property) Property.Enter(mode);
+            Holding = false; GraphicsOptions.I.Apply(); if (Property) Property.Enter(mode);
             for (int i = 0; i < 20; i++) yield return null;                        // fog history, shadows and the acoustic scene settle behind black
             Busy = false; Sound.I.FadeWorld(1, 2.5f); yield return UI.Fade(0, mode == PlayMode.Menu ? 3.2f : 2.2f);
         }
@@ -54,7 +58,7 @@ namespace UnwrittenMemories
         /// Keeps the place and the hour, so Continue wakes up where she was.
         public void Remember()
         {
-            if (Mode != PlayMode.Story || !State.started) return; var p = PlayerController.I; if (p && !p.Locked) { State.at = p.transform.position; State.yaw = p.Yaw; State.placed = true; }
+            if (Mode != PlayMode.Story || !State.started || Holding) return; var p = PlayerController.I; if (p && !p.Locked && Property && Property.evening.forest.Keep(out var at, out float yaw)) { State.at = at; State.yaw = yaw; State.placed = true; }
             if (HouseTime.I) State.minutes = HouseTime.I.Minutes; State.Save();
         }
         void OnApplicationQuit() => Remember();

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using static UnwrittenMemories.EditorTools.Stage;
+using Object = UnityEngine.Object;
 
 namespace UnwrittenMemories.EditorTools
 {
@@ -32,14 +33,27 @@ namespace UnwrittenMemories.EditorTools
             Presence P(string n, float mouth, string step, float speed, float stride, float weight) { var g = new GameObject(n); g.transform.SetParent(root.transform); var p = g.AddComponent<Presence>(); p.mouth = Point("mouth", V(0, mouth, 0), g.transform); p.step = step; p.speed = speed; p.stride = stride; p.weight = weight; p.prints = true; return p; }
             ev.daniel = P("Daniel", 1.62f, "step_man", 1.1f, .70f, 1); ev.emily = P("Emily", 1.05f, "step_child", 1.15f, .46f, .8f); ev.microwave = microwave; ev.wake = points["wake"]; ev.resume = Point("resume", C.TransformPoint(V(6.7f, .02f, 5.2f)), root.transform, 200); ev.microwaveStand = Point("at the microwave", C.TransformPoint(V(3.75f, 0, 7.4f)), root.transform);
             ev.plate = plate; ev.plateTable = points["plate table"]; ev.plateCounter = points["plate counter"]; ev.mug = mug; ev.mugTable = points["mug table"]; ev.mugCounter = points["mug counter"]; ev.chairDaniel = chairDaniel; ev.chairEmily = chairEmily; ev.drawing = drawing; ev.hall = lamps["hall"]; ev.hallSwitch = hallSwitch; ev.porchSwitch = porchSwitch; ev.living = lamps["living"]; ev.porch = lamps["porch"]; ev.stove = lamps["stove"];
-            var fp = new GameObject("Footprints").AddComponent<Footprints>(); fp.transform.SetParent(root.transform); fp.material = MaterialBuilder.Find("print_boot"); var fo = new GameObject("Forest return").AddComponent<Forest>(); fo.transform.SetParent(root.transform); fo.home = Point("home", C.TransformPoint(V(8.5f, 0, 3.5f)), fo.transform); fo.thick = thick; ev.forest = fo;
+            var fp = new GameObject("Footprints").AddComponent<Footprints>(); fp.transform.SetParent(root.transform); fp.material = MaterialBuilder.Find("print_boot"); var fo = new GameObject("Forest return").AddComponent<Forest>(); fo.transform.SetParent(root.transform); fo.home = Point("home", C.TransformPoint(V(8.5f, 0, 3.5f)), fo.transform); fo.thick = thick; ev.forest = fo; fo.night = GameObject.Find("Volume Night").GetComponent<UnityEngine.Rendering.Volume>(); fo.tendril = MaterialBuilder.Find("tendril"); fo.trees = Object.FindFirstObjectByType<ScatterField>(); fo.ground = Object.FindFirstObjectByType<Terrain>(); fo.snow = Object.FindFirstObjectByType<SnowAir>(); fo.water = GameObject.Find("open water").transform;
+            fo.world = new[] { "Nature", "Cabin", "Sound", "Acoustics", "Property" }.Select(n => GameObject.Find(n).transform).ToArray(); Glade(Object.FindFirstObjectByType<WrongMirror>(), fo.trees, root.transform);
             // the first wrong thing a light switch does
-            var an = new GameObject("Switch anomaly: the chair").AddComponent<SwitchAnomaly>(); an.transform.SetParent(root.transform); an.id = "anomaly chair"; an.trigger = livingSwitch; an.from = 7; an.line = "c_chair_1"; an.lineAfter = 2.2f; an.changes = new[] { new SwitchAnomaly.Change { thing = chairClaire, becomes = Point("chair, turned", C.TransformPoint(V(2.35f, 0, 1.15f)), an.transform, 93) } };
+            var an = new GameObject("Switch anomaly: the chair").AddComponent<SwitchAnomaly>(); an.transform.SetParent(root.transform); an.id = "anomaly chair"; an.trigger = livingSwitch; an.from = 7; an.line = "c_chair_1"; an.lineAfter = 2.2f; an.changes = new[] { new SwitchAnomaly.Change { thing = chairClaire, becomes = Point("chair, turned", C.TransformPoint(V(2.35f, 0, .92f)), an.transform, 93) } };
 
             var pc = Player(points["wake"].position, points["wake"].eulerAngles.y); pr.player = pc; pr.evening = ev; pr.menu = Cam("Menu camera", root.transform, 42, .1f); pr.menu.transform.position = C.TransformPoint(V(-3.4f, .62f, -8.4f)); pr.menu.transform.rotation = Quaternion.LookRotation(C.TransformPoint(V(1.5f, 2.35f, 0)) - pr.menu.transform.position);
             pr.menuTo = Point("menu glide", C.TransformPoint(V(3.2f, 1.62f, -1.35f)), root.transform); pr.menuTo.rotation = Quaternion.LookRotation(C.TransformPoint(V(2.9f, 1.25f, 4)) - pr.menuTo.position); pc.gameObject.SetActive(false);
             // the open water is the one edge that is simply an edge
-            for (int x = -130; x < 140; x += 6) Wallblock(new Vector3(x, 2, -38 + 5 * Mathf.Sin(x * .05f)), new Vector3(6.4f, 8, .5f), Group("edge", root.transform));
+            var edge = Group("edge", root.transform);
+            for (int x = -130; x < 140; x += 6) Wallblock(new Vector3(x, 2, -38 + 5 * Mathf.Sin(x * .05f)), new Vector3(6.4f, 8, .5f), edge); fo.shore = edge.Cast<Transform>().Select(t => t.gameObject).ToArray();
+        }
+        /// Finds the mirror its piece of forest: a spot with room in front of the pane, trunks standing at several distances behind that, and nothing of the house in sight.
+        static void Glade(WrongMirror m, ScatterField f, Transform root)
+        {
+            var trunks = f.data.layers.Where(l => l.prefab.name.StartsWith("Fir") && !l.prefab.name.StartsWith("FirTiny")).SelectMany(l => l.items).Select(i => new Vector2(i.position.x, i.position.z)).ToArray(); Vector3 best = default; float yaw = 0, top = -1e9f;
+            for (int i = 0; i < 2600; i++)
+            {
+                float an = Geo.R(0, 6.283f), r = Geo.R(52, 96), x = Mathf.Cos(an) * r, z = Mathf.Sin(an) * r, y = Geo.R(0, 360); if (z < 8 || NatureBuilder.Shore(x, z) < 20) continue; var p = new Vector2(x, z); var d = new Vector2(Mathf.Sin(y * Mathf.Deg2Rad), Mathf.Cos(y * Mathf.Deg2Rad)); if (Vector2.Dot(d, -p.normalized) > -.1f) continue; float s = 0; bool bad = false;
+                foreach (var t in trunks) { var q = t - p; float a = Vector2.Dot(q, d), side = Mathf.Abs(q.x * d.y - q.y * d.x); if (q.sqrMagnitude < 2.4f || a > 0 && a < 4.6f && side < 1.7f + a * .12f) { bad = true; break; } if (a > 4.6f && a < 24 && side < a * .42f) s += a < 9 ? 2.2f : a < 15 ? 1.2f : .5f; } if (bad) continue; float rise = NatureBuilder.Height(x + d.x * 9, z + d.y * 9) - NatureBuilder.Height(x, z); s = -Mathf.Abs(s - 9) - Mathf.Abs(rise - .3f); if (s > top) { top = s; best = new Vector3(x, NatureBuilder.Height(x, z) + 1.42f, z); yaw = y; }
+            }
+            var g = Point("what the mirror sees", best, root, yaw + 180); m.place = g; Debug.Log($"[UM] mirror looks from {best} towards {yaw:0}, score {top:0.0}");
         }
     }
 }

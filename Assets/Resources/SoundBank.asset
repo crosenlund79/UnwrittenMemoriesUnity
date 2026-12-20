@@ -939,14 +939,115 @@ MonoBehaviour:
   - name: menu
     clips:
     - {fileID: 8300000, guid: 398d3f8d9ac99e542a8c374c9b908e1e, type: 3}
-    group: 2
-    volume: 0.5
+    group: 1
+    volume: 0.26
     volumeJitter: 0
     pitch: 1
     pitchJitter: 0
     min: 1
     max: 10
     world: 0
+    occlude: 1
+    reflect: 0
+    limit: 4
+  - name: theme
+    clips:
+    - {fileID: 8300000, guid: 4d631a59fd30a914481a2a84f57165ad, type: 3}
+    group: 2
+    volume: 0.62
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    min: 1
+    max: 10
+    world: 0
+    occlude: 1
+    reflect: 0
+    limit: 1
+  - name: theme_broken
+    clips:
+    - {fileID: 8300000, guid: fd129f7524c42834e98db477bed2a838, type: 3}
+    group: 2
+    volume: 0.34
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    min: 1
+    max: 10
+    world: 0
+    occlude: 1
+    reflect: 0
+    limit: 1
+  - name: theme_close
+    clips:
+    - {fileID: 8300000, guid: 05552960e26f7ad4ca854fa510360b7f, type: 3}
+    group: 2
+    volume: 0.6
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    min: 1
+    max: 10
+    world: 0
+    occlude: 1
+    reflect: 0
+    limit: 1
+  - name: shadow_groan
+    clips:
+    - {fileID: 8300000, guid: 0125f3193888ca04dad4355c87a35d7c, type: 3}
+    - {fileID: 8300000, guid: 56eaeffd847fbd14f90465ca48b7529e, type: 3}
+    - {fileID: 8300000, guid: a2f3eb8dfc522484d9f3262767c310d5, type: 3}
+    group: 0
+    volume: 0.95
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.07
+    min: 2.2
+    max: 46
+    world: 1
+    occlude: 1
+    reflect: 1
+    limit: 4
+  - name: shadow_seize
+    clips:
+    - {fileID: 8300000, guid: d1ed54c698830c24f8348193f3a74f5b, type: 3}
+    group: 0
+    volume: 1
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0
+    min: 2
+    max: 30
+    world: 1
+    occlude: 1
+    reflect: 0
+    limit: 4
+  - name: snow_drag
+    clips:
+    - {fileID: 8300000, guid: 059cfaa476233544ab8f5ab94367cde6, type: 3}
+    group: 0
+    volume: 1
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0
+    min: 2
+    max: 30
+    world: 1
+    occlude: 1
+    reflect: 0
+    limit: 4
+  - name: snow_gust
+    clips:
+    - {fileID: 8300000, guid: f14545cd449d54b4ab0c6a449a2244c9, type: 3}
+    - {fileID: 8300000, guid: bb7b887e6f0c9994781bcacc80457d63, type: 3}
+    group: 0
+    volume: 0.8
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.04
+    min: 4
+    max: 60
+    world: 1
     occlude: 1
     reflect: 0
     limit: 4
@@ -2256,6 +2357,21 @@ MonoBehaviour:
   - name: vo_c_forest_2
     clips:
     - {fileID: 8300000, guid: 99f422cec92632d45b9d27cc0408f539, type: 3}
+    group: 3
+    volume: 0.85
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0
+    min: 1
+    max: 10
+    world: 0
+    occlude: 1
+    reflect: 0
+    limit: 4
+  - name: vo_c_forest_3
+    clips:
+    - {fileID: 8300000, guid: 91c46d140e294c2479fe777ee508ad08, type: 3}
+    - {fileID: 8300000, guid: 89d65b8e769bbbc40aacf465125f73d9, type: 3}
     group: 3
     volume: 0.85
     volumeJitter: 0

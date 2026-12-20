@@ -15,15 +15,15 @@ namespace UnwrittenMemories
         [Header("Things")] public Transform plate; public Transform plateTable, plateCounter, mug, mugTable, mugCounter, chairDaniel, chairEmily; public GameObject drawing;
         [Header("Light")] public Lamp hall; public WallSwitch hallSwitch, porchSwitch; public Lamp living, porch, stove;
         public string Doing { get; private set; } = "";
-        PlayerController P => PlayerController.I; GameState S => Game.I.State; Dialogue Say => Dialogue.I; Vector3 chairD, chairE; float clockRest = -999; bool clockBroken;
+        PlayerController P => PlayerController.I; GameState S => Game.I.State; Dialogue Say => Dialogue.I; Vector3 restD, restE; Vector3 chairD => chairDaniel.parent.TransformPoint(restD); Vector3 chairE => chairEmily.parent.TransformPoint(restE); Vector3 Off => House.I.Offset; float clockRest = -999; bool clockBroken;
 
         // ---- beginning and resuming
-        void Awake() { chairD = chairDaniel.position; chairE = chairEmily.position; }
+        void Awake() { restD = chairDaniel.localPosition; restE = chairEmily.localPosition; }
         public void Begin() { S.started = true; StopAllCoroutines(); HouseTime.I.Set(S.minutes); daniel.Crossed -= Cold; daniel.Crossed += Cold; StartCoroutine(Run()); }
         IEnumerator Run()
         {
             yield return null; Stand(S.stage);
-            if (S.stage > 0) { if (S.placed) P.Place(S.at + Vector3.up * .05f, S.yaw); else P.Place(resume); P.Locked = false; Game.I.UI.ShowGame(); }
+            bool here = keep; keep = false; if (S.stage > 0 && !here) { if (S.placed) P.Place(S.at + Vector3.up * .05f, S.yaw); else P.Place(resume); P.Locked = false; Game.I.UI.ShowGame(); }
             while (true)
             {
                 Doing = Names[Mathf.Min(S.stage, Free)];
@@ -31,6 +31,33 @@ namespace UnwrittenMemories
                 S.stage = Mathf.Min(S.stage + 1, Free); Game.I.Remember();
             }
         }
+        // ---- the developer's hand
+        static readonly float[] Hours = { 8.67f, 8.9f, 9.5f, 10.2f, 11.5f, 12.4f, 14, 16.2f, 18.2f };
+        /// What he is doing, in a word or two.
+        public string Activity => daniel.Walking ? "walking" : House.I.nodes[daniel.Node].name switch { "sink" => "at the sink", "stove" => "cooking", "table_d" => "at the table", "armchair" => "reading", "fire" => "at the stove", "bench" => "at the workbench", "chop" => "chopping wood", "parents_bed" => "in bed", "microwave" => "setting the clock", "emily_desk2" => "with Emily", "window" => "at the window", _ => "standing" };
+        /// The hour alone. What was missed in between stays missed; in the open evening the family takes up what belongs to the new hour.
+        public void SetTime(float minutes) { HouseTime.I.Set(minutes); S.minutes = minutes; lastMeal = minutes - 179; if (S.stage >= Free) Restart(null); }
+        /// A whole stage: the hour, the house and what has been said are set as that stage expects to find them.
+        public void Select(int stage)
+        {
+            foreach (var f in stage switch { <= 4 => new[] { "clock mine", "mum", "log", "singing", "cold", "theme" }, <= 5 => new[] { "clock mine", "log" }, _ => new string[0] }) S.flags.Remove(f); if (stage < 7) foreach (var a in FindObjectsByType<SwitchAnomaly>(FindObjectsSortMode.None)) a.Undo();
+            lastMeal = -999; HouseTime.I.Set(HouseTime.I.Day * 1440 + Hours[stage] * 60); S.minutes = HouseTime.I.Minutes; S.stage = stage; Restart(null); if (stage > 0 && P) { P.Held = -1; P.Frozen = false; P.Locked = false; P.Shiver = 0; Game.I.UI.ShowGame(); StartCoroutine(Game.I.UI.Fade(0, .4f)); Sound.I.Muffle(22000, .3f); } Game.I.Remember();
+        }
+        public static readonly (string name, string note)[] EventNames = {
+            ("Microwave clock fails", "The digits break, midnight blinks, Daniel comes and sets it."), ("Something has moved", "The light switch anomaly: the chair at the window."), ("Daniel alone in the toolshed", "What he says when nobody is supposed to hear. Be within earshot of the bench."), ("Breakfast talk", "Daniel and Emily at the table."), ("The drawing", "Daniel and Emily at her desk."), ("Dinner talk", "Daniel and Emily at the table, later."), ("Footsteps overhead", "Slow steps on the loft floor."), ("Emily almost answers", "One word, from her room."), ("He walks through her", "The cold, and what he feels of it."), ("The theme, broken", "The short version of the main theme.") };
+        /// Plays one event by name. Returns why not, or null.
+        public string Trigger(string name)
+        {
+            if (name == "Something has moved") { var a = FindFirstObjectByType<SwitchAnomaly>(); if (!a) return "There is no such thing in this scene."; a.Force(); return null; } if (name == "He walks through her") { S.flags.Remove("cold"); Cold(); return null; } if (name == "The theme, broken") { Sound.I.Play("theme_broken", P.transform.position); return null; } if (S.stage == 0) return "Claire is still waking. Choose a later stage first.";
+            IEnumerator e = name switch { "Microwave clock fails" => Broken(), "Daniel alone in the toolshed" => Talk("bench", null, "d_gar_1", "d_gar_2", "d_gar_3", "d_gar_4", "d_gar_5"), "Breakfast talk" => Talk("table_d", "table_e", "d_bf_1", "e_bf_1", "d_bf_2", "e_bf_2", "e_bf_3", "d_bf_3", "d_bf_4"), "The drawing" => Talk("emily_desk2", "emily_desk", "d_up_2", "e_up_2", "d_up_3", "e_up_3", "d_up_4", "d_up_5"), "Dinner talk" => Talk("table_d", "table_e", "d_end_1", "e_end_1", "d_end_2"), "Footsteps overhead" => Overhead_(), "Emily almost answers" => Talk(null, "emily_desk", "e_mum"), _ => null }; if (e == null) return "Unknown event."; Restart(e); return null;
+        }
+        IEnumerator Broken() { yield return Glitch(); yield return D("d_clock_1"); yield return daniel.Go("microwave"); yield return D("d_clock_2"); yield return microwave.Reset(); clockBroken = false; yield return D("d_clock_3"); }
+        IEnumerator Talk(string d, string e, params string[] ids) { if (d != null) daniel.PutAt(d); if (e != null) emily.PutAt(e); yield return Wait(.8f); foreach (var id in ids) { yield return id[0] == 'e' ? E(id) : D(id); yield return Wait(.7f); } }
+        IEnumerator Overhead_() { foreach (var p in Overhead) { At("step_above_slow", p, 1, .1f); yield return Wait(1.5f); } }
+        /// Ends whatever was going on, cleanly, plays e if there is one, and takes the stage up from its beginning.
+        void Restart(IEnumerator e) { StopAllCoroutines(); Dialogue.I.Clear(); S.placed = false; clockBroken = false; microwave.Show(DigitalClock.Mode.Time); StartCoroutine(After(e)); }
+        IEnumerator After(IEnumerator e) { if (e != null) { Doing = "event"; yield return e; } keep = true; yield return Run(); }
+        bool keep;
         /// For checks: go straight to a stage.
         public void Jump(int stage) { StopAllCoroutines(); Dialogue.I.Clear(); S.stage = stage; S.placed = false; StartCoroutine(Run()); }
         void Stand(int s)
@@ -43,7 +70,7 @@ namespace UnwrittenMemories
         static Vector3 Pull(Transform chair) => chair.forward * -.28f;
 
         // ---- small verbs
-        string Where => House.I.Claire; bool Near(Vector3 p, float r) => (P.transform.position - p).magnitude < r; bool Downstairs => Where == "living" || Where == "hall" && P.transform.position.y < House.I.At("hall").y + 1.5f;
+        string Where => House.I.Claire; bool Near(Vector3 p, float r) => P && (P.transform.position - p).magnitude < r; bool Downstairs => Where == "living" || Where == "hall" && P.transform.position.y < House.I.At("hall").y + 1.5f;
         static IEnumerator Wait(float s) { yield return new WaitForSeconds(s); }
         /// Waits for her, but not for ever. Little things go on happening meanwhile.
         static IEnumerator Until(Func<bool> ready, float patience, Func<IEnumerator> meanwhile = null) { float end = Time.time + patience; while (Time.time < end && !ready()) { if (meanwhile != null) yield return meanwhile(); else yield return new WaitForSeconds(.25f); } }
@@ -53,13 +80,13 @@ namespace UnwrittenMemories
         /// Carried by somebody: lifted, held at the height of a hand, set down.
         IEnumerator Carry(Transform thing, Transform to, string place, string cue)
         {
-            Vector3 a = thing.position; Quaternion r = thing.rotation; Vector3 Hand() => daniel.transform.position + daniel.Facing * .34f + Vector3.up * 1.06f;
-            for (float t = 0; t < 1; t += Time.deltaTime / .7f) { thing.position = Vector3.Lerp(a, Hand(), t * t * (3 - 2 * t)); yield return null; }
+            Vector3 off = Off, a = thing.position; Quaternion r = thing.rotation; Vector3 Hand() => daniel.transform.position + daniel.Facing * .34f + Vector3.up * 1.06f;
+            for (float t = 0; t < 1; t += Time.deltaTime / .7f) { thing.position = Vector3.Lerp(a + Off - off, Hand(), t * t * (3 - 2 * t)); yield return null; }
             StartCoroutine(daniel.Go(place, .85f)); yield return null; while (daniel.Walking) { thing.position = Vector3.Lerp(thing.position, Hand() + Vector3.up * (Mathf.Sin(Time.time * 5) * .012f), 1 - Mathf.Exp(-9 * Time.deltaTime)); yield return null; }
-            a = thing.position; for (float t = 0; t < 1; t += Time.deltaTime / .8f) { float e = t * t * (3 - 2 * t); thing.SetPositionAndRotation(Vector3.Lerp(a, to.position, e), Quaternion.Slerp(r, to.rotation, e)); yield return null; }
+            off = Off; a = thing.position; for (float t = 0; t < 1; t += Time.deltaTime / .8f) { float e = t * t * (3 - 2 * t); thing.SetPositionAndRotation(Vector3.Lerp(a + Off - off, to.position, e), Quaternion.Slerp(r, to.rotation, e)); yield return null; }
             Set(thing, to); Sound.I.Play(cue, to.position);
         }
-        IEnumerator Slide(Transform t, Vector3 to, float s = .9f) { Vector3 a = t.position; if ((a - to).sqrMagnitude < .001f) yield break; Sound.I.Play("chair_scrape", a); for (float k = 0; k < 1; k += Time.deltaTime / s) { t.position = Vector3.Lerp(a, to, k * k * (3 - 2 * k)); yield return null; } t.position = to; }
+        IEnumerator Slide(Transform t, Vector3 to, float s = .9f) { Vector3 off = Off, a = t.position; if ((a - to).sqrMagnitude < .001f) yield break; Sound.I.Play("chair_scrape", a); for (float k = 0; k < 1; k += Time.deltaTime / s) { t.position = Vector3.Lerp(a, to, k * k * (3 - 2 * k)) + Off - off; yield return null; } t.position = to + Off - off; }
         IEnumerator Sit() { yield return Slide(chairDaniel, chairD + Pull(chairDaniel)); At("sit_down", "table_d", 1, .5f); yield return Wait(.6f); }
         IEnumerator Rise() => Slide(chairDaniel, chairD);
         void Cold() => StartCoroutine(ColdRun());
@@ -105,7 +132,7 @@ namespace UnwrittenMemories
         IEnumerator Upstairs()
         {
             yield return daniel.Go("emily_desk2"); yield return Until(() => Where is "emily" or "landing", 80, Drawing); yield return Wait(.6f); At("page_turn", "emily_desk"); yield return D("d_up_2"); yield return E("e_up_2"); yield return Wait(.7f); yield return D("d_up_3"); yield return E("e_up_3"); yield return Wait(1.7f); yield return D("d_up_4");
-            drawing.SetActive(true); At("page_turn", "emily_desk"); yield return Wait(.8f); yield return D("d_up_5"); yield return Wait(1);
+            drawing.SetActive(true); At("page_turn", "emily_desk"); yield return Wait(.8f); yield return D("d_up_5"); if (Where is "emily" or "landing" && S.Once("theme")) { yield return Wait(2.5f); Sound.I.Play("theme_broken", P.transform.position); yield return Wait(9); } yield return Wait(1);
         }
         IEnumerator Drawing() { At("crayon", "emily_desk", 1, .75f); yield return Wait(Random.Range(2.5f, 5)); if (Random.value < .2f) { yield return E("e_g_4"); if (S.Once("singing")) yield return D("d_am_4"); } }
         // ---- stage 4: the plate
@@ -160,7 +187,7 @@ namespace UnwrittenMemories
             yield return daniel.Go("hall_front"); yield return D("d_back_1"); yield return daniel.Go("living_in"); if (!living.Lit) { living.Set(true, true); At("switch", "living_in", 1, 1.1f); } yield return Fire(); yield return daniel.Go("table_d"); yield return Sit();
             yield return Until(() => Where == "living", 90, Dinner); yield return Wait(2); yield return D("d_end_1"); yield return Wait(1.4f); At("cutlery", "table_e", .5f, .8f); yield return Wait(1); yield return E("e_end_1"); yield return Wait(2); yield return D("d_end_2"); yield return Wait(1.2f);
             if (Where == "living" || Near(House.I.At("table_d"), 8)) yield return Say.ClaireNow("c_end_1"); yield return Wait(2); yield return Rise(); yield return daniel.Go("hall_front"); yield return D("d_end_3"); porchSwitch.Family(true); yield return Wait(2.6f); yield return Say.ClaireNow("c_end_2"); yield return Wait(2.2f);
-            S.stage = Free; Game.I.Remember(); P.Locked = true; Sound.I.Play("end_tone", P.transform.position); Sound.I.FadeWorld(.35f, 3); yield return Game.I.UI.Fade(1, 3.2f); yield return Game.I.UI.Card("Unwritten Memories", 5); Sound.I.FadeWorld(1, 4); yield return Game.I.UI.Fade(0, 3); P.Locked = false; Game.I.UI.ShowGame();
+            S.stage = Free; Game.I.Remember(); P.Locked = true; Sound.I.Play("theme_close", P.transform.position); Sound.I.FadeWorld(.35f, 3); yield return Game.I.UI.Fade(1, 3.2f); yield return Game.I.UI.Card("Unwritten Memories", 5); Sound.I.FadeWorld(1, 4); yield return Game.I.UI.Fade(0, 3); P.Locked = false; Game.I.UI.ShowGame();
         }
         static IEnumerator Chopping() { while (true) { for (int i = 0, n = Random.Range(2, 5); i < n; i++) { At("chop", "chop", 1, .5f); yield return new WaitForSeconds(Random.Range(1.7f, 2.6f)); } At("logs_stack", "chop", 1, .3f); yield return new WaitForSeconds(Random.Range(5, 9)); } }
         IEnumerator Dinner() { At("cutlery", Random.value < .6f ? "table_d" : "table_e", .6f, .8f); yield return Wait(Random.Range(2.5f, 5)); if (Random.value < .25f) At("mug_down", "table_d", .7f, .8f); }

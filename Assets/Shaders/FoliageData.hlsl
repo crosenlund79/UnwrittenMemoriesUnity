@@ -24,6 +24,7 @@ float4 _UMWind;   // xz direction, y gust speed, w strength (set by WindControll
 
 AttributesMesh ApplyMeshModification(AttributesMesh input, float3 timeParameters)
 {
+    if (_Anisotropy < -.5) return input;   // stone, logs, stumps, anything indoors: rigid
     float t = timeParameters.x; float4x4 o2w = GetObjectToWorldMatrix();
     float3 root = GetAbsolutePositionWS(float3(o2w._m03, o2w._m13, o2w._m23)); float2 dir = _UMWind.xz;
     float gust = .55 + .45 * sin(dot(root.xz, dir) * .07 - t * .55 * _UMWind.y) * sin(dot(root.xz, float2(-dir.y, dir.x)) * .05 + t * .23);

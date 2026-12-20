@@ -82,7 +82,7 @@ namespace UnwrittenMemories.EditorTools
         public GameObject Build(string name, Transform parent, bool collide = true, SurfaceKind? surface = null)
         {
             var g = new GameObject(name); g.transform.SetParent(parent, false); var mesh = Stage.Keep(ToMesh(name)); g.AddComponent<MeshFilter>().sharedMesh = mesh; var r = g.AddComponent<MeshRenderer>(); r.sharedMaterials = order.Select(x => { var m = MaterialBuilder.Find(x); if (!m) Debug.LogWarning("no material " + x); return m; }).ToArray(); r.shadowCastingMode = ShadowCastingMode.TwoSided;
-            if (collide) g.AddComponent<MeshCollider>().sharedMesh = mesh; if (surface.HasValue) g.AddComponent<Surface>().kind = surface.Value; GameObjectUtility.SetStaticEditorFlags(g, (StaticEditorFlags)~0 & ~StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccluderStatic); return g;
+            if (collide) g.AddComponent<MeshCollider>().sharedMesh = mesh; if (surface.HasValue) g.AddComponent<Surface>().kind = surface.Value; GameObjectUtility.SetStaticEditorFlags(g, StaticEditorFlags.ContributeGI | StaticEditorFlags.ReflectionProbeStatic); return g;
         }
     }
 }

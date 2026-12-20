@@ -8,7 +8,7 @@ namespace UnwrittenMemories
     [ExecuteAlways]
     public class ScatterField : MonoBehaviour
     {
-        public ScatterData data; readonly List<GameObject> live = new();
+        public ScatterData data; readonly List<GameObject> live = new(); public IReadOnlyList<GameObject> Live => live;
         void OnEnable() => Build();
         void OnDisable() => Clear();
         public void Clear() { foreach (var g in live) if (g) { if (Application.isPlaying) Destroy(g); else DestroyImmediate(g); } live.Clear(); }

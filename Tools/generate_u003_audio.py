@@ -1,7 +1,7 @@
 """U003/U004, the cabin haunting: the family's voices and the sounds of a winter house. ElevenLabs, the project's existing account.
 Key from ELEVENLABS_API_KEY, never printed. Lines: Assets/Resources/Dialogue.txt (the game reads its subtitles from the same file). Takes are cached in Tools/audio_raw/u003, manifest Docs/audio_u003_manifest.csv: nothing is requested twice.
 The voice ids live only here; the game addresses lines by id. Next step: python Tools/prepare_u003_audio.py
-usage: python generate_u003_audio.py voice|sfx|test [credit cap for this run, default 6000]"""
+usage: python generate_u003_audio.py voice|sfx|music|test [credit cap for this run, default 6000]"""
 import sys, os, json, csv, time, threading, urllib.request, urllib.error, concurrent.futures as cf
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RAW = os.path.join(ROOT, 'Tools', 'audio_raw', 'u003'); MAN = os.path.join(ROOT, 'Docs', 'audio_u003_manifest.csv')
 MODE = sys.argv[1]; CAP = int(sys.argv[2]) if len(sys.argv) > 2 else 6000; os.makedirs(RAW, exist_ok=True)
@@ -57,6 +57,14 @@ SFX = {     # name: (seconds, loop, takes, prompt)
  'menu_loop': (28, True, 1, 'Extremely quiet dark ambient bed for a winter horror game, low bowed metal and distant breath like wind, sparse, sorrowful, no rhythm, no melody.'),
  'end_tone': (12, False, 2, 'One lonely soft felt piano note answered by a low bowed cello harmonic that slowly fades into winter wind, sorrowful, unresolved.'),
 }
+SFX.update({     # U004-R1: what waits in the trees
+ 'shadow_groan': (5, False, 3, 'A deep layered inhuman groan rising from under the ground, many low strained throats and bending timber, slow, close, no words.' + DRY),
+ 'shadow_seize': (3, False, 1, 'Something soft and heavy rushes in across snow from all sides and tightens, cloth and breath and a low choking rumble, then a dull thump.' + DRY),
+ 'snow_drag': (7, False, 1, 'A body dragged down into deep snow, heavy compressing crunches, muffled scraping that closes over and goes silent.' + DRY),
+ 'snow_gust': (6, False, 2, 'A sudden dense gust of wind driving fine dry snow through a spruce forest at night, swelling and then dying away.'),
+})
+# One piece, one motif. The quiet in-game version is cut from the same recording by prepare_u003_audio.py.
+MUSIC = {'theme_main': (96000, 'Original main theme for a melancholic Scandinavian psychological horror game. Very slow, 50 bpm, D minor. A sparse, memorable five-note motif on an old felt upright piano, D, F, E, A, then a long unresolved C sharp, played alone with long silences between phrases, returning three times with one note changed. From the second phrase a distant solo cello answers with slow bowed long tones. Underneath, an uneasy low ambient drone and faint bowed metal. Intimate, cold, grieving, restrained. No drums, no choir, no big crescendo, no jump scare. Begins with the bare piano motif and ends on the bare piano motif dying into silence. Instrumental only.')}
 lock = threading.Lock(); spent = 0
 def call(path, body):
     r = urllib.request.Request(API + path, data=json.dumps(body).encode(), headers={'xi-api-key': K, 'Content-Type': 'application/json'})
@@ -87,6 +95,8 @@ if MODE in ('voice', 'test'):
         i, takes, sub, perf = line.rstrip('\n').split('|'); v = VOICES[i[0]]; text = perf or sub
         if MODE == 'test' and i not in ('c_wake_1', 'd_hall_2', 'e_g_5'): continue
         for k in range(1, int(takes) + 1): jobs.append((f'vo_{i}_{k}.mp3', f'/text-to-speech/{v}?output_format=mp3_44100_192', dict(text=text, model_id='eleven_v3', voice_settings=dict(stability=.5)), ['tts', v, 'eleven_v3', '', '', text]))
+elif MODE == 'music':
+    for n, (ms, p) in MUSIC.items(): jobs.append((f'{n}_1.mp3', '/music?output_format=mp3_44100_192', dict(prompt=p, music_length_ms=ms, model_id='music_v1', force_instrumental=True), ['music', '', 'music_v1', ms // 1000, False, p]))
 else:
     for n, (s, loop, takes, p) in SFX.items():
         for k in range(1, takes + 1): jobs.append((f'{n}_{k}.mp3', '/sound-generation?output_format=mp3_44100_192', dict(text=p[:450], duration_seconds=max(s, .5), loop=loop, prompt_influence=.55, model_id='eleven_text_to_sound_v2'), ['sfx', '', 'eleven_text_to_sound_v2', s, loop, p]))

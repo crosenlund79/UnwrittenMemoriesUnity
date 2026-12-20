@@ -14,7 +14,7 @@ namespace UnwrittenMemories
         public const int Current = 3;
         public int version = Current;
         public bool started; public int stage; public float minutes = 520;                 // 08:40, the twentieth of December
-        public List<string> flags = new(); public Vector3 at; public float yaw; public bool placed;
+        public List<string> flags = new(); public Vector3 at; public float yaw; public bool placed; public int refusals;
 
         public bool Has(string f) => flags.Contains(f);
         /// True the first time only.
