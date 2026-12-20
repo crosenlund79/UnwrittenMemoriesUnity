@@ -1,6 +1,6 @@
 # Unwritten Memories — Game Design Document
 
-**Revision:** 1.0 — 20 December 2026  
+**Revision:** 1.1 — 20 December 2026  
 **Project:** UnwrittenMemoriesUnity (Unity, Windows x64)  
 **Status:** New creative direction; implementation milestones require owner approval.  
 **Audience:** Chris / FrogBox Games, Claude and other development collaborators. **FULL STORY SPOILERS.**
@@ -15,18 +15,18 @@ Prioritize making the experience look, sound and feel like a cohesive horror gam
 
 ## 2. Premise and experience (Established)
 
-Claire is on a family vacation in an isolated winter cabin in northern Norway with her husband and two children. She died horribly in the cabin during the night while the family slept. She does not know she is dead. Her family does not know either: the car is missing, and initially they assume she drove to town to buy dinner.
+Claire is on a family vacation in an isolated winter cabin in northern Norway with her husband Daniel and their only daughter Emily. Both adults are already dead when the game begins, but neither understands this. Daniel believes Claire is missing: the car is gone, and initially he assumes she drove to town to buy dinner. The exact circumstances of both deaths, the missing car and Emily's actual fate remain open.
 
-The player inhabits Claire in first person. She experiences the cabin and its surroundings as if she is alive, but cannot see the other family members or herself. They inhabit the same physical property, have lives of their own and can be heard. They cannot see or hear her ordinary attempts at communication. Claire gradually learns that she can influence their world, but increased emotional intensity can lead to dangerous, involuntary manifestations.
+The player inhabits Claire in first person. She experiences the cabin and its surroundings as if she is alive, but cannot see the other family members or herself. Daniel appears to inhabit the same property and follows a plausible household routine. He cannot ordinarily see or hear Claire, and neither parent receives reliable direct replies from Emily. Instead, the child's presence is conveyed through faded memories, indistinct replies, footsteps and laughter; Daniel answers these fragments as though he can understand them perfectly. Claire gradually learns to affect the shared property, but increased emotional intensity can lead to dangerous, involuntary manifestations.
 
-The secret basement becomes a central mystery that Claire and the family discover over time. Her husband's growing fear, her children's distress, and her own frustrated attempts to make contact are the emotional core. The intended tragic ending is that Claire's overwhelming manifestation kills the family as they attempt to leave; the precise staging and presentation remain open. No graphic depiction of their deaths is required.
+The secret basement remains a central mystery. Daniel's growing fear, the elusive presence of Emily, and Claire's own frustrated attempts to make contact are the emotional core. The earlier finale in which Claire actually kills her living family no longer applies. A perceived departure, catastrophic manifestation and tragic aftermath remain possible narrative beats; whether they are a distorted recollection of the original tragedy or something else is open. Do not decide Emily's fate or the precise ending without owner approval.
 
 The player should progressively understand the supernatural rules and the mystery through consistent environmental evidence, dialogue and reactions. Ambiguity about the truth is desirable; ambiguity about whether the controls or game are broken is not.
 
 ### Design pillars
 - **Intimate psychological horror:** one recognisable home, ordinary family life increasingly disrupted.
-- **Two realities, one household:** invisible but physically grounded family members, shared consequences and distinct perceptions.
-- **Helplessness becomes danger:** Claire initially cannot reach the people she loves; growing power threatens them.
+- **Overlapping realities, one household:** two dead adults unaware of their condition, an elusive child's presence, shared consequences and distinct perceptions.
+- **Helplessness becomes danger:** Claire initially cannot reach the people she loves; growing power threatens their perceived household.
 - **Darkness and sound:** restrained light, directional audio, silence and subtle moving silhouettes carry the horror.
 - **A coherent story:** interactions reveal new information or affect emotional stakes. No disconnected attraction-style horror rooms.
 
@@ -44,7 +44,7 @@ A fictional isolated property in the Stabbursdalen area of northern Norway, in t
 - Walkable grounds and a surrounding forest, not a sprawling open world. No unrelated locations or memory portals.
 - An in-world Norwegian-language local map establishes the location. A physical calendar has preceding days crossed out to around December 20. Ordinary Christmas decorations, belongings and holiday preparations make the cabin feel occupied.
 
-**Proposed layout:** two compact above-ground floors, with a living/dining area, kitchen, bathroom, entry and stairs; children's rooms upstairs, parents' room and necessary storage. Allocate approximately 185 m² across the floors and account for the basement in the overall footprint planning. Keep routes readable, especially stairs, doors and access to the garage/shed. Final layout and the basement's size are subject to review.
+**Proposed layout:** two compact above-ground floors, with a living/dining area, kitchen, bathroom, entry and stairs; Emily's room upstairs, parents' room and necessary storage. Allocate approximately 185 m² across the floors and account for the basement in the overall footprint planning. Keep routes readable, especially stairs, doors and access to the garage/shed. Final layout and the basement's size are subject to review.
 
 ### Forest
 The forest should be considerably denser than U000 while remaining traversable. Trees should almost always be close, with irregular spacing, undergrowth and occluding trunks rather than tree-grid corridors. Nearby routes allow exploration of the shoreline, woods and outbuildings. The forest is both a place to investigate and a source of dread; the cabin remains a recognizable anchor.
@@ -70,20 +70,20 @@ Farther from the cabin, fog gradually thickens and visibility decreases. If Clai
 | Character | Role | Arc |
 | --- | --- | --- |
 | Claire | Adult female protagonist, mother, wife; dead but unaware | Confusion, attempts to reconnect, fear/frustration, growing power, loss of control |
-| Husband | Father, protective of both children | Initial reassurance, worry, private grief, sleep deprivation, unsteady composure, urgent decision to leave |
-| Two children | Young enough that the father initially shields them from the seriousness of events | Ordinary holiday activity, confusion about Mum, increasingly frightened by events and their father's behavior |
+| Daniel | Father and husband; dead but unaware; protective of Emily | Initial reassurance, worry, private grief, sleep deprivation, unsteady composure |
+| Emily | Only daughter; presence experienced through faded memories; actual fate unresolved | Apparently ordinary holiday activity, fragments of responses, increasing ambiguity |
 
-**Proposed, not canon:** Daniel (39), Emily (9), Oliver (5). Confirm names and ages before locking the casting and recording scripts. Use Mum/Dad naturally; no surname is required.
+**Established cast:** Claire, Daniel and Emily; no second child. **Proposed ages:** Daniel 39, Emily 9. Confirm ages before locking the casting and recording scripts. Use Mum/Dad naturally; no surname is required.
 
-Claire retains ElevenLabs voice ID `zwXJekcXXhKWo2NhxDc5`. Create distinct, believable voices for the other three characters; obtain approval for voice choices and any new paid generation budget before bulk production. Reuse existing compatible assets where helpful. Record natural short exchanges, interruptions, breaths, crying and varied emotional states rather than long synthetic-sounding speeches. Keep the same voice identity across emotional takes. All performances must sound like a family, not exposition read aloud.
+Claire retains ElevenLabs voice ID `zwXJekcXXhKWo2NhxDc5`. Daniel receives a distinct, believable adult voice. Emily's intelligible dialogue must be kept to an absolute minimum; use sparse, deliberately indistinct memory fragments and subtitles where an authored exchange requires meaning. Daniel reacts to these as if he heard her clearly. Use appropriately sourced audio and restrained muffling, distance, occlusion and memory-like treatment; avoid conspicuous synthetic distortion. Keep audio sources replaceable and obtain approval for voice choices and any new paid generation budget before bulk production. Reuse existing compatible assets where helpful. Record natural short exchanges, interruptions, breaths, crying and varied emotional states rather than long synthetic-sounding speeches. Keep the same voice identity across emotional takes. All performances must sound like a family, not exposition read aloud.
 
-Daniel's worry is initially hidden from the kids. Occasionally he sends them to their rooms and retreats to the garage or shed, where the player may hear him sob or whimper, e.g. “Love… where are you?” Over subsequent nights his voice becomes audibly more exhausted and unstable; the children should react to this in age-appropriate ways. Use affectionate/ordinary conversations early so later distress has weight.
+Daniel's worry is initially hidden from Emily. Occasionally he asks her to go to her room and retreats to the garage or shed, where the player may hear him sob or whimper, e.g. “Love… where are you?” Over subsequent nights his voice becomes audibly more exhausted and unstable; Emily's apparent reactions are sparse, ambiguous memory fragments. Use affectionate/ordinary conversations early so later distress has weight.
 
-Claire speaks and responds to what she hears. If the family calls her name, she may answer, but they continue as though they heard nothing. When Claire calls out, the family does not answer her directly. Make these situations feel intentionally unsettling rather than like missing NPC scripts. Exceptions are authored supernatural events, not ordinary conversation.
+Claire speaks and responds to what she hears. If Daniel calls her name, she may answer, but he continues as though he heard nothing. When Claire calls out to Daniel or Emily, she receives no reliable direct reply. Both parents may address Emily; Daniel behaves as though he understands her muffled replies. Make these situations feel intentionally unsettling rather than like missing NPC scripts. Exceptions are authored supernatural events, not ordinary conversation.
 
 ## 6. The living household (Established)
 
-Simulate the three family members as independent, spatially located actors without rendered human models. They must have a living routine while Claire explores, including moving between rooms, conversations, meals, rest, children's play, opening and closing doors and occasional visits to outbuildings. Their lives continue even when the player is not watching. The father becomes less able to sleep as the story progresses.
+Simulate Daniel as a spatially located invisible actor with a plausible daily routine: moving between rooms, meals, rest, opening and closing doors, and visits to outbuildings. His activity continues when Claire is not watching, and he becomes less able to sleep as the story progresses. Emily is represented by carefully staged spatial traces and memory events that may appear to form a routine; do not require a fully independent visible or speaking child NPC. Neither parent knows the truth. A proposed clue is a breakfast Daniel serves and later clears despite it remaining untouched.
 
 Mix everyday autonomous behavior with authored narrative sequences. Script important scenes and synchronize the participants while leaving the player able to move. Family members respond in a believable way to physical incidents, furniture and door state; they are not merely disembodied voice triggers.
 
@@ -93,13 +93,13 @@ Mix everyday autonomous behavior with authored narrative sequences. Script impor
 - The holiday schedule should feel ordinary: waking, meals, play, time alone and sleep. As days/nights progress, the father sleeps less and concern escalates. Actual gameplay time may be compressed or advanced through story gates; the time scale and number of days are open.
 
 ### Spatial audio and accessibility
-Steam Audio and spatial emitters should make the location, distance, occlusion and movement of each family member credible. Hear footsteps from above, from the room next door or from stairs; differentiate the player, adults and children. Doors and walls muffle sound. Escalating footsteps upstairs can be particularly unsettling.
+Steam Audio and spatial emitters should make the location, distance, occlusion and movement of each family member credible. Hear footsteps from above, from the room next door or from stairs; differentiate Claire, Daniel and Emily's apparent footsteps or other traces. Doors and walls muffle sound. Escalating footsteps upstairs can be particularly unsettling.
 
-Most substantial dialogue is delivered while Claire is within plausible listening distance, but optional talk can happen elsewhere. Never broadcast every line globally or make the family follow Claire unnaturally just to deliver dialogue. If speech is not intended to be understood, play muffled indistinct conversation rather than fully intelligible words; subtitles show e.g. [Distant conversation], not the private content. Subtitle every intelligible line, including Claire's, and caption important nonverbal sounds where appropriate. Ensure central plot revelations remain discoverable if the player misses an optional conversation (revisit, alternative clue, or another believable conversation).
+Most substantial dialogue is delivered while Claire is within plausible listening distance, but optional talk can happen elsewhere. Never broadcast every line globally or make the family follow Claire unnaturally just to deliver dialogue. If speech is not intended to be understood, play muffled indistinct conversation rather than fully intelligible words; subtitles show e.g. [Distant conversation], not the private content. Subtitle every intelligible line, including Claire's, and caption important nonverbal sounds where appropriate. Emily's muffled memory replies are a specific authored exception: subtitles may convey the words Daniel believes he heard when that is narratively intended. Otherwise use a neutral caption such as [Indistinct reply] and preserve the uncertainty. Ensure central plot revelations remain discoverable if the player misses an optional conversation (revisit, alternative clue, or another believable conversation).
 
 ## 7. Two realities and shared objects (Established)
 
-The living family and Claire perceive the same physical space differently. A lamp Claire sees switched on need not be switched on for the family; conversely, they may use a light that gives Claire little benefit. Avoid a second fully rendered world or duplicated scenes merely to implement this distinction.
+Daniel and Claire perceive the same physical space differently; Emily's apparent presence is another layer of memory, not proof she is physically there. A lamp Claire sees switched on need not be switched on for the family; conversely, they may use a light that gives Claire little benefit. Avoid a second fully rendered world or duplicated scenes merely to implement this distinction.
 
 **Proposed model:** a shared physical state for objects, fixtures and doors, plus separate perception/lighting and event state. Maintain coherent consequences (e.g. a shattered bulb is broken in both worlds) and persist changes. Invisible family actors can manipulate objects. Animate only what Claire reasonably perceives: a door handle turning, door swinging, thermostat changing, a carried lightbulb floating/bobbing through the air. When the father replaces a bulb, obscure the fiddly insertion behind the shade; play the screwing sound rather than rendering invisible hands. Everyday interactions should be subtle and readable, not constant exaggerated floating props.
 
@@ -118,13 +118,13 @@ Involuntary overloads occur when emotional intensity rises too far, too quickly.
 ### Approved overload events
 | Event | Claire's experience | Consequences in the family's world |
 | --- | --- | --- |
-| Spiders | Claire's own spider phobia manifests as a swarm; she screams | Children scream in their rooms; father urgently runs upstairs to investigate |
+| Spiders | Claire's own spider phobia manifests as a swarm; she screams | An apparent scream from Emily's room; father urgently runs upstairs to investigate |
 | Shattering lightbulbs | Sudden startling break and loss of light | Bulbs physically break in both realities. Father fetches a replacement from the shed and changes it; Claire may see the floating bulb and hear installation |
 | Sudden cold | Rapid cold, potentially frost or breath effects | Thermostats are repeatedly adjusted; father mutters that the temperature should already be high enough |
-| Door disturbance | Doors suddenly slam or become difficult to open | Family responds, particularly father attempting to reach or reassure children; temporary obstruction rather than permanent softlock |
-| Ornament | Christmas ornament vibrates faster and faster until it shatters | Children call Dad to see it; if Claire reaches the scene she witnesses the break, otherwise hears the sound and response |
+| Door disturbance | Doors suddenly slam or become difficult to open | Family responds, particularly father attempting to reach or reassure Emily; temporary obstruction rather than permanent softlock |
+| Ornament | Christmas ornament vibrates faster and faster until it shatters | An indistinct call from Emily prompts Dad to investigate; if Claire reaches the scene she witnesses the break, otherwise hears the sound and response |
 | Running taps | Unexpected taps open, unsettling running-water sound | Father turns them off before overflow becomes substantial; no flooded floor or expensive whole-room wetness simulation |
-| Scream | A powerful vocal manifestation pierces both realities | House trembles, children react, father may recognize something of Claire; potential late turning point |
+| Scream | A powerful vocal manifestation pierces both realities | House trembles, Emily's apparent presence reacts, father may recognize something of Claire; potential late turning point |
 
 Events should feel authored, escalate at different times and be observable from multiple positions. Do not repeat the same major scare so often it loses meaning. Family reactions happen even when Claire is absent. Consequences persist logically, and repairs are part of family life.
 
@@ -148,19 +148,19 @@ The family and Claire gradually discover a hidden basement beneath/associated wi
 
 ## 10. Narrative progression
 
-The following act structure is **proposed**; only the underlying premise, key events and tragic ending are established. Treat the stages as progression of tension rather than fixed days or exact ordering.
+The following act structure is **proposed**; only the underlying premise and key events are established; the ending must be reconsidered in light of both adults being dead. Treat the stages as progression of tension rather than fixed days or exact ordering.
 
 | Act | Claire | Family | Possible beats |
 | --- | --- | --- | --- |
 | I — Absence | Assumes she is alive; tries to find and speak to loved ones | Thinks Mum has driven into town; continues vacation routine | Listen to breakfast/holiday plans, note missing car, clock anomaly, first eerie mirror |
-| II — Neither seen nor heard | Ordinary contact repeatedly fails; first deliberate small influence | Concern grows as Claire fails to return; father shields children | Dad resets appliance clock; outside exploration returns to cabin; private grief |
+| II — Neither seen nor heard | Ordinary contact repeatedly fails; first deliberate small influence | Concern grows as Claire fails to return; Daniel shields Emily | Dad resets appliance clock; outside exploration returns to cabin; private grief |
 | III — Disturbance | Emerging power becomes frightening; first overloads | Strange incidents start disrupting the home | Ornament/taps/cold/spiders/bulbs; repair routines; exhaustion; shadows, sleep paralysis |
-| IV — The hidden truth | Increasingly understands her death and the danger of her power | Discovers there is much more wrong with cabin than a missing person | Secret basement clues and discovery, major manifestations, family debates leaving |
-| V — Departure | Desperately wants to reach or retain her family; loses control | Family decides to leave despite the winter | Catastrophic manifestation during departure; tragic outcome, quiet aftermath |
+| IV — The hidden truth | Increasingly understands her death and begins questioning Daniel's reality | Daniel discovers contradictions in his routine and Emily's apparent presence | Secret basement clues, manifestations, evidence of both adults' deaths |
+| V — Departure (proposed) | Desperately wants to reconnect; may lose control | Daniel may attempt to leave with Emily as part of his perceived reality | Possible catastrophic manifestation and quiet aftermath; true events and Emily's fate remain open |
 
 Let the evidence build from incomplete hints to readable truths. Do not reserve the entire explanation for a final twist. The game must continue to be intelligible even when the player figures out Claire's death early. Her emotional response and the consequences for her loved ones then carry the horror. Avoid assigning the family malicious motives without an explicit narrative decision.
 
-**Proposed final image:** the cabin is silent after the catastrophe, with no family conversations or footsteps. A familiar analogue clock continues ticking. The precise ending, whether Claire finally understands what she has done, and how the title ultimately relates to the story are for later approval.
+**Proposed final image:** the cabin is silent after the catastrophe, with no family conversations or footsteps. A familiar analogue clock continues ticking. The precise ending, whether Claire and Daniel finally understand what happened to them, and how the title ultimately relates to the story are for later approval.
 
 ## 11. Technical design guidance (Proposed unless stated)
 
@@ -185,7 +185,7 @@ These are candidate commissions, not a request to execute all of them. Owner app
 | Milestone | Focus | Playable result |
 | --- | --- | --- |
 | U003 — The Isolation | Rescope the environment; dark snowy cabin, garage/shed, forest, aurora, fog and soft forest return | A small believable property that already feels like horror |
-| U004 — The Living and the Dead | Invisible family simulation, first narrative sequence, voices, clocks, doors, spatial audio and differing lighting perceptions | Claire hears a family living its life; first attempts at contact and clock anomaly |
+| U004 — The Living and the Dead | Invisible Daniel simulation, Emily memory cues, first narrative sequence, voices, clocks, doors, spatial audio and differing lighting perceptions | Claire hears Daniel's apparent family routine and Emily's faint memory traces; first attempts at contact and clock anomaly |
 | U005 — Manifestation | Influence progression and seven overloads, authored family reactions and repairs | Claire can affect the real household; tension becomes consequential |
 | U006 — The Other Side | Original surface shadows, impossible mirrors, sleep-paralysis scene, secret basement discovery | Supernatural mystery intensifies coherently |
 | U007 — The Departure | Complete narrative arcs, reveal and tragic finale | Playable full story from opening through ending |
@@ -208,16 +208,17 @@ Preserve prior branches/releases and reusable production assets. Spiders, forest
 ## 14. Open decisions
 
 Before the relevant milestone, discuss with the owner:
-- Husband and children's final names, ages, voices and dialogue casting/budget.
-- How Claire died, who or what was involved, and why the car is missing.
-- The basement's history, contents and relation to her death; what the family knows and when.
+- Final ages and approved Daniel/Emily audio references and generation budget; Emily's dialogue remains minimal.
+- How both adults died, who or what was involved, why the car is missing, and whether Emily survived or is also dead.
+- The basement's history, contents and relation to both adults' deaths; what the family knows and when.
 - The nature of the shadows and whether they threaten, warn, or echo Claire's condition.
 - The precise act length, days/nights and clock time scale; opening scene and exact pacing.
 - How Claire gains and deliberately uses manifestation, overload feedback and the exact boundary of her influence.
-- The ending's staging, final discovery and aftermath; no alternate endings or specific failure mechanic approved.
+- Reconceive the ending around both adults already being dead and Emily's unknown fate; no alternate endings or specific failure mechanic approved.
 - Exact property layout, level boundaries, interaction/UI design and target playtime.
 
 These questions do not block U003 environment work or the first believable family-life slice once its commission is approved. Do not invent final answers merely to fill the document.
 
 ## Revision history
+- 1.1 (2026-12-20): Both parents are already dead. Consolidated the family to one daughter, Emily; minimal intelligible dialogue, faded memory replies and Daniel's apparently normal responses. Reopened the ending and Emily's actual fate.
 - 1.0 (2026-12-20): Consolidated the owner's cabin-haunting redesign and recorded proposed roadmap, implementation guidance and unresolved story questions; supersedes U002's creative direction.
