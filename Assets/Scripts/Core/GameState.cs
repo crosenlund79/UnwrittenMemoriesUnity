@@ -20,7 +20,7 @@ namespace UnwrittenMemories
         /// True the first time only.
         public bool Once(string f) { if (flags.Contains(f)) return false; flags.Add(f); return true; }
 
-        static string FilePath => Path.Combine(Application.persistentDataPath, "cabin.json");   // U002's state.json is left alone: it belongs to another story
+        public static string FilePath => Path.Combine(Application.persistentDataPath, "cabin.json");   // U002's state.json is left alone: it belongs to another story
         public void Save() { try { File.WriteAllText(FilePath, JsonUtility.ToJson(this, true)); } catch (Exception e) { Debug.LogWarning("State not saved: " + e.Message); } }
         public static GameState Load()
         {

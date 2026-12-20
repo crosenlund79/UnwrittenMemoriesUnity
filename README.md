@@ -19,6 +19,7 @@ Unity 6000.7.0f1, HDRP, Steam Audio. Clone with Git LFS installed, open the fold
 - The cabin scene is built by code: `Assets/Scripts/Editor/CabinBuilder.cs` and its parts (`CabinRooms`, `CabinGrounds`, `CabinFamily`), on the land made by `NatureBuilder`. Menu: `Unwritten Memories > Build > Cabin`. **Rebuilding the scene replaces hand edits to it.**
 - The evening itself, what the family does and when, is `Assets/Scripts/World/Evening.cs`. Every spoken line and its subtitle is in `Assets/Resources/Dialogue.txt`.
 - `Unwritten Memories > Build Windows x64` writes to `Builds/`.
+- `"Unwritten Memories.exe" -um-smoke <folder>` lets a build check itself: pictures, frame rates and errors land in the folder.
 - [Game design](Docs/GAME_DESIGN.md) · [Milestones](Docs/MILESTONES.md) · [Asset register](Docs/ASSETS.md) · [Voice and sound manifest](Docs/audio_u003_manifest.csv)
 
 The earlier game (the Hall of Memories, the hospital and the experiments) lives on in the `u000`, `u001` and `u002` branches and releases.
