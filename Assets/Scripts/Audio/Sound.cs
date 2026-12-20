@@ -60,7 +60,7 @@ namespace UnwrittenMemories
         {
             var c = Game.I.Bank.Find(cue); var clip = c?.Pick(); var h = new LoopHandle { cue = c, rate = fade <= 0 ? 1e6f : 1 / fade }; if (!clip) return h;
             var go = new GameObject("Loop " + cue); go.transform.SetParent(root, false); go.transform.position = at; var v = new Voice { src = go.AddComponent<AudioSource>(), cue = c }; v.src.playOnAwake = false; if (c.world) v.steam = go.AddComponent<SteamAudioSource>();
-            Setup(v); v.src.clip = clip; v.src.loop = true; v.src.volume = 0; if (clip.loadType != AudioClipLoadType.Streaming) v.src.time = Random.Range(0, clip.length * .9f); v.src.pitch = c.pitch + Random.Range(-c.pitchJitter, c.pitchJitter); v.src.Play(); h.Source = v.src; h.baseVolume = c.volume; loops.Add(h); return h;
+            Setup(v); v.src.clip = clip; v.src.loop = true; v.src.volume = 0; if (c.group != SoundGroup.Music && clip.loadType != AudioClipLoadType.Streaming) v.src.time = Random.Range(0, clip.length * .9f); v.src.pitch = c.pitch + Random.Range(-c.pitchJitter, c.pitchJitter); v.src.Play(); h.Source = v.src; h.baseVolume = c.volume; loops.Add(h); return h;
         }
 
         /// The property has been moved by d: what sounds in it goes with it, what sounds near Claire stays.

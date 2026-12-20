@@ -16,11 +16,12 @@ namespace UnwrittenMemories
         public void Enter(PlayMode mode)
         {
             bool story = mode == PlayMode.Story; menu.gameObject.SetActive(!story); player.gameObject.SetActive(story);
-            if (story) evening.Begin(); else { player.Locked = true; evening.porch.Snap(true); music = Sound.I.Loop("theme", Vector3.zero, 2); air = Sound.I.Loop("menu", Vector3.zero, 6); Game.I.UI.ShowMenu(); }
+            if (story) evening.Begin(); else { player.Locked = true; evening.porch.Snap(true); air = Sound.I.Loop("menu", Vector3.zero, 6); Game.I.UI.ShowMenu(); }
         }
         void Update()
         {
-            if (gliding || !menu.gameObject.activeSelf) return; held += Time.deltaTime; float t = held * .21f;      // hand-held stillness, never a fly-by
+            if (gliding || !menu.gameObject.activeSelf) return; if (music == null && !Game.I.Busy) music = Sound.I.Loop("theme", Vector3.zero, 2);      // from its first note, when there is something to see
+            held += Time.deltaTime; float t = held * .21f;      // hand-held stillness, never a fly-by
             menu.transform.SetPositionAndRotation(from + new Vector3(Mathf.Sin(t) * .05f, Mathf.Sin(t * .7f) * .02f, Mathf.Sin(t * .43f) * .06f), face * Quaternion.Euler(Mathf.Sin(t * .9f) * .16f, Mathf.Sin(t * .6f) * .3f, 0));
         }
         /// New Game, from the menu: the camera goes to the house and the house closes over it.
