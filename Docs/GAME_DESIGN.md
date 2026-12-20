@@ -1,6 +1,6 @@
 # Unwritten Memories — Game Design Document
 
-**Revision:** 1.1 — 20 December 2026  
+**Revision:** 1.2 — 20 December 2026  
 **Project:** UnwrittenMemoriesUnity (Unity, Windows x64)  
 **Status:** New creative direction; implementation milestones require owner approval.  
 **Audience:** Chris / FrogBox Games, Claude and other development collaborators. **FULL STORY SPOILERS.**
@@ -53,14 +53,15 @@ Farther from the cabin, fog gradually thickens and visibility decreases. If Clai
 
 ## 4. Visual direction (Established)
 
-**First and foremost, a horror game.** Do not brighten the forest or interiors to look like daytime or a conventional attractive environment demo. Preserve shadow detail just enough to navigate and recognize essential interactive objects.
+**First and foremost, a horror game.** The owner explicitly wants the game MUCH darker than previous builds: deep near-black areas, isolated faint pools of light, and uncertainty about what lies just beyond those pools. The supplied Flick reference is a darkness/mood target, not a request to reproduce its specific visuals or levels. Do not brighten the forest or interiors to look like daytime or a conventional attractive environment demo. Preserve shadow detail just enough to navigate and recognize essential interactive objects; optional brightness accessibility adjustments must not brighten the default look.
 
 - Sparse aurora is the exterior light source, with a deep, desaturated green cast and similarly subtle green-tinted atmospheric haze or fog. Aurora illumination varies very gently over time, like a living flame; avoid rapid flicker or strong colored floodlights.
 - Snow should reflect the available light naturally, without lifting the entire scene into bright gray. Sky, trees, water and fog retain depth and darkness.
 - Warm indoor practical lights may contrast with the cold exterior, but keep Claire's perception dark and unsettling. No indiscriminate ambient fill, exaggerated emissive surfaces or aggressive exposure that negates darkness.
 - A believable lived-in Norwegian winter cabin: wood, frost, condensation, everyday clutter, Christmas objects, nuanced material textures and natural object proportions.
 - Claire has no visible first-person body, reaching hands, or ordinary mirrored reflection. No visible humanoid meshes for the family. Their movements are represented by sound, interaction and physical traces.
-- Do not use the U001 shadow creatures, their animated humanoid geometry or the purple detector. Reference the atmospheric idea of agonized wall shadows from the film Ghost, not its specific visuals or assets; create original silhouettes and audio.
+- The opening/loading/menu view starts much closer to the cabin, with the cabin itself recognizable in the dark snowy woods and a restrained short move toward it on New Game rather than a distant establishing flight. No hospital silhouette.
+- Completely remove the scanning/beeping device (old purple detector), including its model, UI, pings, input bindings, tutorials and gameplay dependencies. Do not use the U001 shadow creatures or their animated humanoid geometry. Reference the atmospheric idea of agonized wall shadows from the film Ghost, not its specific visuals or assets; create original silhouettes and audio.
 
 **Proposed:** use restrained depth-of-field/distant haze to obscure distant forms if it improves perception without making navigation or accessibility worse. Darkness must be reviewed in a playable build; expose sensible brightness and graphics settings without erasing the intended aesthetic.
 
@@ -102,6 +103,10 @@ Most substantial dialogue is delivered while Claire is within plausible listenin
 Daniel and Claire perceive the same physical space differently; Emily's apparent presence is another layer of memory, not proof she is physically there. A lamp Claire sees switched on need not be switched on for the family; conversely, they may use a light that gives Claire little benefit. Avoid a second fully rendered world or duplicated scenes merely to implement this distinction.
 
 **Proposed model:** a shared physical state for objects, fixtures and doors, plus separate perception/lighting and event state. Maintain coherent consequences (e.g. a shattered bulb is broken in both worlds) and persist changes. Invisible family actors can manipulate objects. Animate only what Claire reasonably perceives: a door handle turning, door swinging, thermostat changing, a carried lightbulb floating/bobbing through the air. When the father replaces a bulb, obscure the fiddly insertion behind the shade; play the screwing sound rather than rendering invisible hands. Everyday interactions should be subtle and readable, not constant exaggerated floating props.
+
+### Light-switch anomalies (Established direction; exact events proposed)
+
+A normal light switch normally operates its light. On rare, deliberately chosen story beats, toggling a switch also changes the perceived room during the moment of darkness. This should be a distinctive use of Claire's unreliable reality, not a copy of a specific game's scenes or mechanics beyond the general switch-triggered environmental change. For example, a chair may face the other way, a place setting may be absent, or an ornament may appear broken when light returns. Keep changes authored, meaningful, subtle at first, and persistent where intended. Avoid random room swaps on every flick, mandatory repeated toggling, forced flashes, and changes that trap the player. A first small original proof of concept may be included in U003/U004 if the core slice is sound. Larger supernatural events remain for later milestones.
 
 ## 8. Manifestation (Established direction)
 
@@ -220,5 +225,6 @@ Before the relevant milestone, discuss with the owner:
 These questions do not block U003 environment work or the first believable family-life slice once its commission is approved. Do not invent final answers merely to fill the document.
 
 ## Revision history
+- 1.2 (2026-12-20): Closer cabin menu/start composition; significantly darker default atmosphere; complete detector removal; rare light-switch-triggered environmental anomalies.
 - 1.1 (2026-12-20): Both parents are already dead. Consolidated the family to one daughter, Emily; minimal intelligible dialogue, faded memory replies and Daniel's apparently normal responses. Reopened the ending and Emily's actual fate.
 - 1.0 (2026-12-20): Consolidated the owner's cabin-haunting redesign and recorded proposed roadmap, implementation guidance and unresolved story questions; supersedes U002's creative direction.
