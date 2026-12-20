@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1953259897 &8574412962073106934
+TerrainLayer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: snow_trodden
+  m_DiffuseTexture: {fileID: 2800000, guid: ee467468439bc7b41a1463d0257056ee, type: 3}
+  m_NormalMapTexture: {fileID: 2800000, guid: 3616291ce586c3f438b0e4d374f4a24f, type: 3}
+  m_MaskMapTexture: {fileID: 2800000, guid: 221bed68a9ea16845bde61f19a24a003, type: 3}
+  m_TileSize: {x: 1.3, y: 1.3}
+  m_TileOffset: {x: 0, y: 0}
+  m_Specular: {r: 0, g: 0, b: 0, a: 0}
+  m_Metallic: 0
+  m_Smoothness: 0
+  m_NormalScale: 1.3
+  m_DiffuseRemapMin: {x: 0, y: 0, z: 0, w: 0}
+  m_DiffuseRemapMax: {x: 0.7425, y: 0.82350004, z: 0.945, w: 1.0125}
+  m_MaskMapRemapMin: {x: 0, y: 0, z: 0, w: 0}
+  m_MaskMapRemapMax: {x: 0, y: 1, z: 1, w: 0.62}
+  m_SmoothnessSource: 1

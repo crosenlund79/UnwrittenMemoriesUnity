@@ -77,7 +77,7 @@ namespace UnwrittenMemories.EditorTools
         static void Common(Light l, float lumen, float kelvin, float range, float radius, bool shadows, float fog)
         {
             var h = l.gameObject.GetComponent<HDAdditionalLightData>(); if (!h) h = l.gameObject.AddComponent<HDAdditionalLightData>(); l.useColorTemperature = true; l.colorTemperature = kelvin; l.color = Color.white; l.lightUnit = LightUnit.Lumen; l.intensity = LightUnitUtils.ConvertIntensity(l, lumen, LightUnit.Lumen, LightUnitUtils.GetNativeLightUnit(l.type)); l.range = range; l.shapeRadius = radius; h.volumetricDimmer = fog; h.affectsVolumetric = fog > 0;
-            l.shadows = shadows ? LightShadows.Soft : LightShadows.None; h.SetShadowResolutionOverride(false); h.SetShadowResolutionLevel(1); h.shadowNearPlane = .05f; h.normalBias = .4f; h.fadeDistance = 60; h.shadowFadeDistance = 30; h.volumetricFadeDistance = 40; l.lightmapBakeType = LightmapBakeType.Mixed; l.bounceIntensity = 1;
+            l.shadows = shadows ? LightShadows.Soft : LightShadows.None; h.SetShadowResolutionOverride(false); h.SetShadowResolutionLevel(1); h.shadowNearPlane = .05f; h.normalBias = .4f; h.fadeDistance = 60; h.shadowFadeDistance = 30; h.volumetricFadeDistance = 40; l.lightmapBakeType = LightmapBakeType.Realtime; if (shadows) { h.shadowUpdateMode = ShadowUpdateMode.OnDemand; h.onDemandShadowRenderOnPlacement = true; h.updateUponLightMovement = false; } l.bounceIntensity = 1;
         }
         public static DecalProjector Decal(string name, Vector3 at, Vector3 into, float w, float h, float roll = 0, float opacity = 1, Transform p = null, float depth = .25f)
         {
@@ -108,7 +108,7 @@ namespace UnwrittenMemories.EditorTools
         // ---- player, volumes
         public static PlayerController Player(Vector3 spawn, float yaw, float near = .05f)
         {
-            var g = new GameObject("Player") { layer = 2, tag = "Player" }; g.transform.position = spawn; var cc = g.AddComponent<CharacterController>(); cc.radius = .24f; cc.height = 1.76f; cc.center = Vector3.up * .88f; cc.stepOffset = .28f; cc.slopeLimit = 42; cc.skinWidth = .02f; var pc = g.AddComponent<PlayerController>(); g.AddComponent<Interactor>(); g.AddComponent<Footsteps>();
+            var g = new GameObject("Player") { layer = 2, tag = "Player" }; g.transform.position = spawn; var cc = g.AddComponent<CharacterController>(); cc.radius = .24f; cc.height = 1.76f; cc.center = Vector3.up * .88f; cc.stepOffset = .28f; cc.slopeLimit = 42; cc.skinWidth = .02f; var pc = g.AddComponent<PlayerController>(); g.AddComponent<Interactor>(); g.AddComponent<Footsteps>(); g.AddComponent<Voice>();
             var c = Cam("Eyes", g.transform, 66, near); c.transform.localPosition = Vector3.up * 1.62f; pc.cam = c; return pc;
         }
         public static Camera Cam(string n, Transform p, float fov, float near = .05f)
@@ -121,7 +121,6 @@ namespace UnwrittenMemories.EditorTools
             var g = new GameObject("Volume " + n); g.transform.SetParent(p ? p : Root, false); var v = g.AddComponent<Volume>(); v.sharedProfile = pr; v.priority = priority; v.isGlobal = !centre.HasValue; if (centre.HasValue) { g.layer = 0; g.transform.localPosition = centre.Value; var b = g.AddComponent<BoxCollider>(); b.isTrigger = true; b.size = size.Value; v.blendDistance = blend; g.layer = 2; } return pr;
         }
         public static T Add<T>(this VolumeProfile p, Action<T> f) where T : VolumeComponent { var c = p.Add<T>(false); f(c); return c; }
-        public static EnvironmentRoot Root_(EnvironmentId id, string name, PlayerController pc, Vector3 spawn, float yaw) { var e = new GameObject("Environment").AddComponent<EnvironmentRoot>(); e.id = id; e.displayName = name; e.player = pc; e.spawn = Point("spawn", spawn, e.transform, yaw); e.thoughts = Array.Empty<EnvironmentRoot.Objective>(); pc.gameObject.SetActive(true); return e; }
         public static void Wallblock(Vector3 c, Vector3 s, Transform p) { var g = new GameObject("limit"); g.transform.SetParent(p, false); g.transform.localPosition = c; g.layer = 2; g.AddComponent<BoxCollider>().size = s; }
         public static T Use<T>(GameObject g, string prompt, Action<T> f = null) where T : Interactable { var t = g.AddComponent<T>(); t.prompt = prompt; f?.Invoke(t); if (!g.GetComponentInChildren<Collider>()) { var b = Bounds(g); var h = new GameObject("touch"); h.transform.SetParent(g.transform, false); h.transform.position = b.center; h.transform.rotation = Quaternion.identity; var bc = h.AddComponent<BoxCollider>(); bc.isTrigger = true; var s = h.transform.lossyScale; bc.size = new(b.size.x / s.x, b.size.y / s.y, b.size.z / s.z); } return t; }
     }

@@ -10,13 +10,13 @@ namespace UnwrittenMemories
     public class GraphicsOptions : MonoBehaviour
     {
         public static GraphicsOptions I { get; private set; }
-        public static readonly string[] Presets = { "Low", "Medium", "High", "Ultra", "Custom" };
+        public static readonly string[] Presets = { "Performance", "Medium", "High", "Ultra", "Custom" };
         [Serializable] public class Settings
         {
             public int preset = 2, baseLevel = 2, width, height, shadows = 2, reflections = 2, volumetrics = 2, post = 2, fpsCap; public float renderScale = 1, gamma = 0, sensitivity = 1, cameraMotion = 1, master = .9f, music = .7f, effects = 1, voice = 1; public bool fullscreen = true, vsync = true, subtitles = true;
         }
         public Settings Data { get; private set; } = new(); public event Action Changed;
-        static readonly int[,] Table = { { 0, 0, 0, 0 }, { 1, 1, 1, 1 }, { 2, 2, 2, 2 }, { 3, 3, 3, 2 } }; static readonly float[] Scale = { .67f, .85f, 1, 1 };
+        static readonly int[,] Table = { { 0, 0, 0, 0 }, { 1, 1, 1, 1 }, { 2, 2, 2, 2 }, { 3, 3, 3, 2 } }; static readonly float[] Scale = { .58f, .8f, 1, 1 };
         Volume volume; VolumeProfile p; static float scale = 100; string FilePath => Path.Combine(Application.persistentDataPath, "settings.json");
 
         void Awake()

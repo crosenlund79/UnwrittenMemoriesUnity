@@ -96,19 +96,13 @@ tile_wall|long_white_tiles|C6C8B8|.5|1|0|1.3";
             var gd = Glass("glass_dirty", Color.white, 1f); gd.SetTexture("_BaseColorMap", T(A + "glassdirt_BaseColor.png")); gd.SetTexture("_MaskMap", T(A + "glassdirt_Mask.png")); gd.SetFloat("_SmoothnessRemapMax", 1); Done(gd);
 
             var mir = Simple("mirror_old", "@mirror", "FFFFFF", 1, 1, 1, .4f); mir.SetTextureScale("_BaseColorMap", new Vector2(1 / .46f, 1 / .66f)); mir.SetTextureOffset("_BaseColorMap", new Vector2(.5f, 0)); Done(mir);
-            var mc = Simple("mirror_claire", "@mirror", "FFFFFF", 1, .955f, 1, .25f); mc.SetTextureScale("_BaseColorMap", new Vector2(1 / .46f, 1 / .66f)); mc.SetTextureOffset("_BaseColorMap", new Vector2(.5f, 0)); Done(mc);
-            foreach (var (nm, c, sm) in new[] { ("skin_claire", "B48E78", .38f), ("hair_claire", "1E1512", .5f), ("eye_claire", "2A1C18", .6f), ("lip_claire", "85524A", .4f) }) { var k = New(nm, "HDRP/Lit"); ColorUtility.TryParseHtmlString("#" + c, out var q); k.SetColor("_BaseColor", q); k.SetFloat("_Smoothness", sm); k.SetFloat("_Metallic", 0); Done(k); }
-            foreach (var rn in new[] { "root_cluster_01", "root_cluster_02", "single_root", "pine_roots_a", "pine_roots_b", "tree_stump_01", "tree_stump_02" }) { var k = MaterialBuilder.Find(rn); if (k) { k.SetColor("_BaseColor", new Color(.50f, .56f, .58f)); EditorUtility.SetDirty(k); } }
-            Emissive("bulb_warm", new Color(1f, .62f, .32f), 1500); Emissive("bulb_cold", new Color(.80f, .93f, .86f), 900); Emissive("opal_glass", new Color(1f, .83f, .60f), 130); Emissive("opal_glass_off", Color.white, 0); Emissive("fire", new Color(1f, .36f, .10f), 160);
-            var sh = Simple("lampshade", "hessian_230", "D9B98A", 5, .2f, 0, .8f); sh.SetColor("_EmissiveColor", new Color(1f, .56f, .26f) * 95); sh.SetTexture("_EmissiveColorMap", T(S + "hessian_230_BaseColor.jpg")); TwoSided("lampshade"); Done(sh);
+            // everything that has lain outside wears the snow of the foliage shader
+            foreach (var rn in new[] { "tree_stump_01", "tree_stump_02", "rock_moss_set_01", "rock_moss_set_02", "boulder_01", "boulder_02", "namaqualand_boulder_02", "dry_branches_medium_01", "dead_tree_trunk", "dead_tree_trunk_02", "stone_01" }) { var k = MaterialBuilder.Find(rn); if (!k) continue; k.shader = Shader.Find("Unwritten/Foliage"); k.SetColor("_BaseColor", new Color(.50f, .52f, .56f)); k.SetFloat("_Anisotropy", 0); k.DisableKeyword("_WIND_HEIGHT"); Done(k); }
+            Cabin();
+            Emissive("bulb_warm", new Color(1f, .62f, .32f), 260); Emissive("bulb_cold", new Color(.80f, .93f, .86f), 900); Emissive("opal_glass", new Color(1f, .83f, .60f), 24); Emissive("opal_glass_off", Color.white, 0); Emissive("fire", new Color(1f, .36f, .10f), 46);
+            var sh = Simple("lampshade", "hessian_230", "D9B98A", 5, .2f, 0, .8f); sh.SetColor("_EmissiveColor", new Color(1f, .56f, .26f) * 13); sh.SetTexture("_EmissiveColorMap", T(S + "hessian_230_BaseColor.jpg")); TwoSided("lampshade"); Done(sh);
             Simple("void_black", "-", "040404", 1, 0, 0, 0); Emissive("tube_cold", new Color(.86f, .95f, 1f), 2600); Simple("tube_dead", "-", "B9B8AE", 1, .7f, 0, 0);
-            foreach (var v in new[] { "lake", "forest" }) { var m = New("view_" + v, "HDRP/Unlit"); m.SetTexture("_UnlitColorMap", T(A + $"view_{v}.jpg")); m.SetColor("_UnlitColor", Color.white * 2.2f); HDMaterial.ValidateMaterial(m); EditorUtility.SetDirty(m); }
             Simple("lampshade_trim", "-", "6B4A33", 1, .3f, 0, 0);
-
-            for (int i = 0; i < 3; i++) Paper("paper_typed" + (i == 0 ? "" : "_" + i), A + $"page_{i}.jpg");
-            Paper("paper_notes", A + "note.jpg"); Paper("paper_record", L + "template_record_albedo.png"); Paper("paper_manuscript", L + "template_manuscript.png"); Paper("map_claire", A + "map_claire.jpg");
-            foreach (var g in AssetDatabase.FindAssets("sign_ t:Texture2D", new[] { "Assets/Art/Authored" })) { string p = AssetDatabase.GUIDToAssetPath(g); var m = Paper(System.IO.Path.GetFileNameWithoutExtension(p), p); m.SetFloat("_Smoothness", .62f); Done(m); }
-            Simple("sign_enamel", "@enamel_cream", "FFFFFF", 2.6f, .9f, 0, .6f);
 
             foreach (var p in new[] { "Fir", "FirYoung", "FirTiny" }) { Leaf(p + "_cards", p); Leaf(p + "_billboard", p); }
             foreach (var n2 in new[] { "fir_sapling_branches", "fir_sapling_medium_branches", "fir_tree_01_bark", "fir_tree_01_trunk_a", "fir_tree_01_trunk_b" }) Bend(MaterialBuilder.Find(n2), false);
@@ -119,15 +113,7 @@ tile_wall|long_white_tiles|C6C8B8|.5|1|0|1.3";
                 if (new[] { "fern", "grass_medium", "shrub", "nettle", "weed_plant" }.Any(m.name.StartsWith)) Bend(m, true);
             }
 
-            Wall("wall_ward", "painted_plaster_wall", "B8B9A4", "rough_plaster_broken", "B7AE9C", "grey_plaster", "6F6A52", .5f, .5f);
-            Wall("wall_dado", "painted_plaster_wall", "69766B", "damaged_plaster", "A79C8C", "grey_plaster", "4A4B38", .5f, .62f);
-            Wall("wall_tile", "long_white_tiles", "C3C8B8", "rough_plaster_broken", "8F8674", "grey_plaster_02", "5A5038", .5f, 1f);
-            Wall("ceiling_ward", "white_rough_plaster", "BDB9AC", "damaged_plaster", "9C9484", "grey_plaster_02", "6B5A3C", .4f, .12f);
-            Wall("floor_lino", "linoleum_brown", "6E7A66", "dirty_concrete", "8C8880", "worn_tile_floor", "5C564A", .6f, .95f);
-            Wall("floor_tile", "floor_tiles_06", "A9A79C", "dirty_concrete", "85817A", "mud_forest", "5A5040", .55f, 1.05f);
-            Wall("floor_bath", "worn_tile_floor", "B5B2A4", "dirty_concrete", "85817A", "mud_forest", "5A5040", .8f, 1.05f);
-
-            foreach (var d in new[] { "brick", "ceiling_leak", "drag_marks", "dust", "floor_stain", "footprints", "mould", "soot", "streaks", "water_stain" }) Decal(d);
+            foreach (var d in new[] { "dust", "floor_stain", "soot", "streaks", "water_stain" }) Decal(d);
             AssetDatabase.SaveAssets(); return n + " table materials";
         }
 
@@ -171,16 +157,18 @@ tile_wall|long_white_tiles|C6C8B8|.5|1|0|1.3";
             var g = AssetDatabase.FindAssets("t:DiffusionProfileSettings Foliage"); return g.Length > 0 ? AssetDatabase.LoadAssetAtPath<DiffusionProfileSettings>(AssetDatabase.GUIDToAssetPath(g[0])) : null;
         }
 
-        /// Paint over broken plaster over damp. Vertex colour R = paint loss, G = damp: .5 follows the mask, 0 hides, 1 covers.
-        static void Wall(string name, string paint, string pt, string broken, string bt, string damp, string dt, float tile, float smooth)
+        const string Y = "Assets/Art/Story/";
+        static void Cabin()
         {
-            var m = New(name, "HDRP/LayeredLit"); m.SetFloat("_LayerCount", 3); m.SetFloat("_VertexColorMode", 2); m.SetTexture("_LayerMaskMap", T(A + "wall_Mask.png")); m.SetTextureScale("_LayerMaskMap", Vector2.one * .37f); m.SetFloat("_UVBlendMask", 0);
-            void Layer(int i, string s, string tint, float t, float sm, float nrm)
-            {
-                m.SetTexture("_BaseColorMap" + i, T(S + s + "_BaseColor.jpg")); m.SetTexture("_NormalMap" + i, T(S + s + "_Normal.jpg")); m.SetTexture("_MaskMap" + i, T(S + s + "_Mask.png")); m.SetColor("_BaseColor" + i, Hex(tint)); m.SetTextureScale("_BaseColorMap" + i, Vector2.one * t);
-                m.SetFloat("_NormalScale" + i, nrm); m.SetFloat("_SmoothnessRemapMin" + i, Mathf.Max(0, sm - 1)); m.SetFloat("_SmoothnessRemapMax" + i, Mathf.Min(1, sm)); m.SetFloat("_AORemapMin" + i, 0); m.SetFloat("_AORemapMax" + i, 1); m.SetFloat("_MetallicRemapMax" + i, 0);
-            }
-            Layer(0, paint, pt, tile, smooth, 1.2f); Layer(1, broken, bt, tile * .9f, .3f, 1.8f); Layer(2, damp, dt, tile * .7f, .62f, .8f); Done(m);
+            foreach (var n in new[] { "map_porsanger", "calendar", "drawing_window", "drawing_family", "drawing_snowman", "drawing_forest", "gift_tag", "dial_cream", "dial_white" }) Paper(n, Y + n + ".jpg");
+            Simple("snow", "snow_02", "D3DDEC", .45f, .42f, 0, 1.2f); Simple("snow_packed", "snow_02", "A9B4C6", .8f, .6f, 0, 1.1f); var ice = Simple("ice", "snow_02", "5E6F7E", .16f, .9f, 0, .5f); ice.SetFloat("_SmoothnessRemapMin", .45f); Done(ice);
+            Simple("lake_black", "-", "010203", 1, .2f, 0, 0); Simple("concrete_floor", "concrete_floor_worn_001", "8E8C88", .5f, .6f, 0, 1); Simple("plank_red", "distressed_painted_planks", "7C3C32", .5f, .4f, 0, 1.3f); Simple("plank_wall", "weathered_planks", "A89A88", .5f, .4f, 0, 1.2f); Simple("wall_pale", "wood_planks", "C2B8A4", .5f, .45f, 0, 1.1f); Simple("wall_blue", "wood_planks", "8FA0A6", .5f, .45f, 0, 1.1f);
+            foreach (var (n, c) in new[] { ("gift_red", "7A1F1E"), ("gift_green", "28452F"), ("gift_gold", "A88A4A"), ("gift_blue", "2D4460") }) Simple(n, "-", c, 1, .55f, 0, 0); Simple("wool_red", "knitted_fleece", "*8A2A26", 2.4f, .2f, 0, 1.8f); Simple("carrot", "-", "B8561C", 1, .4f, 0, 0); Simple("coal", "-", "0C0C0D", 1, .3f, 0, 0); Simple("candle_wax", "-", "D8CDB4", 1, .5f, 0, 0);
+            foreach (var (n, c, v) in new[] { ("fairy_light", new Color(1f, .60f, .26f), 90f), ("paper_star", new Color(1f, .46f, .22f), 7f), ("led_green", new Color(.25f, 1f, .55f), 26f), ("flame", new Color(1f, .62f, .25f), 150f) }) { Emissive(n, c, v); }
+            var off = Simple("led_back", "-", "050806", 1, .9f, 0, 0); var mv = New("mirror_forest", "HDRP/Unlit"); mv.SetTexture("_UnlitColorMap", T(Y + "mirror_forest.jpg")); mv.SetColor("_UnlitColor", Color.white * 3f); Done(mv);
+            foreach (var (n, refl) in new[] { ("aurora", false), ("aurora_water", true) }) { var m = New(n, "Unwritten/Aurora"); m.SetFloat("_Strength", refl ? 1.6f : 1.5f); m.SetFloat("_Ripple", .05f); m.SetFloat("_Reflected", refl ? 1 : 0); if (refl) m.EnableKeyword("_REFLECTED"); else m.DisableKeyword("_REFLECTED"); m.renderQueue = -1; EditorUtility.SetDirty(m); }
+            var fp = MaterialBuilder.Get(C + "print_boot.mat"); fp.shader = Shader.Find("HDRP/Decal"); fp.SetTexture("_BaseColorMap", T(Y + "print_BaseColor.png")); fp.SetTexture("_NormalMap", T(Y + "print_Normal.png")); fp.SetFloat("_AffectAlbedo", 1); fp.SetFloat("_AffectNormal", 1); fp.SetFloat("_AffectSmoothness", 1); fp.SetFloat("_AffectMetal", 0); fp.SetFloat("_AffectAO", 0); fp.SetFloat("_Smoothness", .5f); fp.SetFloat("_NormalBlendSrc", 0); HDMaterial.ValidateMaterial(fp); EditorUtility.SetDirty(fp);
+            var fl = New("snowflake"); HDMaterial.SetSurfaceType(fl, true); fl.SetFloat("_BlendMode", 0); fl.SetTexture("_BaseColorMap", T(Y + "flake.png")); fl.SetColor("_BaseColor", new Color(.85f, .9f, 1f, .75f)); fl.SetFloat("_Smoothness", 0); fl.SetFloat("_DoubleSidedEnable", 1); Done(fl); fl.SetShaderPassEnabled("ShadowCaster", false);
         }
 
         static void Decal(string d)

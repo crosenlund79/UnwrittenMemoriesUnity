@@ -9,21 +9,21 @@ using UnityEngine.UIElements;
 namespace UnwrittenMemories
 {
     /// The whole interface, built in code: quiet type on the left, nothing over the picture that does not need to be there.
-    public partial class ScreenUI : MonoBehaviour
+    public class ScreenUI : MonoBehaviour
     {
-        VisualElement root, fade, page, shade, skipBar, skip; Label subtitle, prompt, title, perf; VisualElement dot; Font serif, type; bool paused; string screen = ""; Coroutine titling; Action back;
+        VisualElement root, fade, page, shade, skipBar, skip; Label subtitle, prompt, title, perf; VisualElement dot; Font serif; bool paused; string screen = ""; Coroutine titling; Action back;
         static readonly Color Ink = new(.86f, .84f, .78f), Dim = new(.86f, .84f, .78f, .55f);
         public void Hidden(bool h) { if (root != null) root.style.visibility = h ? Visibility.Hidden : Visibility.Visible; }
         public bool Paused => paused; public string Screen => screen;
 
         void Awake()
         {
-            var settings = Resources.Load<PanelSettings>("PanelSettings"); serif = Resources.Load<Font>("Fonts/EBGaramond"); type = Resources.Load<Font>("Fonts/SpecialElite"); var doc = gameObject.AddComponent<UIDocument>(); doc.panelSettings = settings; root = doc.rootVisualElement; if (root == null) return;
+            var settings = Resources.Load<PanelSettings>("PanelSettings"); serif = Resources.Load<Font>("Fonts/EBGaramond"); var doc = gameObject.AddComponent<UIDocument>(); doc.panelSettings = settings; root = doc.rootVisualElement; if (root == null) return;
             root.style.flexGrow = 1; root.pickingMode = PickingMode.Ignore; if (serif) root.style.unityFontDefinition = new StyleFontDefinition(serif); root.style.color = Ink;
             shade = Layer(new Color(.01f, .012f, .012f, .0f)); page = Layer(Color.clear); dot = new VisualElement { pickingMode = PickingMode.Ignore }; Abs(dot, 50, 50); dot.style.width = dot.style.height = 3; dot.style.marginLeft = dot.style.marginTop = -1.5f; dot.style.backgroundColor = new Color(1, 1, 1, .35f); Round(dot, 2); dot.style.display = DisplayStyle.None; root.Add(dot);
             prompt = Text(20, new Color(.9f, .88f, .82f, .9f)); Abs(prompt, 0, 54.5f); prompt.style.width = Length.Percent(100); prompt.style.unityTextAlign = TextAnchor.UpperCenter; prompt.style.opacity = 0; Ease(prompt, 160); root.Add(prompt);
             fade = Layer(Color.black); subtitle = Text(27, new Color(.94f, .92f, .87f)); subtitle.style.position = Position.Absolute; subtitle.style.bottom = Length.Percent(9.5f); subtitle.style.left = Length.Percent(20); subtitle.style.right = Length.Percent(20); subtitle.style.unityTextAlign = TextAnchor.LowerCenter; subtitle.style.whiteSpace = WhiteSpace.Normal; subtitle.style.textShadow = new TextShadow { offset = new Vector2(0, 1), blurRadius = 6, color = new Color(0, 0, 0, .9f) }; subtitle.style.opacity = 0; Ease(subtitle, 280); root.Add(subtitle);
-            title = Text(34, Ink); title.style.position = Position.Absolute; title.style.left = Length.Percent(7); title.style.bottom = Length.Percent(9); title.style.opacity = 0; Ease(title, 1400); root.Add(title);
+            title = Text(22, Dim); title.style.position = Position.Absolute; title.style.left = Length.Percent(7); title.style.bottom = Length.Percent(9); title.style.opacity = 0; Ease(title, 1400); root.Add(title);
             skip = new VisualElement { pickingMode = PickingMode.Ignore }; skip.style.position = Position.Absolute; skip.style.right = 64; skip.style.bottom = 52; skip.style.width = 150; skip.style.opacity = 0; Ease(skip, 300); var sl = Text(17, Dim); sl.text = "Hold Space to skip"; sl.style.unityTextAlign = TextAnchor.MiddleRight; skip.Add(sl); var track = new VisualElement(); track.style.height = 1; track.style.marginTop = 6; track.style.backgroundColor = new Color(1, 1, 1, .16f); skipBar = new VisualElement(); skipBar.style.height = 1; skipBar.style.width = 0; skipBar.style.backgroundColor = Ink; track.Add(skipBar); skip.Add(track); root.Add(skip);
             perf = Text(15, new Color(.8f, .95f, .8f, .9f)); Abs(perf, 0, 0); perf.style.left = 18; perf.style.top = 14; perf.style.whiteSpace = WhiteSpace.Pre; perf.style.textShadow = new TextShadow { offset = Vector2.one, blurRadius = 2, color = Color.black }; root.Add(perf);
         }
@@ -38,6 +38,12 @@ namespace UnwrittenMemories
         public void Prompt(string s) { if (prompt == null) return; dot.style.backgroundColor = new Color(1, 1, 1, s == null ? .28f : .85f); if (s == null) { prompt.style.opacity = 0; return; } prompt.text = s; prompt.style.opacity = 1; }
         public void Performance(string s) { if (perf != null) perf.text = s ?? ""; }
         public void Skip(float k, bool visible) { if (skip == null) return; skip.style.opacity = visible ? 1 : 0; skipBar.style.width = Length.Percent(k * 100); }
+        /// The name of the thing, over black.
+        public IEnumerator Card(string s, float hold)
+        {
+            var l = Text(58, Ink); l.style.letterSpacing = 4; Abs(l, 0, 45); l.style.width = Length.Percent(100); l.style.unityTextAlign = TextAnchor.MiddleCenter; l.style.opacity = 0; Ease(l, 2200); l.text = s; root.Add(l);
+            yield return null; yield return null; l.style.opacity = 1; yield return new WaitForSeconds(hold); l.style.opacity = 0; yield return new WaitForSeconds(2.3f); l.RemoveFromHierarchy();
+        }
         public void Title(string s) { if (titling != null) StopCoroutine(titling); titling = StartCoroutine(TitleRun(s)); }
         IEnumerator TitleRun(string s) { title.text = s; yield return new WaitForSeconds(1.6f); title.style.opacity = 1; yield return new WaitForSeconds(4.2f); title.style.opacity = 0; }
         public IEnumerator Fade(float to, float seconds)
@@ -47,14 +53,14 @@ namespace UnwrittenMemories
         void Cursor_(bool free) { UnityEngine.Cursor.lockState = free ? CursorLockMode.None : CursorLockMode.Locked; UnityEngine.Cursor.visible = free; }
         public void ShowGame() { CloseAll(); Cursor_(false); dot.style.display = DisplayStyle.Flex; }
         public void ShowCinema() { CloseAll(); Cursor_(false); dot.style.display = DisplayStyle.None; }
-        public void CloseAll() { if (page == null) return; page.Clear(); paperClose = null; paperTurn = null; Backdrop(0); paused = false; Time.timeScale = 1; screen = ""; dot.style.display = DisplayStyle.None; prompt.style.opacity = 0; title.style.opacity = 0; Skip(0, false); back = null; }
+        public void CloseAll() { if (page == null) return; page.Clear(); Backdrop(0); paused = false; Time.timeScale = 1; screen = ""; dot.style.display = DisplayStyle.None; prompt.style.opacity = 0; title.style.opacity = 0; Skip(0, false); back = null; }
         void Backdrop(float a) => shade.style.backgroundColor = new Color(.012f, .014f, .014f, a);
 
         // ---- pages
         VisualElement Column(string heading, string id, float backdrop)
         {
-            page.Clear(); screen = id; Backdrop(backdrop); var c = new VisualElement(); c.style.position = Position.Absolute; c.style.left = Length.Percent(7); c.style.top = Length.Percent(id == "menu" ? 30 : 12); c.style.width = 760; page.Add(c);
-            var h = Text(id == "menu" ? 66 : 40, Ink); h.text = heading; h.style.marginBottom = id == "menu" ? 46 : 26; if (id == "menu" && type) h.style.unityFontDefinition = new StyleFontDefinition(type); h.style.textShadow = new TextShadow { blurRadius = 10, color = new Color(0, 0, 0, .6f) }; c.Add(h); return c;
+            page.Clear(); screen = id; Backdrop(backdrop); var c = new VisualElement(); c.style.position = Position.Absolute; c.style.left = Length.Percent(7); c.style.top = Length.Percent(id == "menu" ? 34 : 12); c.style.width = 760; page.Add(c);
+            var h = Text(id == "menu" ? 72 : 40, Ink); h.text = heading; h.style.marginBottom = id == "menu" ? 46 : 26; if (id == "menu") h.style.letterSpacing = 3; h.style.textShadow = new TextShadow { blurRadius = 10, color = new Color(0, 0, 0, .6f) }; c.Add(h); return c;
         }
         Label Item(VisualElement parent, string text, Action act, string note = null)
         {
@@ -66,22 +72,12 @@ namespace UnwrittenMemories
         }
         public void ShowMenu()
         {
-            CloseAll(); Cursor_(true); var c = Column("Unwritten Memories", "menu", .0f); Label f = null; if (Story.CanContinue) f = Item(c, "Continue", () => { var at = Game.I.State.environment; Game.I.Go(at == EnvironmentId.Woodland || at == EnvironmentId.Hall ? at : EnvironmentId.Hall, PlayMode.Story, at == EnvironmentId.Woodland ? "bathroom" : null); }, $"{Chapter.Title}, {Chapter.Subtitle}   ·   {Story.Found} of {Chapter.Count} recovered");
-            var ng = Item(c, "New Game", () => { Story.Begin(); Game.I.Go(EnvironmentId.Woodland, PlayMode.Story); }); f ??= ng;
-            Item(c, "Environment Showcase", ShowShowcase); Item(c, "Settings", () => ShowSettings(ShowMenu)); Item(c, "Quit", () => Game.I.Quit()); f.schedule.Execute(() => f.Focus()).ExecuteLater(50);
+            CloseAll(); Cursor_(true); var c = Column("Unwritten Memories", "menu", 0); Label first = null; if (Game.I.State.started) first = Item(c, "Continue", () => Game.I.Continue());
+            var ng = Item(c, "New Game", () => { if (Game.I.State.started) Confirm(); else Game.I.NewGame(); }); first ??= ng;
+            Item(c, "Settings", () => ShowSettings(ShowMenu)); Item(c, "Quit", () => Game.I.Quit()); first.schedule.Execute(() => first.Focus()).ExecuteLater(50);
         }
-        void ShowShowcase()
-        {
-            var c = Column("Environment Showcase", "showcase", .35f); back = ShowMenu;
-            Item(c, "Woodland Cabin", () => Game.I.Go(EnvironmentId.Woodland, PlayMode.Showcase), "The lake, the forest, and the house she writes in."); Item(c, "Hall of Memories", () => Game.I.Go(EnvironmentId.Hall, PlayMode.Showcase), "Eleven numbered doors, and a map that does not agree."); Item(c, "Hospital Room", () => Game.I.Go(EnvironmentId.HospitalRoom, PlayMode.Showcase), "Wait a while."); Item(c, "Horror Experiments", ShowExperiments, "Ten proofs of concept, each on its own.").style.marginTop = 10; Item(c, "Shadows of Death", () => Game.I.Go(EnvironmentId.ShadowLab, PlayMode.Showcase), "A laboratory for what holds to the walls. Q for the detector, F8 for the controls."); Item(c, "Sunday", () => Game.I.Go(EnvironmentId.Sunday, PlayMode.Showcase), "U002. A birthday in the garden, and where the garden stops. Each visit is another draft."); Item(c, "Back", ShowMenu).style.marginTop = 24;
-        }
-        void ShowExperiments()
-        {
-            var c = Column("Horror Experiments", "experiments", .5f); back = ShowShowcase; c.style.top = Length.Percent(7); c.style.width = 1500; var grid = new VisualElement(); grid.style.flexDirection = FlexDirection.Row; grid.style.flexWrap = Wrap.Wrap; c.Add(grid); Label first = null;
-            foreach (var e in Experiments.All) { var cell = new VisualElement(); cell.style.width = 700; cell.style.marginRight = 30; grid.Add(cell); var id = e.id; var b = Item(cell, $"{e.number:00}  {e.title}", () => Game.I.Go(id, PlayMode.Showcase), $"Door {e.door}. {e.note}"); b.style.fontSize = 27; first ??= b; }
-            Item(c, "Back", ShowShowcase).style.marginTop = 14; first?.schedule.Execute(() => first.Focus()).ExecuteLater(50);
-        }
-        void ShowPause() { Time.timeScale = 0; paused = true; Cursor_(true); dot.style.display = DisplayStyle.None; var c = Column("Paused", "pause", .62f); back = Resume; Item(c, "Continue", Resume); if (Game.I.Environment && Game.IsExperiment(Game.I.Environment.id)) { Item(c, "Restart experiment", () => Game.I.Restart()); Item(c, "Return to the Hall", () => Game.I.ReturnToHall()); } Item(c, "Settings", () => ShowSettings(ShowPause)); Item(c, "Main Menu", () => Game.I.Go(EnvironmentId.Woodland, PlayMode.Menu)); Item(c, "Quit", () => Game.I.Quit()); }
+        void Confirm() { var c = Column("Begin again?", "confirm", .3f); back = ShowMenu; Item(c, "Begin again", () => Game.I.NewGame(), "The evening so far will be forgotten."); Item(c, "Back", ShowMenu); }
+        void ShowPause() { Time.timeScale = 0; paused = true; Cursor_(true); dot.style.display = DisplayStyle.None; var c = Column("Paused", "pause", .62f); back = Resume; Item(c, "Continue", Resume); Item(c, "Settings", () => ShowSettings(ShowPause)); Item(c, "Main Menu", () => Game.I.ToMenu()); Item(c, "Quit", () => Game.I.Quit()); }
         void Resume() => ShowGame();
 
         void ShowSettings(Action ret)
@@ -107,7 +103,7 @@ namespace UnwrittenMemories
 
         void Update()
         {
-            if (Game.I.Busy || root == null) return; if (PaperInput()) return; bool esc = Keyboard.current?.escapeKey.wasPressedThisFrame == true || Gamepad.current?.startButton.wasPressedThisFrame == true; if (!esc) return;
+            if (Game.I.Busy || root == null) return; bool esc = Keyboard.current?.escapeKey.wasPressedThisFrame == true || Gamepad.current?.startButton.wasPressedThisFrame == true; if (!esc) return;
             if (back != null) { var b = back; b(); } else if (screen == "" && PlayerController.I && !PlayerController.I.Locked) ShowPause();
         }
         void OnApplicationFocus(bool f) { if (!f && !Application.isEditor && screen == "" && PlayerController.I && !PlayerController.I.Locked && !Game.I.Busy) ShowPause(); }

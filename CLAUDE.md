@@ -11,10 +11,10 @@ Keep this file short: every line is loaded into every session.
 
 Canonical design: before planning or implementing a milestone, read `Docs/GAME_DESIGN.md` in full. Follow established requirements; treat proposed and open decisions accordingly. Update it when the owner approves changes. It supersedes the older creative design, not historical releases.
 
-Read the **Current** section of `Docs/MILESTONES.md` when starting work. On the cabin redesign branch, U002 is historical; only a newly owner-approved commission authorizes implementation. (Project docs live in `Docs/`, capital D.)
+Read the **Current** section of `Docs/MILESTONES.md` when starting work. Only a newly owner-approved commission authorizes implementation. (Project docs live in `Docs/`, capital D.)
 
 ## Project rules
-- Game code: `Assets/Scripts` (editor builders in `Assets/Scripts/Editor`). For generated scenes, change their builders rather than hand-editing generated scene content; rebuilding replaces hand edits. Retired Hall/hospital builders are not required by the redesign. Audit references before removing old systems/assets; preserve relevant assets and tooling.
+- Game code: `Assets/Scripts` (editor builders in `Assets/Scripts/Editor`). For generated scenes, change their builders rather than hand-editing generated scene content; rebuilding replaces hand edits. The cabin scene comes from `CabinBuilder` and its parts plus `NatureBuilder`; the evening itself is `Assets/Scripts/World/Evening.cs`.
 - Keep HDRP, Steam Audio (`Assets/Plugins/SteamAudio`) and all ProjectSettings as they are unless the owner asks.
 - Git LFS is required (see `.gitattributes`). Record every third-party asset in `Docs/ASSETS.md`.
 

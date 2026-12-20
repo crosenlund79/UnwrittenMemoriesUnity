@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace UnwrittenMemories
 {
-    public enum SurfaceKind { Wood, Forest, Pebble, Rug, Grit, Tile, Lino }
+    public enum SurfaceKind { Wood, Snow, Pebble, Rug, Grit, Tile, Stair }
 
     /// What a collider sounds like underfoot. Terrain switches to pebbles along the waterline.
     public class Surface : MonoBehaviour

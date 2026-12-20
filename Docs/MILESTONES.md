@@ -5,6 +5,21 @@ Statuses: Proposed -> Approved -> In progress -> Delivered -> Accepted (or Rejec
 
 ## Current
 
+### U003 + U004 - The Cabin Haunting (one commission)
+- Branch: `milestone/u003-u004-cabin-haunting` (from `design/cabin-haunting`; not merged into `main`).
+- Status: Delivered as pre-release `u004` (version 0.3.0-U004) for developer playtesting. Not creatively approved or accepted yet.
+- Scope: `Docs/U003_U004_COMMISSION.md`, on the canonical design in `Docs/GAME_DESIGN.md`.
+- Built: a new start. One snowbound cabin (about 11.6 x 8.4 m on two floors, some 175 m2), a separate toolshed and garage without a car, a porch, a frozen lake shore and dense snowy woods under a moving aurora. Claire wakes in it and the family is heard living in it: Daniel and Emily walk real paths through the rooms, open doors, move a plate, a mug and chairs, and never see her.
+- The evening: waking, breakfast, the hall light they disagree about, the drawing, the untouched plate, the microwave clock, Daniel alone in the toolshed, steps overhead while he is audibly outside, lost time, and the porch light left on for her. Afterwards the household goes on living by the clock. It waits for the player, but not for ever.
+- The forest has no wall: walking away from the house brings her back to it. The open water is the only edge.
+- Light switches: two people can disagree about a lamp. One prototype of a switch that changes the room (her chair, in the living room, late in the evening).
+- Left open on purpose: Emily's fate, how the parents died, the car, what is under the house, the ending. The cupboard under the stairs is the reserved place for a way down; it is locked and unexplained.
+- Removed: the Hall of Memories, hospital, experiments, Shadows of Death, the motion detector, the manuscript story, and 1,001 files of assets only they used. All of it remains in the `u000`-`u002` history and releases.
+- ElevenLabs: 9,034 credits, 273 clips (`Docs/audio_u003_manifest.csv`). Approved voices for Claire, Daniel and Emily.
+- Checked: see the release notes. Not checked: a full real-time playthrough by hand, and performance on a gaming GPU.
+
+## Earlier
+
 ### U002 - The Unwritten Life
 - Branch: `milestone/u002-the-unwritten-life` (from U001, not yet merged).
 - Status: Delivered 2026-12-18. Pre-release `u002` (version 0.2.0-U002, includes the Shadows of Death expansion) published 2026-12-18 for developer playtesting; not creatively approved or accepted yet. Not merged into `main`.

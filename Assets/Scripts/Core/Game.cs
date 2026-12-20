@@ -4,25 +4,21 @@ using UnityEngine.SceneManagement;
 
 namespace UnwrittenMemories
 {
-    /// The only persistent object. Owns state and moves between environments: fade, silence, unload to the empty Transit scene, load.
+    /// The only persistent object. One property, one scene: the menu looks at the same cabin the story happens in.
     public class Game : MonoBehaviour
     {
         public static Game I { get; private set; }
         public GameState State { get; private set; }
-        public PlayMode Mode { get; private set; } = PlayMode.Menu;
+        public PlayMode Mode { get; set; } = PlayMode.Menu;
         public bool Busy { get; private set; }
-        public EnvironmentRoot Environment { get; set; }
+        public Property Property { get; set; }
         public ScreenUI UI { get; private set; }
         public SoundBank Bank { get; private set; }
-        public static readonly string[] SceneNames = { "Woodland", "Hall", "HospitalRoom", "E01_Sink", "E02_Carnival", "E03_BurnWard", "E04_Cane", "E05_MannequinMaze", "E06_Balancing", "E07_Drowning", "E08_SoundMaze", "E09_SleepParalysis", "E10_Forest", "E11_ShadowLab", "E12_Sunday" };
-        public static bool IsExperiment(EnvironmentId id) => (int)id >= (int)EnvironmentId.Sink;
+        public const string Scene = "Cabin";
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetStatics() { I = null; }
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        static void Create()
-        {
-            if (I) return; var go = new GameObject("Game"); DontDestroyOnLoad(go); go.AddComponent<Game>();
-        }
+        static void Create() { if (I) return; var go = new GameObject("Game"); DontDestroyOnLoad(go); go.AddComponent<Game>(); }
 
         void Awake()
         {
@@ -31,46 +27,45 @@ namespace UnwrittenMemories
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.playModeStateChanged -= Leaving; UnityEditor.EditorApplication.playModeStateChanged += Leaving;
 #endif
-            gameObject.AddComponent<GraphicsOptions>(); gameObject.AddComponent<Sound>(); gameObject.AddComponent<Perception>(); UI = gameObject.AddComponent<ScreenUI>(); gameObject.AddComponent<PerformanceOverlay>();
+            gameObject.AddComponent<GraphicsOptions>(); gameObject.AddComponent<Sound>(); gameObject.AddComponent<Dialogue>(); UI = gameObject.AddComponent<ScreenUI>(); gameObject.AddComponent<PerformanceOverlay>();
         }
+        IEnumerator Start() { yield return null; if (SceneManager.GetActiveScene().name == "Boot") Load(PlayMode.Menu); }
 
-        IEnumerator Start()
-        {
-            yield return null;
-            if (SceneManager.GetActiveScene().name == "Boot") Go(EnvironmentId.Woodland, PlayMode.Menu);
-        }
+        public void NewGame() { State = new GameState { started = true }; State.Save(); if (Property && Mode == PlayMode.Menu) Property.Arrive(); else Load(PlayMode.Story); }
+        public void Continue() => Load(PlayMode.Story);
+        public void ToMenu() { Remember(); Load(PlayMode.Menu); }
+        public void Load(PlayMode mode) { if (!Busy) StartCoroutine(Travel(mode)); }
 
-        public void Go(EnvironmentId id, PlayMode mode, string entry = null) { if (!Busy) StartCoroutine(Travel(id, mode, entry)); }
-
-        IEnumerator Travel(EnvironmentId id, PlayMode mode, string entry)
+        IEnumerator Travel(PlayMode mode)
         {
             Busy = true; Time.timeScale = 1; UI.CloseAll(); if (PlayerController.I) PlayerController.I.Locked = true;
             Sound.I.FadeWorld(0, .9f); yield return UI.Fade(1, .9f);
-            Sound.I.StopAll(); Perception.I.Clear();                              // every voice ends before its scene does, and every disturbance with it
-            yield return new WaitForSecondsRealtime(.35f); yield return SceneManager.LoadSceneAsync("Transit", LoadSceneMode.Single); // releases the old geometry and acoustic scene
-            yield return null; yield return Resources.UnloadUnusedAssets(); System.GC.Collect();
-            Mode = mode; if (mode == PlayMode.Story) { State.environment = id; State.Save(); }   // only the story remembers where she was
-            var op = SceneManager.LoadSceneAsync(SceneNames[(int)id], LoadSceneMode.Single); op.allowSceneActivation = false;
+            Dialogue.I.Clear(); Sound.I.StopAll();                                  // every voice ends before its scene does
+            yield return new WaitForSecondsRealtime(.35f); yield return SceneManager.LoadSceneAsync("Transit", LoadSceneMode.Single);
+            yield return null; yield return Resources.UnloadUnusedAssets(); System.GC.Collect(); Mode = mode;
+            var op = SceneManager.LoadSceneAsync(Scene, LoadSceneMode.Single); op.allowSceneActivation = false;
             while (op.progress < .9f) yield return null;
             op.allowSceneActivation = true; while (!op.isDone) yield return null;
-            GraphicsOptions.I.Apply();
-            for (int i = 0; i < 12; i++) yield return null;                        // exposure, fog history and the acoustic scene settle behind black
-            Busy = false; Sound.I.FadeWorld(1, 2.2f); if (Environment) Environment.Enter(mode, entry);
-            yield return UI.Fade(0, 1.6f);
+            GraphicsOptions.I.Apply(); if (Property) Property.Enter(mode);
+            for (int i = 0; i < 20; i++) yield return null;                        // fog history, shadows and the acoustic scene settle behind black
+            Busy = false; Sound.I.FadeWorld(1, 2.5f); yield return UI.Fade(0, mode == PlayMode.Menu ? 3.2f : 2.2f);
         }
 
-        /// Replays the current environment from a fresh load, so every encounter starts from its authored state.
-        public void Restart() { if (Environment) Go(Environment.id, Mode == PlayMode.Menu ? PlayMode.Showcase : Mode); }
-        /// Back to the Hall of Memories, in front of the door this experiment belongs to.
-        public void ReturnToHall() { string door = Environment ? Environment.door : null; Go(EnvironmentId.Hall, Mode == PlayMode.Story ? PlayMode.Story : PlayMode.Showcase, string.IsNullOrEmpty(door) ? null : "from " + door); }
+        /// Keeps the place and the hour, so Continue wakes up where she was.
+        public void Remember()
+        {
+            if (Mode != PlayMode.Story || !State.started) return; var p = PlayerController.I; if (p && !p.Locked) { State.at = p.transform.position; State.yaw = p.Yaw; State.placed = true; }
+            if (HouseTime.I) State.minutes = HouseTime.I.Minutes; State.Save();
+        }
+        void OnApplicationQuit() => Remember();
 
         static bool QuietFirst() { if (!Application.isEditor) { AudioListener.volume = 0; Sound.Drain(); } return true; }
 #if UNITY_EDITOR
         static void Leaving(UnityEditor.PlayModeStateChange s) { if (s == UnityEditor.PlayModeStateChange.ExitingPlayMode) Sound.Drain(); }
 #endif
-
         public void Quit()
         {
+            Remember();
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #else

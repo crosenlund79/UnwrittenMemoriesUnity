@@ -12,13 +12,13 @@ namespace UnwrittenMemories
     {
         public static Sound I { get; private set; }
         class Voice { public AudioSource src; public SteamAudioSource steam; public Cue cue; public float vol, started; }
-        readonly List<Voice> voices = new(); readonly List<LoopHandle> loops = new(); Transform root; float world = 1, worldGoal = 1, worldRate = 1; AudioSource speech; Coroutine talking;
+        readonly List<Voice> voices = new(); readonly List<LoopHandle> loops = new(); Transform root; float world = 1, worldGoal = 1, worldRate = 1;
         public int ActiveVoices { get { int n = 0; foreach (var v in voices) if (v.src && v.src.isPlaying) n++; return n; } }
         public int ActiveLoops { get { int n = 0; foreach (var l in loops) if (l.Alive) n++; return n; } }
 
         void Awake() { I = this; NewRoot(); }
         void NewRoot() { root = new GameObject("Voices").transform; root.SetParent(transform, false); }
-        float Group(SoundGroup g) { var d = GraphicsOptions.I ? GraphicsOptions.I.Data : null; float k = duck[(int)g]; if (d == null) return k; return k * d.master * (g == SoundGroup.Music ? d.music : g == SoundGroup.Voice ? d.voice : d.effects); }
+        public float Group(SoundGroup g) { var d = GraphicsOptions.I ? GraphicsOptions.I.Data : null; float k = duck[(int)g]; if (d == null) return k; return k * d.master * (g == SoundGroup.Music ? d.music : g == SoundGroup.Voice ? d.voice : d.effects); }
         readonly float[] duck = { 1, 1, 1, 1 }, duckGoal = { 1, 1, 1, 1 }, duckRate = { 1, 1, 1, 1 }; AudioLowPassFilter muffle; float muffleGoal = 22000, muffleRate = 1e5f;
         /// Takes a whole group of sounds down (or back up) over a time. Zero seconds is a cut: the sudden disappearance of the air.
         public void Duck(SoundGroup g, float level, float seconds) { duckGoal[(int)g] = level; duckRate[(int)g] = seconds <= 0 ? 1e6f : 1 / seconds; }
@@ -29,13 +29,13 @@ namespace UnwrittenMemories
         Voice Make(Cue c)
         {
             foreach (var v in voices) if (v.src && !v.src.isPlaying && v.cue.world == c.world && v.cue.reflect == c.reflect && Time.unscaledTime > v.started + .1f) { v.cue = c; Setup(v); return v; }
-            if (voices.Count >= 28) return null;
+            if (voices.Count >= 30) return null;
             var go = new GameObject("Voice"); go.transform.SetParent(root, false); var n = new Voice { src = go.AddComponent<AudioSource>(), cue = c }; n.src.playOnAwake = false;
             if (c.world) n.steam = go.AddComponent<SteamAudioSource>(); Setup(n); voices.Add(n); return n;
         }
         static void Setup(Voice v)
         {
-            var c = v.cue; var s = v.src; s.dopplerLevel = 0; s.spatialBlend = c.world ? 1 : 0; s.spatialize = c.world; s.minDistance = c.min; s.maxDistance = c.max;
+            var c = v.cue; var s = v.src; if (s.TryGetComponent<AudioLowPassFilter>(out var lp)) lp.enabled = false; s.dopplerLevel = 0; s.spatialBlend = c.world ? 1 : 0; s.spatialize = c.world; s.minDistance = c.min; s.maxDistance = c.max;
             s.rolloffMode = AudioRolloffMode.Custom; s.SetCustomCurve(AudioSourceCurveType.CustomRolloff, Rolloff(c.min / c.max)); if (!c.world) return;
             var p = v.steam; p.directBinaural = true; p.interpolation = HRTFInterpolation.Bilinear; p.distanceAttenuation = true; p.distanceAttenuationInput = DistanceAttenuationInput.CurveDriven; p.airAbsorption = true;
             p.occlusion = c.occlude; p.occlusionType = OcclusionType.Volumetric; p.occlusionRadius = .35f; p.occlusionSamples = 16; p.transmission = c.occlude; p.transmissionType = TransmissionType.FrequencyDependent; p.maxTransmissionSurfaces = 3;
@@ -63,16 +63,6 @@ namespace UnwrittenMemories
             Setup(v); v.src.clip = clip; v.src.loop = true; v.src.volume = 0; if (clip.loadType != AudioClipLoadType.Streaming) v.src.time = Random.Range(0, clip.length * .9f); v.src.pitch = c.pitch + Random.Range(-c.pitchJitter, c.pitchJitter); v.src.Play(); h.Source = v.src; h.baseVolume = c.volume; loops.Add(h); return h;
         }
 
-        /// Claire, close and unspatialised. Without a recording the subtitle carries the line alone.
-        public float Speak(string cue, string subtitle)
-        {
-            if (string.IsNullOrEmpty(subtitle) && string.IsNullOrEmpty(cue)) return 0; var c = string.IsNullOrEmpty(cue) ? null : Game.I.Bank.Find(cue); var clip = c?.Pick(); float len = clip ? clip.length : Mathf.Clamp(subtitle.Length * .065f, 1.8f, 7);
-            if (talking != null) StopCoroutine(talking); if (speech) Retire(speech.gameObject);
-            if (clip) { speech = new GameObject("Claire").AddComponent<AudioSource>(); speech.transform.SetParent(root, false); speech.clip = clip; speech.spatialBlend = 0; speech.volume = c.volume * Group(SoundGroup.Voice); speech.Play(); Destroy(speech.gameObject, len + .2f); }
-            talking = StartCoroutine(Caption(subtitle, len)); return len;
-        }
-        IEnumerator Caption(string s, float len) { Game.I.UI.Subtitle(s); yield return new WaitForSeconds(len + .35f); Game.I.UI.Subtitle(null); talking = null; }
-
         public void FadeWorld(float to, float seconds) { worldGoal = to; worldRate = 1 / Mathf.Max(.01f, seconds); }
         /// The mixer thread may still be inside Steam Audio's spatialiser when a source stops. Its native handles are freed only after several more buffers.
         internal static void Retire(GameObject g) { foreach (var a in g.GetComponentsInChildren<AudioSource>()) a.Stop(); Destroy(g, .3f); }
@@ -83,7 +73,6 @@ namespace UnwrittenMemories
         }
         public void StopAll()
         {
-            if (talking != null) { StopCoroutine(talking); talking = null; Game.I.UI.Subtitle(null); }
             foreach (var l in loops) l.Source = null; voices.Clear(); loops.Clear(); Retire(root.gameObject); NewRoot();
             for (int i = 0; i < 4; i++) { duckGoal[i] = 1; duckRate[i] = .5f; } muffleGoal = 22000; muffleRate = 1e5f;
         }

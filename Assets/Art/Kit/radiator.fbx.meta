@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: paint_radiator
+    second: {fileID: 2100000, guid: 41f36b6201a6bbb4b8d167a2ec038c65, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: pipe_old
     second: {fileID: 2100000, guid: dbc1fb2d4f947284c970dfd1b742262a, type: 2}
   materials:

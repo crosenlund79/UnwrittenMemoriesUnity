@@ -16,3 +16,8 @@ Findings recorded during approved work. An entry here is never permission to imp
 | 2026-12-18 | The Carnival experiment (formerly door 4712) is reached only from the showcase now; Sunday took its door in the story. Chapter Three plans a new home for it. | U002 |
 | 2026-12-18 | Sunday's mother and father are heard, never seen: no rigged human models in the project. The photographs use the mannequins with blurred heads. | U002 |
 | 2026-12-18 | Story-mode saves: Continue resumes at the Hall or the cabin, not inside a memory; leaving a memory mid-way restarts it next time. | U002 |
+| 2026-12-20 | Rows about the Hall, hospital, experiments, Shadows of Death and the detector describe systems removed in U003; kept for history only. | U003/U004 |
+| 2026-12-20 | One switch anomaly is built (Claire's chair). `SwitchAnomaly` takes more as data; more need design approval. | U004 |
+| 2026-12-20 | The way to a basement is only reserved (the locked cupboard under the stairs). Nothing is built below. | U003 |
+| 2026-12-20 | Indoor light has no baked indirect component: bounce is faked with one soft, shadowless light per lamp. An APV bake could be richer, and needs a decision about build size and bake time. | U003 |
+| 2026-12-20 | Summer foliage (ferns, grass, shrubs, moss) is unused in the winter scene but kept for flashbacks or other seasons, if the story wants them. | U003 cleanup |

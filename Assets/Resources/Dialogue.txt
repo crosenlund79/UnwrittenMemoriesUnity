@@ -1,0 +1,99 @@
+# id | takes | subtitle | performance (ElevenLabs v3 tags; empty = same as the subtitle)
+# c_ Claire, d_ Daniel, e_ Emily. Emily's words are never shown to the player: her caption says only what can be heard.
+c_wake_1|2|...Daniel?|[groggy, just waking, quiet] ...Daniel?
+c_wake_2|1|How long was I asleep?|[quiet, half to herself] How long was I asleep?
+d_pre_1|1|Two minutes, Em! Have you washed your hands?|[warm, calling across a kitchen] Two minutes, Em! Have you washed your hands?
+d_pre_2|1|Where did I put the... ah. There you are.|[absent-minded, to himself] Where did I put the... ah. There you are.
+d_bf_1|2|There we go. Careful, Em, it's hot.|[warm, gentle] There we go. Careful, Em, it's hot.
+d_bf_2|2|No. No, you cannot have gingerbread for breakfast. Nice try, though.|[soft laugh] No. No, you cannot have gingerbread for breakfast. [amused] Nice try, though.
+d_bf_3|2|Mum? She's taken the car into town, I think. Gone to get something nice for dinner.|[easy, reassuring] Mum? She's taken the car into town, I think. Gone to get something nice for dinner.
+d_bf_4|2|Well... the car's gone, isn't it? She'll be back before you've finished that. You'll see.|[gentle, a tiny hesitation] Well... the car's gone, isn't it? [brighter] She'll be back before you've finished that. You'll see.
+c_bf_1|2|Daniel? ...I'm right here.|[puzzled, a small smile in her voice] Daniel? ...I'm right here.
+d_bf_5|1|Come on. Eat up, before it goes cold.|[fond, casual] Come on. Eat up, before it goes cold.
+c_bf_2|2|Daniel. That's not funny.|[uneasy, half a laugh] Daniel. [pause] That's not funny.
+d_bf_6|2|What are you looking at, hm? ...There's nothing there, silly.|[playful] What are you looking at, hm? [long pause] [softly] There's nothing there, silly.
+c_bf_3|2|Em? Sweetheart, look at me. ...Please. Somebody look at me.|[gentle] Em? Sweetheart, look at me. [pause, frightened, voice thinning] Please. Somebody look at me.
+d_hall_1|1|Dark as anything in here.|[mild, to himself] Dark as anything in here.
+d_hall_2|1|There. That's better.|[satisfied, quiet] There. That's better.
+c_hall_1|2|It's still dark. ...Daniel, it's still dark.|[quiet, unsettled] It's still dark. [pause] Daniel, it's still dark.
+d_up_1|1|Walk, please! Not run!|[fond, calling up a staircase] Walk, please! Not run!
+d_up_2|2|Let's see it, then. ...Oh, that's lovely. Is that the lake?|[warm] Let's see it, then. [pause] [delighted, soft] Oh, that's lovely. Is that the lake?
+d_up_3|1|And who's this? In the window?|[curious, gentle] And who's this? In the window?
+d_up_4|2|Mum. ...Of course it is. Silly me.|[a beat too slow, tender] Mum. [pause] Of course it is. Silly me.
+d_up_5|1|We'll keep it for when she gets home.|[reassuring, soft] We'll keep it for when she gets home.
+c_up_1|2|She's drawn me in the window. ...Looking out.|[tender, then uneasy] She's drawn me in the window. [pause] Looking out.
+c_plate_1|1|She hasn't touched it.|[quiet, puzzled] She hasn't touched it.
+d_plate_1|1|Not hungry today, hm? ...That's all right.|[kind, slightly worried] Not hungry today, hm? [pause] That's all right.
+d_plate_2|1|Never mind. I'll do you another one later.|[soft, tired smile] Never mind. I'll do you another one later.
+c_clock_1|2|I didn't... I didn't touch it.|[startled, under her breath] I didn't... I didn't touch it.
+d_clock_1|1|Oh, what now...|[mild exasperation, from another room] Oh, what now...
+d_clock_2|2|Midnight. It is not midnight, you stupid thing.|[grumbling, dry humour] Midnight. [sigh] It is not midnight, you stupid thing.
+d_clock_3|1|There. And stay there.|[to an appliance, dry] There. And stay there.
+d_clock_4|2|...That's the second time today.|[quieter, the humour gone] That's the second time today.
+c_clock_2|2|That was me. Daniel... I think that was me.|[hushed, frightened realisation] That was me. Daniel... I think that was me.
+d_cold_1|1|Brr. Is there a window open?|[sudden shiver, breath] Brr. Is there a window open?
+c_cold_1|2|He walked straight past me. He didn't even slow down.|[shaken, very quiet] He walked straight past me. He didn't even slow down.
+d_out_1|1|Em? Stay in your room for a bit, all right? I'm just going out for firewood.|[calling up, easy, slightly careful] Em? Stay in your room for a bit, all right? I'm just going out for firewood.
+d_out_2|1|Good girl. Five minutes.|[fond] Good girl. Five minutes.
+d_gar_1|2|An hour there, an hour back... She should have been home by now.|[alone, muttering, working it out, worried] An hour there, an hour back... [pause] She should have been home by now.
+d_gar_2|2|She'd have said something. She always says something.|[breath unsteady, quiet] She'd have said something. She always says something.
+d_gar_3|3|Love... where are you?|[voice breaking, barely audible, alone] Love... [shaky breath] where are you?
+d_gar_4|2|[He is crying, trying to be quiet]|[crying quietly, holding it in] [shaky breath] Oh God... [muffled sob] [sniffs]
+c_gar_1|3|I'm here. Daniel, I'm right here.|[gentle, voice breaking] I'm here. [pause] Daniel, I'm right here.
+d_gar_5|2|Right. ...Right. Come on. She can't see you like this.|[sniffs] [unsteady breath] Right. [pause] Right. Come on. She can't see you like this.
+c_gar_2|2|Why can't you hear me?|[desperate whisper, close to tears] Why can't you hear me?
+d_back_1|2|Em! I'm back! It's freezing out there!|[forced cheerfulness, calling through a house] Em! I'm back! It's freezing out there!
+c_steps_1|2|Emily? ...Is that you?|[whisper, looking up] Emily? [pause] Is that you?
+c_steps_2|2|Daniel's outside. ...Then who's up there?|[hushed, afraid] Daniel's outside. [pause] Then who's up there?
+c_steps_3|1|There's no one here.|[breath, barely audible] There's no one here.
+c_chair_1|2|That... wasn't like that.|[very quiet, unsettled] That... wasn't like that.
+d_end_1|2|No, leave Mum's plate. We'll wait for her.|[gentle, tired] No, leave Mum's plate. We'll wait for her.
+d_end_2|3|I know. I miss her too. ...She's just late, Em. That's all it is. She's just late.|[soft, aching, trying to sound certain] I know. I miss her too. [pause] She's just late, Em. That's all it is. [quieter, to himself] She's just late.
+c_end_1|3|I'm not late. I'm here. ...I'm home.|[crying softly, pleading] I'm not late. I'm here. [pause] I'm home.
+d_end_3|2|We'll leave the light on for her. Hm? So she can find her way.|[tender, quiet] We'll leave the light on for her. Hm? [pause] So she can find her way.
+c_end_2|2|...I can see it.|[broken whisper] I can see it.
+d_am_1|1|One more log, then.|[to himself, content] One more log, then.
+d_am_2|1|Lunch, Em! Come down!|[cheerful, calling upstairs] Lunch, Em! Come down!
+d_am_3|1|Is it good? ...Good.|[warm] Is it good? [pause] Good.
+d_am_4|1|What's that you're singing?|[gentle curiosity, smiling] What's that you're singing?
+d_am_5|1|Sleep tight, Em. Eyes closed.|[very soft, at a bedside] Sleep tight, Em. Eyes closed.
+d_am_6|1|She'll be here in the morning. I promise.|[whispering, tender, not quite sure] She'll be here in the morning. I promise.
+d_am_7|2|Come home. Please come home.|[alone at night, exhausted whisper] Come home. [pause] Please come home.
+d_am_8|1|Dinner's ready! Wash your hands!|[calling, warm] Dinner's ready! Wash your hands!
+d_am_9|1|Look at that. All that green, and nobody to see it.|[quiet wonder, at a window] Look at that. All that green... and nobody to see it.
+d_shed_1|2|Just... come home, love. I don't care what time it is.|[alone, hoarse, fighting tears] Just... come home, love. [pause] I don't care what time it is.
+c_call_d1|1|Daniel?|[uncertain] Daniel?
+c_call_d2|2|Daniel! Can you hear me?|[louder, worried] Daniel! Can you hear me?
+c_call_d3|2|Daniel, please. Please, just look at me.|[pleading] Daniel, please. Please, just look at me.
+c_call_e1|1|Emily?|[gentle, calling] Emily?
+c_call_e2|1|Em? It's Mum.|[soft, reassuring] Em? It's Mum.
+c_call_e3|2|Emily, sweetheart, answer me.|[frightened, trying to stay gentle] Emily, sweetheart, answer me.
+c_call_o1|1|Hello? ...Is anyone out there?|[calling into a dark forest, afraid] Hello? [pause] Is anyone out there?
+c_call_o2|1|Daniel!|[shouting into the distance] Daniel!
+c_map|1|Stabbursdalen. ...An hour from anywhere.|[quiet, wry] Stabbursdalen. [pause] An hour from anywhere.
+c_calendar|1|The twentieth. Four days to go.|[fond] The twentieth. Four days to go.
+c_gift|1|"To Mum. No peeking." ...Oh, Em.|[reading, then melting] To Mum. No peeking. [pause] Oh, Em.
+c_garage|2|The car's gone. ...But I'm here.|[flat, confused] The car's gone. [pause] But I'm here.
+c_cupboard|1|Locked. ...There's cold air coming from under it.|[wary] Locked. [pause] There's cold air coming from under it.
+c_mirror|2|That's... outside. Those are the trees. ...Where am I?|[slow, bewildered] That's... outside. Those are the trees. [pause, very small] Where am I?
+c_forest_1|2|No. ...I was walking away from it.|[disoriented, breathless] No. [pause] I was walking away from it.
+c_forest_2|1|There it is again. The same light.|[hushed, resigned dread] There it is again. The same light.
+c_snowman|1|Em gave him my scarf.|[small fond laugh] Em gave him my scarf.
+c_lake|1|Listen to the ice.|[hushed] Listen to the ice.
+c_stove|2|The fire's lit. ...Why can't I feel it?|[quiet] The fire's lit. [pause, uneasy] Why can't I feel it?
+e_bf_1|1|[Indistinct reply]|[cheerful] Is there any jam?
+e_bf_2|1|[Indistinct reply]|[teasing, sing-song] But it's nearly Christmas!
+e_bf_3|1|[Indistinct reply]|[curious, gentle] Where did Mum go?
+e_bf_4|2|[A small laugh]|[giggles softly] Hehe! Hehehe.
+e_up_1|1|[Laughter]|[laughing, running] I'm faster than you!
+e_up_2|1|[Indistinct reply]|[proud] Yes. And that's the boat.
+e_up_3|1|[Indistinct reply]|[softly] That's Mum. She's looking at us.
+e_out_1|1|[Indistinct reply]|[calling] Okay, Dad!
+e_end_1|1|[Indistinct reply]|[quiet, sad] When is she coming home?
+e_g_1|1|[Indistinct reply]|[excited] Dad, look! Look at this!
+e_g_2|1|[Indistinct reply]|[sleepy] I'm not even tired.
+e_g_3|1|[Indistinct reply]|Can we go outside after?
+e_g_4|2|[Humming]|[humming softly to herself] Mm mm mmm, mm mm, la la la.
+e_g_5|1|[Indistinct reply]|[content] Mm-hm.
+e_g_6|1|[Indistinct, sleepy]|[drowsy] Night, Dad.
+e_mum|1|[Indistinct]|[uncertain whisper] Mum?

@@ -1,5 +1,6 @@
 // LitData plus vertex wind. Included where HDRP/Lit includes LitData.hlsl, so shadows, depth and motion vectors all bend alike.
 // Conifers: colour R = branch phase, G = sway along the branch, B = height. _WIND_HEIGHT: ground plants, sway from object height.
+float _UMSnow;   // 0..1, global (set by WindController)
 #define GetSurfaceAndBuiltinData UMLit_GetSurfaceAndBuiltinData
 #include "Packages/com.unity.render-pipelines.high-definition/Runtime/Material/Lit/LitData.hlsl"
 #undef GetSurfaceAndBuiltinData
@@ -12,6 +13,10 @@ void GetSurfaceAndBuiltinData(FragInputs input, float3 V, inout PositionInputs p
     else ao = lerp(.35, 1, saturate(p.y * 2.6 + .1));
     float3 root = GetAbsolutePositionWS(TransformObjectToWorld(float3(0, 0, 0))); float seed = frac(sin(dot(root.xz, float2(12.99, 78.23))) * 437.5);
     float l = dot(surfaceData.baseColor, float3(.3, .59, .11)); surfaceData.baseColor = lerp(l.xxx, surfaceData.baseColor, .72) * lerp(float3(1.12, 1, .74), float3(.92, 1, .88), seed) * lerp(.72, 1.12, frac(seed * 7.3)) * lerp(.5, 1, ao);
+    // snow lies on whatever faces the sky and has not been sheltered; needles poke through where it is thin
+    float3 w = GetAbsolutePositionWS(posInput.positionWS); float grain = frac(sin(dot(floor(w * 90), float3(12.99, 78.2, 37.7))) * 4375.5), lump = sin(w.x * 5.1 + w.z * 2.3) * sin(w.z * 6.7 - w.x * 1.9 + w.y * 3.1);
+    float crown = _Anisotropy > .03 ? saturate(ao * 1.25) : 1, sn = smoothstep(.12, .62, surfaceData.normalWS.y + lump * .16 + (grain - .5) * .22) * crown * _UMSnow * _IridescenceMask;   // 0 indoors
+    surfaceData.baseColor = lerp(surfaceData.baseColor, float3(.70, .76, .84), sn); surfaceData.perceptualSmoothness = lerp(surfaceData.perceptualSmoothness, .32, sn);
     surfaceData.ambientOcclusion *= ao; surfaceData.specularOcclusion *= ao;
 }
 #define HAVE_MESH_MODIFICATION

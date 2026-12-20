@@ -6,7 +6,7 @@ namespace UnwrittenMemories.EditorTools
 {
     public static class BuildGame
     {
-        public const string Folder = "Builds/UnwrittenMemories-U001";
+        public const string Folder = "Builds/UnwrittenMemories";
         [MenuItem("Unwritten Memories/Build Windows x64")]
         public static string Windows()
         {

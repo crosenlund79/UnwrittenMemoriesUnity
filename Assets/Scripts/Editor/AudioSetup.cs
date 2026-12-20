@@ -10,11 +10,11 @@ namespace UnwrittenMemories.EditorTools
     /// The sound bank, Steam Audio's settings and each scene's acoustic geometry. Volumes are the mix: clips are already level-matched.
     public static partial class AudioSetup
     {
-        static List<Cue> cues; const string G = "Assets/Audio/Generated/", D = "Assets/Audio/Derived/", L = "Assets/Audio/Legacy/";
+        static List<Cue> cues; const string G = "Assets/Audio/Generated/", D = "Assets/Audio/Derived/", N = "Assets/Audio/Generated/U003/";
         static Cue Add(string name, string files, float volume, bool world, float min, float max, SoundGroup group, float pitchJitter = .04f, float pitch = 1, bool reflect = false, int limit = 4, bool occlude = true)
         {
             var clips = new List<AudioClip>();
-            foreach (var f in files.Split(' ')) { int cut = f.LastIndexOf('/'); string dir = f.Substring(0, cut), pat = f.Substring(cut + 1); foreach (var p in System.IO.Directory.GetFiles(dir, pat + ".ogg").Concat(System.IO.Directory.GetFiles(dir, pat + ".wav")).OrderBy(x => x)) { var c = AssetDatabase.LoadAssetAtPath<AudioClip>(p.Replace('\\', '/')); if (c) clips.Add(c); } }
+            foreach (var f in files.Split(' ')) { int cut = f.LastIndexOf('/'); string dir = f.Substring(0, cut), pat = f.Substring(cut + 1); string rx = "^" + pat.Replace("*", ".*") + "$"; foreach (var p in System.IO.Directory.GetFiles(dir).Where(x => x.EndsWith(".ogg") || x.EndsWith(".wav")).Where(x => System.Text.RegularExpressions.Regex.IsMatch(System.IO.Path.GetFileNameWithoutExtension(x), rx)).OrderBy(x => x)) { var c = AssetDatabase.LoadAssetAtPath<AudioClip>(p.Replace('\\', '/')); if (c) clips.Add(c); } }
             if (clips.Count == 0) Debug.LogWarning("cue without a recording: " + name);
             var q = new Cue { name = name, clips = clips.ToArray(), group = group, volume = volume, volumeJitter = group == SoundGroup.Effects ? .12f : 0, pitch = pitch, pitchJitter = pitchJitter, min = min, max = max, world = world, occlude = occlude, reflect = reflect, limit = limit }; cues.Add(q); return q;
         }
@@ -25,27 +25,23 @@ namespace UnwrittenMemories.EditorTools
         public static void Build()
         {
             AssetDatabase.Refresh(); cues = new();
-            // movement
-            Fx("step_wood", G + "step_wood_*", .42f, 1, 18, limit: 5); Fx("step_forest", G + "step_forest_*", .40f, 1, 18, false, .07f, limit: 5); Fx("step_pebble", G + "step_pebble_*", .42f, 1, 18, false, .06f, limit: 5); Fx("step_rug", G + "step_rug_*", .30f, 1, 14, limit: 5); Fx("step_grit", G + "step_grit_*", .40f, 1, 22, limit: 5);
-            Fx("step_tile", D + "step_tile_*", .46f, 1, 22, limit: 5); Fx("step_lino", D + "step_lino_*", .46f, 1, 22, limit: 5); Fx("cloth", D + "cloth_*", .10f, 1, 6, false);
-            // hands
-            Fx("door_open", D + "door_open_*", .62f, 1.2f, 25); Fx("door_close", D + "door_close_*", .75f, 1.2f, 30); Fx("door_creak", D + "door_creak_*", .38f, 1.2f, 25, true, .08f); Fx("door_locked", D + "door_locked_*", .62f, 1.2f, 22); Fx("drawer", G + "drawer_open", .55f, 1, 14, true, .07f); Fx("paper", G + "paper_rustle", .42f, 1, 8, false, .08f); Fx("switch", G + "light_switch", .45f, 1, 14);
-            Fx("tap_squeak", G + "tap_squeak", .34f, 1, 14, true, .08f); Src("tap_run", G + "tap_run_loop", .55f, 1, 16, 1, true);
-            // Claire
-            Add("breath_tired", D + "breath_tired", .9f, false, 1, 10, SoundGroup.Voice, 0); Add("vo_claire_opening_bathroom", G + "vo_claire_opening_bathroom_1", 1, false, 1, 10, SoundGroup.Voice, 0); Add("vo_claire_not_cabin", G + "vo_claire_opening_not_cabin_1", .9f, false, 1, 10, SoundGroup.Voice, 0); Add("vo_claire_map_who", G + "vo_claire_map_who_is_claire_1", .9f, false, 1, 10, SoundGroup.Voice, 0);
-            // woodland
-            Bed("wind_outside", G + "wind_conifers_loop", .55f); Bed("forest_night", D + "bed_forest_night", .26f); Bed("wind_muffled", D + "bed_wind_muffled", .42f); Bed("cabin_air", D + "bed_cabin_air", .16f);
-            Src("lake_lap", G + "lake_lap_loop", .62f, 3, 38); Src("pier_water", G + "lake_pier_loop", .6f, 1.5f, 18); Src("stove", G + "stove_fire_loop", .62f, 1, 12); Src("clock", G + "clock_tick_loop", .26f, .7f, 8, 1, true);
-            Fx("branches", G + "branches_creak_*", .45f, 4, 60, false, .1f); Fx("twig", G + "twig_snap_*", .34f, 4, 55, false, .12f); Fx("owl", G + "owl_far", .5f, 9, 140, false, .03f); Fx("loon", G + "loon_far", .55f, 14, 260, false, .03f); Fx("cabin_creak", D + "cabin_creak_*", .34f, 1.2f, 16, true, .1f);
-            // hospital
-            Bed("hall_air", D + "bed_room_tone", .20f); Bed("hall_deep", D + "bed_drone_low", .20f); Bed("window_wind", D + "bed_window_wind", .20f); Bed("room_air", D + "bed_room_tone", .17f); Bed("bath_air", D + "bed_room_tone", .15f);
-            Src("wall_clock", G + "clock_tick_loop", .30f, .8f, 14, .93f, true); Src("tube_hum", G + "fluorescent_loop", .20f, .8f, 9); Fx("tube_tick", G + "fluorescent_ticks_*", .30f, 1, 14, true, .1f);
-            Src("trolley_roll", G + "trolley_roll", .85f, 2, 45, 1, true); Fx("trolley_stop", G + "trolley_stop", .85f, 2, 45); Fx("far_trolley", G + "trolley_roll", .62f, 3, 60, true, .06f, .96f, 1); Fx("pipes", D + "pipes_*", .55f, 2, 45, true, .08f); Fx("whispers", D + "whispers_*", .16f, 2, 24, true, .03f, .97f, 1); Fx("far_steps", D + "far_steps_*", .60f, 2.5f, 45, true, .05f, 1, 1);
-            Fx("drip", D + "drip_puddle_*", .34f, 1.2f, 22, true, .12f); Fx("tap_drip", G + "tap_drip_*", .34f, 1, 16, true, .08f); Fx("metal_settle", G + "metal_settle_*", .42f, 1.2f, 25, true, .1f); Fx("curtain", G + "curtain_rings", .55f, 1.2f, 22); Fx("curtain_move", G + "fabric_shift", .24f, 1, 12, true, .1f); Fx("handle_turn", G + "handle_turn", .72f, 1.2f, 22, true, .02f); Fx("fabric_shift", G + "fabric_shift", .34f, 1, 12); Fx("building", D + "building_creak_*", .4f, 3, 45, true, .1f);
-            // music
-            Add("music_menu", L + "Music/mus_ward_2", .34f, false, 1, 10, SoundGroup.Music, 0); Add("music_intro", L + "Music/mus_ward_1", .26f, false, 1, 10, SoundGroup.Music, 0);
+            // Claire's feet and hands
+            Fx("step_wood", G + "step_wood_*", .42f, 1, 18, limit: 5); Fx("step_pebble", G + "step_pebble_*", .42f, 1, 18, false, .06f, limit: 5); Fx("step_rug", G + "step_rug_*", .30f, 1, 14, limit: 5); Fx("step_grit", G + "step_grit_*", .40f, 1, 22, limit: 5); Fx("step_tile", D + "step_tile_*", .46f, 1, 22, limit: 5); Fx("step_snow", N + "step_snow_[0-9]", .34f, 1, 18, false, .06f, limit: 5); Fx("stair", N + "stair_*", .5f, 1.2f, 24, limit: 5); Fx("cloth", D + "cloth_*", .10f, 1, 6, false);
+            Fx("door_open", D + "door_open_*", .62f, 1.2f, 25); Fx("door_close", D + "door_close_*", .75f, 1.2f, 30); Fx("door_creak", D + "door_creak_*", .38f, 1.2f, 25, true, .08f); Fx("door_locked", D + "door_locked_*", .62f, 1.2f, 22); Fx("drawer", G + "drawer_open", .55f, 1, 14, true, .07f); Fx("paper", G + "paper_rustle", .42f, 1, 8, false, .08f); Fx("switch", G + "light_switch", .55f, 1, 18); Fx("bulb_on", N + "bulb_on_*", .3f, 1, 12);
+            Fx("tap_squeak", G + "tap_squeak", .34f, 1, 14, true, .08f); Src("tap_run", G + "tap_run_loop", .55f, 1, 16, 1, true); Fx("tap_drip", G + "tap_drip_*", .34f, 1, 16, true, .08f);
+            // the family
+            Fx("step_man", N + "step_man_*", .95f, 1.6f, 30, limit: 4); Fx("step_child", N + "step_child_*", .85f, 1.5f, 24, limit: 4); Fx("step_snow_man", N + "step_snow_man_*", .62f, 1.5f, 30, false, limit: 4); Fx("step_above_slow", N + "step_above_slow_*", 1.1f, 2.4f, 34, true, .03f); Fx("child_run_above", N + "child_run_above_*", .9f, 2.2f, 32);
+            foreach (var (n, v, min, max) in new[] { ("chair_scrape", .6f, 1.4f, 26f), ("sit_down", .4f, 1.2f, 16), ("plate_down", .5f, 1.2f, 20), ("cutlery", .4f, 1.2f, 18), ("mug_down", .45f, 1.2f, 18), ("pour", .4f, 1.2f, 16), ("dishes", .5f, 1.4f, 24), ("kettle_boil", .4f, 1.4f, 24), ("stove_door", .6f, 1.4f, 24), ("stove_close", .6f, 1.4f, 24), ("log_in", .6f, 1.4f, 22), ("page_turn", .4f, 1, 12), ("crayon", .45f, 1, 14), ("tools", .6f, 1.6f, 30), ("chop", 1, 3.2f, 70), ("logs_stack", .7f, 2, 42), ("bed_creak", .5f, 1.2f, 18), ("sniff", .5f, 1.2f, 16), ("beep", .34f, 1.2f, 20) }) Fx(n, N + n + "_[0-9]", v, min, max, limit: 3);
+            // what is wrong with the house
+            Fx("clock_glitch", N + "clock_glitch_*", .55f, 1.2f, 20); Fx("pass_through", N + "pass_through_*", .8f, 1.2f, 14, false); Fx("room_gone", N + "room_gone_*", .8f, 2, 24, false); Add("dread_swell", N + "dread_swell_*", .5f, false, 1, 10, SoundGroup.Effects, .02f); Add("end_tone", N + "end_tone_*", .7f, false, 1, 10, SoundGroup.Music, 0);
+            Fx("house_frost", N + "house_frost_*", .6f, 2, 34, true, .07f); Fx("cabin_creak", D + "cabin_creak_*", .38f, 1.4f, 20, true, .1f); Fx("pipes", D + "pipes_*", .4f, 2, 30, true, .08f);
+            // air and weather
+            Bed("winter_forest", N + "winter_forest_loop*", .62f); Bed("forest_deep", N + "forest_deep_loop*", .8f); Bed("house_night", N + "house_night_loop*", .5f); Bed("loft_air", N + "loft_loop*", .55f); Bed("garage_air", N + "garage_loop*", .5f); Bed("wind_muffled", D + "bed_wind_muffled", .36f); Add("menu", N + "menu_loop*", .5f, false, 1, 10, SoundGroup.Music, 0);
+            Src("stove", G + "stove_fire_loop", .62f, 1.1f, 14); Src("clock", G + "clock_tick_loop", .34f, .8f, 11, 1, true); Src("clock_deep", G + "clock_tick_loop", .5f, 1, 15, .62f, true); Src("bulb_hum", N + "bulb_hum_loop*", .22f, .7f, 8); Src("draught", N + "draught_loop*", .42f, .8f, 9); Src("open_water", N + "open_water_loop*", .6f, 5, 60);
+            Fx("trunk_crack", N + "trunk_crack_*", .6f, 4, 70, false, .08f); Fx("snow_fall", N + "snow_fall_*", .55f, 3, 50, false, .08f); Fx("roof_snow", N + "roof_snow_*", .7f, 2.5f, 40, false); Fx("ice_boom", N + "ice_boom_*", .9f, 14, 260, false, .06f); Fx("ice_tick", N + "ice_tick_*", .5f, 3, 40, false); Fx("branches", G + "branches_creak_*", .45f, 4, 60, false, .1f);
+            // voices: Claire is close; the others are in the room
+            foreach (var id in System.IO.File.ReadAllLines("Assets/Resources/Dialogue.txt").Where(l => l.Length > 0 && l[0] != '#').Select(l => l.Split('|')[0])) { if (id[0] == 'c') Add("vo_" + id, N + "vo_" + id + "_[0-9]", .85f, false, 1, 10, SoundGroup.Voice, 0); else Add("vo_" + id, N + "vo_" + id + "_[0-9]", id[0] == 'e' ? 1.5f : 1.25f, true, 1.7f, 30, SoundGroup.Voice, 0, 1, true, 1); }
 
-            U001(); Shadows(); U002();
             var bank = Asset<SoundBank>("Assets/Resources/SoundBank.asset"); bank.cues = cues; EditorUtility.SetDirty(bank); Engine(); AssetDatabase.SaveAssets(); Debug.Log($"sound bank: {cues.Count} cues, {cues.Sum(c => c.clips.Length)} clips");
         }
         internal static T Asset<T>(string path) where T : ScriptableObject { System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path)); var a = AssetDatabase.LoadAssetAtPath<T>(path); if (!a) { a = ScriptableObject.CreateInstance<T>(); AssetDatabase.CreateAsset(a, path); } return a; }

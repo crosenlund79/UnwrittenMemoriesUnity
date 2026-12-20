@@ -1183,15 +1183,7 @@ MonoBehaviour:
   locked: 0
   open: 0
   heavy: 1
-  travels: 1
-  destination: 4
-  entry: 
-  lockedVoice: 
-  lockedSubtitle: 
-  memoryId: 4712
-  onTried:
-    m_PersistentCalls:
-      m_Calls: []
+  lockedLine: 
 --- !u!1001 &73122462
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1495,15 +1487,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02809940b26474e49a18b7de4f38cb52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnwrittenMemories.Lamp
-  prompt: Look
   lights:
   - {fileID: 84860343}
-  glow: {fileID: 0}
-  glowSlot: 0
+  glow: []
   character: 1
-  switchable: 0
-  seed: 4
+  startsOn: 1
   hum: 
+  seed: 4
 --- !u!114 &84860342
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2205,15 +2195,7 @@ MonoBehaviour:
   locked: 0
   open: 0
   heavy: 1
-  travels: 1
-  destination: 6
-  entry: 
-  lockedVoice: 
-  lockedSubtitle: 
-  memoryId: 4714
-  onTried:
-    m_PersistentCalls:
-      m_Calls: []
+  lockedLine: 
 --- !u!1 &132191607
 GameObject:
   m_ObjectHideFlags: 0
@@ -2465,8 +2447,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnwrittenMemories.Examine
   prompt: Look
   cue: paper
-  voice: vo_claire_map_who
-  subtitle: Claire? ... Who's Claire?
+  line: 
+  flag: 
   rest: 1.2
 --- !u!65 &154107977
 BoxCollider:
@@ -4661,15 +4643,7 @@ MonoBehaviour:
   locked: 0
   open: 0
   heavy: 1
-  travels: 1
-  destination: 5
-  entry: 
-  lockedVoice: 
-  lockedSubtitle: 
-  memoryId: 5224
-  onTried:
-    m_PersistentCalls:
-      m_Calls: []
+  lockedLine: 
 --- !u!1 &289919248
 GameObject:
   m_ObjectHideFlags: 0
@@ -5923,16 +5897,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02809940b26474e49a18b7de4f38cb52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnwrittenMemories.Lamp
-  prompt: Look
   lights:
   - {fileID: 1297334615}
   - {fileID: 1779916439}
-  glow: {fileID: 1371539770}
-  glowSlot: 0
+  glow: []
   character: 2
-  switchable: 0
-  seed: 7
+  startsOn: 1
   hum: tube_hum
+  seed: 7
 --- !u!1 &387863072
 GameObject:
   m_ObjectHideFlags: 0
@@ -6107,15 +6079,7 @@ MonoBehaviour:
   locked: 0
   open: 0
   heavy: 1
-  travels: 1
-  destination: 11
-  entry: 
-  lockedVoice: 
-  lockedSubtitle: 
-  memoryId: 4713
-  onTried:
-    m_PersistentCalls:
-      m_Calls: []
+  lockedLine: 
 --- !u!1001 &394613950
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7826,15 +7790,7 @@ MonoBehaviour:
   locked: 0
   open: 0
   heavy: 1
-  travels: 1
-  destination: 3
-  entry: 
-  lockedVoice: 
-  lockedSubtitle: 
-  memoryId: 4718
-  onTried:
-    m_PersistentCalls:
-      m_Calls: []
+  lockedLine: 
 --- !u!1 &520996563
 GameObject:
   m_ObjectHideFlags: 0
@@ -8266,15 +8222,7 @@ MonoBehaviour:
   locked: 0
   open: 0
   heavy: 1
-  travels: 1
-  destination: 8
-  entry: 
-  lockedVoice: 
-  lockedSubtitle: 
-  memoryId: 4716
-  onTried:
-    m_PersistentCalls:
-      m_Calls: []
+  lockedLine: 
 --- !u!1 &556804198
 GameObject:
   m_ObjectHideFlags: 0
@@ -9854,15 +9802,7 @@ MonoBehaviour:
   locked: 0
   open: 0
   heavy: 1
-  travels: 1
-  destination: 12
-  entry: 
-  lockedVoice: 
-  lockedSubtitle: 
-  memoryId: 4715
-  onTried:
-    m_PersistentCalls:
-      m_Calls: []
+  lockedLine: 
 --- !u!1001 &698815401
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12003,15 +11943,7 @@ MonoBehaviour:
   locked: 0
   open: 0
   heavy: 1
-  travels: 1
-  destination: 7
-  entry: 
-  lockedVoice: 
-  lockedSubtitle: 
-  memoryId: 5213
-  onTried:
-    m_PersistentCalls:
-      m_Calls: []
+  lockedLine: 
 --- !u!1 &920943224
 GameObject:
   m_ObjectHideFlags: 0
@@ -12120,15 +12052,7 @@ MonoBehaviour:
   locked: 0
   open: 0
   heavy: 1
-  travels: 1
-  destination: 9
-  entry: 
-  lockedVoice: 
-  lockedSubtitle: 
-  memoryId: 6012
-  onTried:
-    m_PersistentCalls:
-      m_Calls: []
+  lockedLine: 
 --- !u!1 &923911972
 GameObject:
   m_ObjectHideFlags: 0
@@ -21443,16 +21367,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02809940b26474e49a18b7de4f38cb52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnwrittenMemories.Lamp
-  prompt: Look
   lights:
   - {fileID: 1324965275}
   - {fileID: 47638034}
-  glow: {fileID: 556804200}
-  glowSlot: 0
+  glow: []
   character: 1
-  switchable: 0
-  seed: 12
+  startsOn: 1
   hum: tube_hum
+  seed: 12
 --- !u!1001 &1615100967
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22078,15 +22000,7 @@ MonoBehaviour:
   locked: 0
   open: 0
   heavy: 1
-  travels: 1
-  destination: 2
-  entry: 
-  lockedVoice: 
-  lockedSubtitle: 
-  memoryId: 4711
-  onTried:
-    m_PersistentCalls:
-      m_Calls: []
+  lockedLine: 
 --- !u!1 &1680370035
 GameObject:
   m_ObjectHideFlags: 0
@@ -22232,6 +22146,7 @@ MonoBehaviour:
   onPlay:
     m_PersistentCalls:
       m_Calls: []
+    m_CallsDirty: 1
 --- !u!4 &1681141846
 Transform:
   m_ObjectHideFlags: 0
@@ -22311,15 +22226,7 @@ MonoBehaviour:
   locked: 0
   open: 0
   heavy: 1
-  travels: 1
-  destination: 10
-  entry: 
-  lockedVoice: 
-  lockedSubtitle: 
-  memoryId: 6017
-  onTried:
-    m_PersistentCalls:
-      m_Calls: []
+  lockedLine: 
 --- !u!1 &1693688134
 GameObject:
   m_ObjectHideFlags: 0
@@ -24650,15 +24557,7 @@ MonoBehaviour:
   locked: 1
   open: 0
   heavy: 0
-  travels: 0
-  destination: 0
-  entry: 
-  lockedVoice: 
-  lockedSubtitle: 
-  memoryId: 
-  onTried:
-    m_PersistentCalls:
-      m_Calls: []
+  lockedLine: 
 --- !u!1 &1849788480
 GameObject:
   m_ObjectHideFlags: 0
@@ -28884,16 +28783,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02809940b26474e49a18b7de4f38cb52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnwrittenMemories.Lamp
-  prompt: Look
   lights:
   - {fileID: 357867168}
   - {fileID: 1150076672}
-  glow: {fileID: 2110041420}
-  glowSlot: 0
+  glow: []
   character: 0
-  switchable: 0
-  seed: 1
+  startsOn: 1
   hum: tube_hum
+  seed: 1
 --- !u!1001 &2134698246
 PrefabInstance:
   m_ObjectHideFlags: 0
