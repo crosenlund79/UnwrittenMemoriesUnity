@@ -1,0 +1,223 @@
+# Unwritten Memories — Game Design Document
+
+**Revision:** 1.0 — 20 December 2026  
+**Project:** UnwrittenMemoriesUnity (Unity, Windows x64)  
+**Status:** New creative direction; implementation milestones require owner approval.  
+**Audience:** Chris / FrogBox Games, Claude and other development collaborators. **FULL STORY SPOILERS.**
+
+## 1. Authority and purpose
+
+This is the canonical design for the cabin-haunting redesign. It supersedes the creative direction of U001/U002, including the Hall of Memories, the fictional-author narrative and the old Shadows of Death implementation. Historical documentation and releases remain useful as records and asset references, not as instructions to continue those storylines.
+
+Requirements marked **Established** reflect the owner’s decisions. **Proposed** describes sensible implementation or narrative suggestions that can be refined during playtesting; do not mistake them for approved canon. **Open** means the owner has not settled the question. Read this document before planning or implementing any new milestone. If a new owner instruction changes the design, update this document alongside the relevant milestone notes. Do not silently restore superseded ideas.
+
+Prioritize making the experience look, sound and feel like a cohesive horror game. A polished, believable small environment matters more than a large collection of unrelated mechanics or proof-of-concept rooms.
+
+## 2. Premise and experience (Established)
+
+Claire is on a family vacation in an isolated winter cabin in northern Norway with her husband and two children. She died horribly in the cabin during the night while the family slept. She does not know she is dead. Her family does not know either: the car is missing, and initially they assume she drove to town to buy dinner.
+
+The player inhabits Claire in first person. She experiences the cabin and its surroundings as if she is alive, but cannot see the other family members or herself. They inhabit the same physical property, have lives of their own and can be heard. They cannot see or hear her ordinary attempts at communication. Claire gradually learns that she can influence their world, but increased emotional intensity can lead to dangerous, involuntary manifestations.
+
+The secret basement becomes a central mystery that Claire and the family discover over time. Her husband's growing fear, her children's distress, and her own frustrated attempts to make contact are the emotional core. The intended tragic ending is that Claire's overwhelming manifestation kills the family as they attempt to leave; the precise staging and presentation remain open. No graphic depiction of their deaths is required.
+
+The player should progressively understand the supernatural rules and the mystery through consistent environmental evidence, dialogue and reactions. Ambiguity about the truth is desirable; ambiguity about whether the controls or game are broken is not.
+
+### Design pillars
+- **Intimate psychological horror:** one recognisable home, ordinary family life increasingly disrupted.
+- **Two realities, one household:** invisible but physically grounded family members, shared consequences and distinct perceptions.
+- **Helplessness becomes danger:** Claire initially cannot reach the people she loves; growing power threatens them.
+- **Darkness and sound:** restrained light, directional audio, silence and subtle moving silhouettes carry the horror.
+- **A coherent story:** interactions reveal new information or affect emotional stakes. No disconnected attraction-style horror rooms.
+
+### Core gameplay loop (Proposed)
+Explore the cabin/grounds → listen to and follow family activity → inspect physical clues or try to communicate → discover new information and gain manifestation ability → observe how the household responds → advance the unfolding mystery. Allow quiet exploration between authored beats. The finale is story-driven; there is no approved combat, conventional monster-hunting, score, or stress-death fail-state system.
+
+## 3. World and geography (Established)
+
+A fictional isolated property in the Stabbursdalen area of northern Norway, in the dark winter around December 20. The family is on Christmas vacation, away from normal services. The absent car and winter conditions make leaving difficult. Treat perpetual night as the visual/story direction rather than a commitment to reproduce exact real-world geography or hydrology.
+
+### The property
+- A cabin with a **combined floor area no greater than approximately 175–200 m²**; keep it comfortably within 200 m², not 200 m² per floor.
+- A garage and adjoining or nearby tool shed. A secret basement associated with the cabin, initially unknown to Claire and family.
+- Snow and ice around the cabin. A nearby dark, partly open lake or flowing water in the local water system.
+- Walkable grounds and a surrounding forest, not a sprawling open world. No unrelated locations or memory portals.
+- An in-world Norwegian-language local map establishes the location. A physical calendar has preceding days crossed out to around December 20. Ordinary Christmas decorations, belongings and holiday preparations make the cabin feel occupied.
+
+**Proposed layout:** two compact above-ground floors, with a living/dining area, kitchen, bathroom, entry and stairs; children's rooms upstairs, parents' room and necessary storage. Allocate approximately 185 m² across the floors and account for the basement in the overall footprint planning. Keep routes readable, especially stairs, doors and access to the garage/shed. Final layout and the basement's size are subject to review.
+
+### Forest
+The forest should be considerably denser than U000 while remaining traversable. Trees should almost always be close, with irregular spacing, undergrowth and occluding trunks rather than tree-grid corridors. Nearby routes allow exploration of the shoreline, woods and outbuildings. The forest is both a place to investigate and a source of dread; the cabin remains a recognizable anchor.
+
+Farther from the cabin, fog gradually thickens and visibility decreases. If Claire continues walking away (particularly holding W), gently bias her direction until she naturally finds herself walking back toward the cabin. It should evoke being lost in a supernatural forest, never an obvious invisible wall, abrupt teleport, camera snap, or control error. Respect active player input, use continuous subtle steering only when appropriate, and release the effect as the player returns. The practical balance between free exploration and the supernatural loop must be playtested.
+
+## 4. Visual direction (Established)
+
+**First and foremost, a horror game.** Do not brighten the forest or interiors to look like daytime or a conventional attractive environment demo. Preserve shadow detail just enough to navigate and recognize essential interactive objects.
+
+- Sparse aurora is the exterior light source, with a deep, desaturated green cast and similarly subtle green-tinted atmospheric haze or fog. Aurora illumination varies very gently over time, like a living flame; avoid rapid flicker or strong colored floodlights.
+- Snow should reflect the available light naturally, without lifting the entire scene into bright gray. Sky, trees, water and fog retain depth and darkness.
+- Warm indoor practical lights may contrast with the cold exterior, but keep Claire's perception dark and unsettling. No indiscriminate ambient fill, exaggerated emissive surfaces or aggressive exposure that negates darkness.
+- A believable lived-in Norwegian winter cabin: wood, frost, condensation, everyday clutter, Christmas objects, nuanced material textures and natural object proportions.
+- Claire has no visible first-person body, reaching hands, or ordinary mirrored reflection. No visible humanoid meshes for the family. Their movements are represented by sound, interaction and physical traces.
+- Do not use the U001 shadow creatures, their animated humanoid geometry or the purple detector. Reference the atmospheric idea of agonized wall shadows from the film Ghost, not its specific visuals or assets; create original silhouettes and audio.
+
+**Proposed:** use restrained depth-of-field/distant haze to obscure distant forms if it improves perception without making navigation or accessibility worse. Darkness must be reviewed in a playable build; expose sensible brightness and graphics settings without erasing the intended aesthetic.
+
+## 5. Characters and dialogue
+
+### Established
+| Character | Role | Arc |
+| --- | --- | --- |
+| Claire | Adult female protagonist, mother, wife; dead but unaware | Confusion, attempts to reconnect, fear/frustration, growing power, loss of control |
+| Husband | Father, protective of both children | Initial reassurance, worry, private grief, sleep deprivation, unsteady composure, urgent decision to leave |
+| Two children | Young enough that the father initially shields them from the seriousness of events | Ordinary holiday activity, confusion about Mum, increasingly frightened by events and their father's behavior |
+
+**Proposed, not canon:** Daniel (39), Emily (9), Oliver (5). Confirm names and ages before locking the casting and recording scripts. Use Mum/Dad naturally; no surname is required.
+
+Claire retains ElevenLabs voice ID `zwXJekcXXhKWo2NhxDc5`. Create distinct, believable voices for the other three characters; obtain approval for voice choices and any new paid generation budget before bulk production. Reuse existing compatible assets where helpful. Record natural short exchanges, interruptions, breaths, crying and varied emotional states rather than long synthetic-sounding speeches. Keep the same voice identity across emotional takes. All performances must sound like a family, not exposition read aloud.
+
+Daniel's worry is initially hidden from the kids. Occasionally he sends them to their rooms and retreats to the garage or shed, where the player may hear him sob or whimper, e.g. “Love… where are you?” Over subsequent nights his voice becomes audibly more exhausted and unstable; the children should react to this in age-appropriate ways. Use affectionate/ordinary conversations early so later distress has weight.
+
+Claire speaks and responds to what she hears. If the family calls her name, she may answer, but they continue as though they heard nothing. When Claire calls out, the family does not answer her directly. Make these situations feel intentionally unsettling rather than like missing NPC scripts. Exceptions are authored supernatural events, not ordinary conversation.
+
+## 6. The living household (Established)
+
+Simulate the three family members as independent, spatially located actors without rendered human models. They must have a living routine while Claire explores, including moving between rooms, conversations, meals, rest, children's play, opening and closing doors and occasional visits to outbuildings. Their lives continue even when the player is not watching. The father becomes less able to sleep as the story progresses.
+
+Mix everyday autonomous behavior with authored narrative sequences. Script important scenes and synchronize the participants while leaving the player able to move. Family members respond in a believable way to physical incidents, furniture and door state; they are not merely disembodied voice triggers.
+
+### Time
+- Several visible functional **analogue clocks** throughout the home; their time agrees with the family schedule.
+- One kitchen-appliance digital clock is the exception. Its digits react when Claire approaches. The family may notice, the husband may remark that he is setting it again, and Claire can see the clock change even though she cannot see him.
+- The holiday schedule should feel ordinary: waking, meals, play, time alone and sleep. As days/nights progress, the father sleeps less and concern escalates. Actual gameplay time may be compressed or advanced through story gates; the time scale and number of days are open.
+
+### Spatial audio and accessibility
+Steam Audio and spatial emitters should make the location, distance, occlusion and movement of each family member credible. Hear footsteps from above, from the room next door or from stairs; differentiate the player, adults and children. Doors and walls muffle sound. Escalating footsteps upstairs can be particularly unsettling.
+
+Most substantial dialogue is delivered while Claire is within plausible listening distance, but optional talk can happen elsewhere. Never broadcast every line globally or make the family follow Claire unnaturally just to deliver dialogue. If speech is not intended to be understood, play muffled indistinct conversation rather than fully intelligible words; subtitles show e.g. [Distant conversation], not the private content. Subtitle every intelligible line, including Claire's, and caption important nonverbal sounds where appropriate. Ensure central plot revelations remain discoverable if the player misses an optional conversation (revisit, alternative clue, or another believable conversation).
+
+## 7. Two realities and shared objects (Established)
+
+The living family and Claire perceive the same physical space differently. A lamp Claire sees switched on need not be switched on for the family; conversely, they may use a light that gives Claire little benefit. Avoid a second fully rendered world or duplicated scenes merely to implement this distinction.
+
+**Proposed model:** a shared physical state for objects, fixtures and doors, plus separate perception/lighting and event state. Maintain coherent consequences (e.g. a shattered bulb is broken in both worlds) and persist changes. Invisible family actors can manipulate objects. Animate only what Claire reasonably perceives: a door handle turning, door swinging, thermostat changing, a carried lightbulb floating/bobbing through the air. When the father replaces a bulb, obscure the fiddly insertion behind the shade; play the screwing sound rather than rendering invisible hands. Everyday interactions should be subtle and readable, not constant exaggerated floating props.
+
+## 8. Manifestation (Established direction)
+
+At first Claire cannot reliably affect living-world objects. Through rising emotional intensity (fear, anger and desperation), she gradually gains influence:
+1. Small vibrations or tremors, barely enough to be noticed.
+2. More purposeful manipulation of suitable objects.
+3. Strong poltergeist-style displacement or shove.
+4. Overwhelming power that can escape her control.
+
+Involuntary overloads occur when emotional intensity rises too far, too quickly. They are distinct from deliberate interactions. Family responses and physical consequences matter; do not treat them as disconnected visual effects.
+
+**Proposed implementation:** track long-term manifestation capacity separately from immediate emotional pressure and control stability. Use authored milestones for capacity, contextual triggers for pressure and a recovery period/cooldown for stability. Telegraph the build-up through small disturbances, auditory tension and Claire's reactions. Avoid a mandatory visible RPG meter, random constant disturbances, or a button that simply spawns a scare. The exact input, readable feedback, unlocks and whether intentional powers can be used freely are open.
+
+### Approved overload events
+| Event | Claire's experience | Consequences in the family's world |
+| --- | --- | --- |
+| Spiders | Claire's own spider phobia manifests as a swarm; she screams | Children scream in their rooms; father urgently runs upstairs to investigate |
+| Shattering lightbulbs | Sudden startling break and loss of light | Bulbs physically break in both realities. Father fetches a replacement from the shed and changes it; Claire may see the floating bulb and hear installation |
+| Sudden cold | Rapid cold, potentially frost or breath effects | Thermostats are repeatedly adjusted; father mutters that the temperature should already be high enough |
+| Door disturbance | Doors suddenly slam or become difficult to open | Family responds, particularly father attempting to reach or reassure children; temporary obstruction rather than permanent softlock |
+| Ornament | Christmas ornament vibrates faster and faster until it shatters | Children call Dad to see it; if Claire reaches the scene she witnesses the break, otherwise hears the sound and response |
+| Running taps | Unexpected taps open, unsettling running-water sound | Father turns them off before overflow becomes substantial; no flooded floor or expensive whole-room wetness simulation |
+| Scream | A powerful vocal manifestation pierces both realities | House trembles, children react, father may recognize something of Claire; potential late turning point |
+
+Events should feel authored, escalate at different times and be observable from multiple positions. Do not repeat the same major scare so often it loses meaning. Family reactions happen even when Claire is absent. Consequences persist logically, and repairs are part of family life.
+
+## 9. Supernatural phenomena
+
+### Mirrors (Established)
+Mirrors do not reflect Claire or behave like normal mirrors. They act as impossible windows into the outside forest. Common views may simply be the dark snowy trees. On occasion shadows roam within these views. Another variation briefly shows the exterior of the cabin looking in through a window into the room Claire currently stands in, from an angle where Claire is absent. A silhouette is visible inside that room; the player may naturally turn around, find no obvious figure, and look back at the mirror for a carefully staged scare. Preserve player control of looking; do not force the camera to complete the sequence.
+
+Use the unsettling view mismatch to reinforce the two realities. Keep the majority of mirror moments quiet; make the special encounters rare enough to matter. Render alternate camera views economically and only when needed. Do not revive expensive always-active real-time mirrors or accidentally render Claire's body.
+
+### Shadows (Established)
+These are primarily black, surface-bound silhouettes roaming on walls, ceilings, tree trunks or snow, accompanied by agonized moaning and spatial movement. They stay near edges and retreat into deep shadows. They should feel like something wrong with a surface or its lighting rather than literal black 3D people running around. Never reuse the previous conspicuously humanoid shadow models. No motion detector.
+
+**Proposed implementation:** project original irregular moving silhouettes through surface-aligned decals, masks or similarly inexpensive methods; manage occlusion, corners, scale and transitions without making them look like stickers or sprites pasted in midair. Give them subtle, irregular motion and believable sound; briefly glimpsed figures disappearing into darkness are often stronger than a prolonged direct view. The shadows' origin, motives and link to Claire remain open.
+
+### Sleep paralysis (Established)
+During one night, the husband wakes unable to move and sees a shadow resembling Claire standing in the doorway. He hopes it is simply Claire returning and tries to talk to her. Claire can hear and answer but he cannot hear her normal reply. When the paralysis passes, his perception changes again. A rare exception to the usual invisibility rule, delivered through his voice, environment and an intentional sequence, not a visible human model or a disconnected sleep-paralysis minigame. Exact timing remains open.
+
+### Secret basement (Established)
+The family and Claire gradually discover a hidden basement beneath/associated with the cabin. It is integral to the central mystery. Foreshadow it through believable environmental clues, family investigation and/or contradictory perception before opening access. It should feel like part of the cabin, not the hospital basement or another portal world. The nature of the basement, how access opens and what really happened there are open.
+
+## 10. Narrative progression
+
+The following act structure is **proposed**; only the underlying premise, key events and tragic ending are established. Treat the stages as progression of tension rather than fixed days or exact ordering.
+
+| Act | Claire | Family | Possible beats |
+| --- | --- | --- | --- |
+| I — Absence | Assumes she is alive; tries to find and speak to loved ones | Thinks Mum has driven into town; continues vacation routine | Listen to breakfast/holiday plans, note missing car, clock anomaly, first eerie mirror |
+| II — Neither seen nor heard | Ordinary contact repeatedly fails; first deliberate small influence | Concern grows as Claire fails to return; father shields children | Dad resets appliance clock; outside exploration returns to cabin; private grief |
+| III — Disturbance | Emerging power becomes frightening; first overloads | Strange incidents start disrupting the home | Ornament/taps/cold/spiders/bulbs; repair routines; exhaustion; shadows, sleep paralysis |
+| IV — The hidden truth | Increasingly understands her death and the danger of her power | Discovers there is much more wrong with cabin than a missing person | Secret basement clues and discovery, major manifestations, family debates leaving |
+| V — Departure | Desperately wants to reach or retain her family; loses control | Family decides to leave despite the winter | Catastrophic manifestation during departure; tragic outcome, quiet aftermath |
+
+Let the evidence build from incomplete hints to readable truths. Do not reserve the entire explanation for a final twist. The game must continue to be intelligible even when the player figures out Claire's death early. Her emotional response and the consequences for her loved ones then carry the horror. Avoid assigning the family malicious motives without an explicit narrative decision.
+
+**Proposed final image:** the cabin is silent after the catastrophe, with no family conversations or footsteps. A familiar analogue clock continues ticking. The precise ending, whether Claire finally understands what she has done, and how the title ultimately relates to the story are for later approval.
+
+## 11. Technical design guidance (Proposed unless stated)
+
+Use the existing Unity project, HDRP and Steam Audio; maintain repository conventions, supported Unity version, build/reporting scripts, Git LFS and asset attribution. Reuse high-quality U000 cabin and woodland assets where suitable. Inspect the present implementation before deciding whether to refactor or replace builders; keep historically released content in version control.
+
+Suggested systems, not mandatory class names:
+- **Property world:** authoritative doors, fixtures, clocks, interactables, physical object state and exploration bounds.
+- **Family simulation:** invisible actor transforms, navigation/pathfinding, activity scheduler, room/door affordances, interactions and sequenced conversations.
+- **Narrative director:** authored story gates, scheduled and reactive incidents, dialogue priority, essential clue availability, progression.
+- **Claire perception:** lighting/visibility distinctions, player audio, mirror views, forest return effect.
+- **Manifestation director:** capacity, intensity, event eligibility, reactions and persistent consequences.
+- **Audio dialogue service:** per-speaker spatial origin, distance/occlusion, priority/interrupts, subtitle audibility, avoiding redundant chatter and voices from unloaded objects.
+
+Prefer a single continuous compact property over memory scenes and portal transitions. Load only what is needed; avoid constant mirror rendering, costly hidden effects, repeated per-frame searches and unintended audio emitters. Save and restore narrative progress, meaningful object state and family schedule coherently. Keep New Game / Continue, basic input and interaction prompts, subtitles and meaningful graphics settings including a conservative Performance mode for laptop playtesting. Keep developer tools out of normal play; testing aids may be opt-in.
+
+Don't add expensive paid assets, change Unity/HDRP configuration, or consume an unapproved new voice budget simply to implement a proposal. Use existing or appropriately licensed free assets, prioritizing cohesive visuals and sound over asset quantity.
+
+## 12. Proposed development roadmap
+
+These are candidate commissions, not a request to execute all of them. Owner approves each.
+
+| Milestone | Focus | Playable result |
+| --- | --- | --- |
+| U003 — The Isolation | Rescope the environment; dark snowy cabin, garage/shed, forest, aurora, fog and soft forest return | A small believable property that already feels like horror |
+| U004 — The Living and the Dead | Invisible family simulation, first narrative sequence, voices, clocks, doors, spatial audio and differing lighting perceptions | Claire hears a family living its life; first attempts at contact and clock anomaly |
+| U005 — Manifestation | Influence progression and seven overloads, authored family reactions and repairs | Claire can affect the real household; tension becomes consequential |
+| U006 — The Other Side | Original surface shadows, impossible mirrors, sleep-paralysis scene, secret basement discovery | Supernatural mystery intensifies coherently |
+| U007 — The Departure | Complete narrative arcs, reveal and tragic finale | Playable full story from opening through ending |
+| U008 — Refinement | Playtest-driven pacing, graphics/audio, performance, accessibility and release preparation | Polished cohesive horror experience |
+
+Recommend commissioning U003 and U004 together as the first vertical slice, so the property is tested with the actual emotional premise, not as another empty art showcase. Include a short opening in the cabin, family initially discussing Mum and the missing car, ordinary routines, reciprocal unheard calls, appliance-clock interaction, and a private moment of the father's worry if pacing allows. A small preview mirror or forest anomaly may tease later work without attempting the full supernatural suite. Leave basement answers, full overload catalogue and finale until their milestones.
+
+Acceptance should center on a human playtest: is the space credibly dark, compact and navigable; does the forest create disorientation rather than feel bugged; does the family sound as if it actually lives there; do unheard responses make narrative sense; can the player follow the story; do sounds and subtitles agree? Verify compilation and a Windows build, report what was actually checked and unresolved issues. Avoid spending most of a creative iteration on broad automated tests or exhaustive benchmarking instead of the playable experience.
+
+## 13. Retired concepts
+
+Do not build the following into the active redesign:
+- Hall of Memories, numbered memory doors, puzzle rooms, portals, manuscript fragments, author/typewriter and Claire-as-fiction plot.
+- Hospital ward, elevator-to-hospital-basement, burn victims, clown/carnival, height/balancing challenge and unrelated horror experiments.
+- Old mannequin encounters, detector-based shadow-hunting or old humanoid shadow models.
+- Memory-completion score, memory-floor advancement/failure loops or an old stress-loss condition.
+
+Preserve prior branches/releases and reusable production assets. Spiders, forests, impossible mirrors and sleep paralysis survive only in their newly defined narrative roles.
+
+## 14. Open decisions
+
+Before the relevant milestone, discuss with the owner:
+- Husband and children's final names, ages, voices and dialogue casting/budget.
+- How Claire died, who or what was involved, and why the car is missing.
+- The basement's history, contents and relation to her death; what the family knows and when.
+- The nature of the shadows and whether they threaten, warn, or echo Claire's condition.
+- The precise act length, days/nights and clock time scale; opening scene and exact pacing.
+- How Claire gains and deliberately uses manifestation, overload feedback and the exact boundary of her influence.
+- The ending's staging, final discovery and aftermath; no alternate endings or specific failure mechanic approved.
+- Exact property layout, level boundaries, interaction/UI design and target playtime.
+
+These questions do not block U003 environment work or the first believable family-life slice once its commission is approved. Do not invent final answers merely to fill the document.
+
+## Revision history
+- 1.0 (2026-12-20): Consolidated the owner's cabin-haunting redesign and recorded proposed roadmap, implementation guidance and unresolved story questions; supersedes U002's creative direction.
