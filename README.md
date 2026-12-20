@@ -2,7 +2,7 @@
 
 A first-person psychological horror game. Claire wakes in her family's cabin in northern Norway, five days before Christmas. Her husband and daughter are in the next room. They are always in the next room.
 
-**Play:** download the Windows build from [Releases](https://github.com/crosenlund79/UnwrittenMemoriesUnity/releases), unzip it, and run `Unwritten Memories.exe`. Headphones are strongly recommended, in a dark room. Needs a DirectX 12 graphics card.
+**Play:** download the Windows build from [Releases](https://github.com/crosenlund79/UnwrittenMemoriesUnity/releases), unzip it, and run `Unwritten Memories.exe`. Headphones are strongly recommended, in a dark room. Needs a DirectX 12 graphics card with at least 4 GB of video memory.
 
 | Control | |
 |---|---|

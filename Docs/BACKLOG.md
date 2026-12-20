@@ -21,3 +21,6 @@ Findings recorded during approved work. An entry here is never permission to imp
 | 2026-12-20 | The way to a basement is only reserved (the locked cupboard under the stairs). Nothing is built below. | U003 |
 | 2026-12-20 | Indoor light has no baked indirect component: bounce is faked with one soft, shadowless light per lamp. An APV bake could be richer, and needs a decision about build size and bake time. | U003 |
 | 2026-12-20 | Summer foliage (ferns, grass, shrubs, moss) is unused in the winter scene but kept for flashbacks or other seasons, if the story wants them. | U003 cleanup |
+| 2026-12-20 | Unity's default DirectX 12 device filter refuses cards with under 3.6 GB of video memory, and the build has no DirectX 11 shaders. The game now says so and closes. Supporting such cards would need a filter asset or DX11 shaders (a ProjectSettings decision). | U004 smoke run |
+| 2026-12-20 | The development laptop (Quadro P520, 2 GB) can only test builds with `-force-d3d12`, about 13-29 fps on Performance and 3 on High, where its memory overflows. Measure on the RTX machine with `-um-smoke`. | U004 smoke run |
+| 2026-12-20 | `HDRenderPipelineGlobalSettings.asset` is still rewritten by the Editor (a list emptied) and still left uncommitted. | U004 |
