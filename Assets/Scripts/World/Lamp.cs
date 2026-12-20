@@ -10,13 +10,13 @@ namespace UnwrittenMemories
         public enum Character { Steady, Tired, Fire }
         public Light[] lights; public Renderer[] glow; public Character character; public bool startsOn = true; public string hum; public float seed;
         public bool Lit { get; private set; } public bool FamilyLit { get; private set; }
-        float[] full; Color[] emission; MaterialPropertyBlock mpb; LoopHandle loop; float level, flare; HDAdditionalLightData[] hd; bool ready;
+        float[] full; readonly System.Collections.Generic.List<(Renderer r, int slot, Color c)> shades = new(); MaterialPropertyBlock mpb; LoopHandle loop; float level, flare; HDAdditionalLightData[] hd; bool ready;
         static readonly int Em = Shader.PropertyToID("_EmissiveColor");
 
         void Awake()
         {
             full = new float[lights.Length]; hd = new HDAdditionalLightData[lights.Length]; for (int i = 0; i < lights.Length; i++) { full[i] = lights[i].intensity; hd[i] = lights[i].GetComponent<HDAdditionalLightData>(); }
-            mpb = new(); emission = new Color[glow.Length]; for (int i = 0; i < glow.Length; i++) emission[i] = glow[i].sharedMaterial.GetColor(Em); Lit = FamilyLit = startsOn; level = Lit ? 1 : 0; ready = true; Show();
+            mpb = new(); foreach (var g in glow) { var ms = g.sharedMaterials; for (int i = 0; i < ms.Length; i++) if (ms[i] && ms[i].HasProperty(Em) && ms[i].GetColor(Em).maxColorComponent > .01f) shades.Add((g, i, ms[i].GetColor(Em))); } Lit = FamilyLit = startsOn; level = Lit ? 1 : 0; ready = true; Show();
         }
         void OnEnable() => Door.Moved += Redraw;
         void OnDisable() { Door.Moved -= Redraw; loop?.Stop(0); loop = null; }
@@ -37,7 +37,7 @@ namespace UnwrittenMemories
         void Show(float k = 1)
         {
             float v = level * k; for (int i = 0; i < lights.Length; i++) { lights[i].intensity = full[i] * v; lights[i].enabled = v > .004f; }
-            for (int i = 0; i < glow.Length; i++) { glow[i].GetPropertyBlock(mpb); mpb.SetVector(Em, (Vector4)emission[i] * v); glow[i].SetPropertyBlock(mpb); }
+            foreach (var (r, slot, c) in shades) { r.GetPropertyBlock(mpb, slot); mpb.SetVector(Em, (Vector4)c * v); r.SetPropertyBlock(mpb, slot); }   // a lamp is often a dark foot and a bright shade in one mesh
         }
     }
 }

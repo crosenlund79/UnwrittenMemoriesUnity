@@ -81,7 +81,7 @@ namespace UnwrittenMemories.EditorTools
         static Lamp LampOf(string name, Transform p, Light[] lights, GameObject[] glow = null, Lamp.Character how = Lamp.Character.Steady, bool on = true, string hum = null)
         {
             var g = new GameObject("lamp: " + name); g.transform.SetParent(p, false); g.transform.position = lights[0].transform.position; var l = g.AddComponent<Lamp>(); l.lights = lights; l.character = how; l.startsOn = on; l.hum = hum; l.seed = lamps.Count * .37f; foreach (var x in lights) { x.intensity *= x.shadows == LightShadows.None ? 2.6f : 1.75f; x.colorTemperature += how == Lamp.Character.Fire ? 150 : 480; }   // one place for how far lamplight carries
-            l.glow = (glow ?? new GameObject[0]).SelectMany(x => x.GetComponentsInChildren<Renderer>()).Where(r => r.sharedMaterials.Length == 1 && r.sharedMaterial && r.sharedMaterial.HasProperty("_EmissiveColor") && r.sharedMaterial.GetColor("_EmissiveColor").maxColorComponent > .01f).ToArray(); lamps[name] = l; return l;
+            l.glow = (glow ?? new GameObject[0]).SelectMany(x => x.GetComponentsInChildren<Renderer>()).Where(r => r.sharedMaterials.Any(m => m && m.HasProperty("_EmissiveColor") && m.GetColor("_EmissiveColor").maxColorComponent > .01f)).ToArray(); lamps[name] = l; return l;
         }
         static WallSwitch Switch(string name, Transform p, Vector3 at, float yaw, params Lamp[] l) { var g = Put("light_switch", at, yaw, p, 1.15f, -1, 'n', default, true); g.name = "switch: " + name; var s = Use<WallSwitch>(g, "Light"); s.lamps = l; var t = g.transform.Find("touch"); if (t) t.GetComponent<BoxCollider>().size = t.GetComponent<BoxCollider>().size * 2.2f; return s; }
 
