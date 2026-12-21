@@ -11,4 +11,4 @@ Confirmed facts only (owner-approved). Undecided = ask, don't choose. Keep it sh
 - **Art / audio direction:** very dark compact snowy woodland property, restrained moving green aurora, original surface-bound shadows, HDRP and Steam Audio. Retain the existing Claire voice.
 - **Code location:** `Assets/Scripts/` (editor builders in `Assets/Scripts/Editor/`).
 - **Rescope:** done in U003. The retired Hall, hospital, experiments, detector and manuscript story live only in the `u000`-`u002` history and releases; do not reintroduce them.
-- **Milestone status:** U003 + U004 (the cabin haunting) delivered as pre-release `u004` for developer playtesting; see `Docs/MILESTONES.md`. No further commission has been issued. U000-U002 are historical.
+- **Milestone status:** U003 + U004 (the cabin haunting) delivered as pre-release `u004`, refined as `u004-r1` and `u004-r2` ("The Illusion of Home"), all for developer playtesting; see `Docs/MILESTONES.md`. No further commission has been issued. U000-U002 are historical.
