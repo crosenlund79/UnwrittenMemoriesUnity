@@ -63,6 +63,27 @@ SFX.update({     # U004-R1: what waits in the trees
  'snow_drag': (7, False, 1, 'A body dragged down into deep snow, heavy compressing crunches, muffled scraping that closes over and goes silent.' + DRY),
  'snow_gust': (6, False, 2, 'A sudden dense gust of wind driving fine dry snow through a spruce forest at night, swelling and then dying away.'),
 })
+SFX.update({     # U004-R2: the illusion of home (owner cap 4,000 credits)
+ 'dog_bark': (5, False, 3, 'A large aggressive guard dog barking furiously and snarling at close range inside a small wooden garage, fast loud vicious barks, growls between them, ending abruptly on a last bark.' + DRY),
+ 'door_slam': (1.5, False, 3, 'A heavy wooden door violently slammed shut, a loud wood impact, the latch and the iron hinges rattling, the frame shuddering.' + DRY),
+ 'door_knock': (1.2, False, 3, 'Three sudden violently loud pounding knocks of a fist on the other side of a closed solid wooden interior door, the door rattling in its frame.' + DRY),
+ 'door_latch': (.6, False, 3, 'The metal latch of an old wooden door clicking open, a small sharp clack.' + DRY),
+ 'door_strain': (2, False, 3, 'Old iron hinges of a heavy wooden door slowly straining and groaning under weight, long creak of wood.' + DRY),
+ 'door_bump': (.8, False, 2, 'A wooden door swinging and bumping softly against a piece of furniture and stopping, a dull knock.' + DRY),
+ 'stomp_above': (1.2, False, 4, 'One single very heavy angry stomp of a large person on old wooden floorboards in the room above, heard from below through a timber ceiling: a deep booming thud, the boards and ceiling beams resonating and creaking, dust rattling.'),
+ 'step_above_light': (.8, False, 4, 'One single light soft footstep on floorboards in the room above, heard from below through a wooden ceiling, faint muffled tap and a tiny creak.'),
+ 'snowman_howl': (4, False, 3, 'A terrifying inhuman howl, deep and hoarse, rising into a ragged shriek, like wind through a hollow throat, cold and furious, close.' + DRY),
+ 'snow_burst': (3, False, 3, 'An explosion of packed snow bursting apart violently, a heavy whump then a hissing blast of icy powder rushing past, fine crystals scattering.' + DRY),
+ 'snow_roll': (6, False, 2, 'A huge heavy mass of snow rolling and grinding fast over deep snow behind someone, compacting crunch, rumbling, relentless, getting closer.' + DRY),
+ 'whispers_behind': (5, False, 3, 'Several faint overlapping human whispers very close behind the listener\'s head, urgent, breathy, unintelligible words, unsettling, quiet, no music.' + DRY),
+ 'flies_loop': (8, True, 2, 'A few house flies buzzing around a plate of old food in a quiet room, intermittent close buzzing that comes and goes, loopable.' + DRY),
+ 'lantern_on': (1.5, False, 2, 'Opening the small glass door of an old candle lantern, a match struck and flaring, the wick catching with a soft breath of flame.' + DRY),
+ 'lantern_off': (1, False, 2, 'A candle in a lantern being blown out with one soft breath and the small metal door of the lantern clicking shut.' + DRY),
+ 'pencil': (1.5, False, 3, 'A pencil writing quickly on paper in a notebook, a few short scratchy strokes.' + DRY),
+ 'journal_open': (1, False, 2, 'A small worn leather notebook being opened, soft creak of the spine and pages flapping.' + DRY),
+ 'shadow_pass': (6, False, 3, 'A slow deep layered groan passing underneath a wooden floor and through the walls of a house, timber straining, a cold breathy moan moving past and fading, no words.'),
+ 'cloth_brush': (.8, False, 3, 'A hanging towel or curtain softly brushed aside by someone passing, gentle fabric rustle.' + DRY),
+})
 # One piece, one motif. The quiet in-game version is cut from the same recording by prepare_u003_audio.py.
 MUSIC = {'theme_main': (96000, 'Original main theme for a melancholic Scandinavian psychological horror game. Very slow, 50 bpm, D minor. A sparse, memorable five-note motif on an old felt upright piano, D, F, E, A, then a long unresolved C sharp, played alone with long silences between phrases, returning three times with one note changed. From the second phrase a distant solo cello answers with slow bowed long tones. Underneath, an uneasy low ambient drone and faint bowed metal. Intimate, cold, grieving, restrained. No drums, no choir, no big crescendo, no jump scare. Begins with the bare piano motif and ends on the bare piano motif dying into silence. Instrumental only.')}
 lock = threading.Lock(); spent = 0

@@ -29,7 +29,7 @@ namespace UnwrittenMemories
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.playModeStateChanged -= Leaving; UnityEditor.EditorApplication.playModeStateChanged += Leaving;
 #endif
-            gameObject.AddComponent<GraphicsOptions>(); gameObject.AddComponent<Sound>(); gameObject.AddComponent<Dialogue>(); UI = gameObject.AddComponent<ScreenUI>(); gameObject.AddComponent<PerformanceOverlay>(); gameObject.AddComponent<CheatMenu>();
+            gameObject.AddComponent<GraphicsOptions>(); gameObject.AddComponent<Sound>(); gameObject.AddComponent<Dialogue>(); UI = gameObject.AddComponent<ScreenUI>(); gameObject.AddComponent<PerformanceOverlay>(); gameObject.AddComponent<CheatMenu>(); gameObject.AddComponent<Journal>(); gameObject.AddComponent<Chapter>(); gameObject.AddComponent<Stress>();
         }
         IEnumerator Start() { yield return null; if (SceneManager.GetActiveScene().name == "Boot") Load(PlayMode.Menu); }
 

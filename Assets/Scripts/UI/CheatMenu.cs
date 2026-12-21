@@ -45,8 +45,8 @@ namespace UnwrittenMemories
         void Build()
         {
             panel.Clear(); var h = Text(26, Ink); h.text = "Developer tools"; panel.Add(h); var n = Text(15, Warn); n.text = "Not part of the game. These change the evening you are playing. F8 or Esc closes."; n.style.marginBottom = 10; panel.Add(n); state = Text(16, Ink); state.style.whiteSpace = WhiteSpace.Pre; state.style.marginBottom = 8; state.text = Status(); panel.Add(state); said = Text(16, Warn); said.style.minHeight = 22; panel.Add(said);
-            var tabs = Line(panel); foreach (var t in new[] { "Time and story", "Events", "Forest", "Places" }) { var q = t; var b = Button(tabs, t, () => { page = q; Build(); }); if (page == t) b.style.color = Color.white; } body = new ScrollView(ScrollViewMode.Vertical); body.style.flexGrow = 1; body.style.marginTop = 8; panel.Add(body);
-            switch (page) { case "Events": Events(); break; case "Forest": Woods(); break; case "Places": Places(); break; default: Times(); break; }
+            var tabs = Line(panel); foreach (var t in new[] { "Time and story", "Events", "Haunting", "Forest", "Places" }) { var q = t; var b = Button(tabs, t, () => { page = q; Build(); }); if (page == t) b.style.color = Color.white; } body = new ScrollView(ScrollViewMode.Vertical); body.style.flexGrow = 1; body.style.marginTop = 8; panel.Add(body);
+            switch (page) { case "Events": Events(); break; case "Haunting": Haunting(); break; case "Forest": Woods(); break; case "Places": Places(); break; default: Times(); break; }
             panel.Query<Label>().Where(x => x.focusable).First()?.Focus();
         }
         void Times()
@@ -57,6 +57,19 @@ namespace UnwrittenMemories
             Head("Display"); r = Line(body); Button(r, "Corner display: " + (D.cheatOverlay ? "on" : "off"), () => { D.cheatOverlay = !D.cheatOverlay; GraphicsOptions.I.Commit(); Build(); });
         }
         void Events() { Head("Plays now, wherever the family is; the evening then goes on from the stage it was at"); foreach (var (name, note) in Evening.EventNames) { var n = name; Button(Line(body), name, () => Do(n, () => E.Trigger(n))); Note(note); } }
+        void Haunting()
+        {
+            var h = Haunt.I; Head("The house's own events. A test writes nothing in her journal and leaves the evening where it was");
+            void T(string n, string key, string note) { Button(Line(body), n, () => Do(n, () => h ? h.Test(key) : "Not in this scene.")); Note(note); }
+            T("The knock", "knock", "On the nearest interior door, within 7 m."); T("Passing shadows", "shadows", "Along a wall near her, then into it."); T("Garage: bark and slam", "garage", "Anywhere: the garage door is snapped open, the dog heard, the door slammed.");
+            T("Window apparition", "window", "Stand at an upstairs window (Places → Bedroom, Emily's room or Window nook)."); T("Snowman pursuit", "snowman", "Out of doors, with the snowman in sight."); T("Escalating footsteps", "steps", "Light, then slow, then stomping, overhead.");
+            Button(Line(body), "Calm everything", () => { if (h) h.Calm(); Say("Stopped. The house is as it was."); });
+            Head("Stress. What she feels changes the picture: vignette, grain, the room breathing at its edges"); var s = Stress.I;
+            if (s) { var r = Line(body); foreach (var v in new[] { 0f, .25f, .5f, .75f, 1f }) { float k = v; Button(r, $"Hold at {k:0.00}", () => { s.Held = k; Build(); }); } Button(Line(body), s.Held >= 0 ? $"Held at {s.Held:0.00}: let it go" : $"Now {s.Value:0.00}: lives on its own", () => { s.Held = -1; Build(); }); Button(Line(body), "A fright (+0.3)", () => { s.Add(.3f); Build(); }); }
+            Head("The hidden room. For looking only: no line, no chapter, nothing in the story moves"); var c = FindObjectsByType<Door>().FirstOrDefault(d => d.name == "Cupboard under the stairs");
+            if (c) { var r = Line(body); Button(r, c.Overridden ? "Restore its lock" : "Unlock the cupboard under the stairs", () => { c.Override(!c.Overridden); Build(); }); Button(r, "Go there", () => Do("cupboard", () => { var t = c.transform; Put(t.position + t.forward * -1.4f + t.right * .4f, t.position + t.right * .4f); return null; })); }
+            Head("Journal"); var j = Line(body); Button(j, "Clear the journal", () => { Game.I.State.journal.Clear(); Say("Empty. Entries come back as she meets things again."); });
+        }
         void Woods()
         {
             var f = E.forest; string Out() => House.I.Claire != House.Outside ? "Claire has to be out of doors. Places → In the trees." : f.Busy ? "The forest is already busy." : null; Head("The forest's loop. Claire must be out of doors");
@@ -64,7 +77,7 @@ namespace UnwrittenMemories
             B("The cabin lies ahead", "The first return: no refusal counted.", () => Go(0)); B("Third refusal", "The cabin again, and Claire says so when she sees it.", () => Go(3)); B("Fourth refusal", "The ground begins to move at the edge of sight.", () => Go(4)); B("Fifth refusal", "The end of the loop.", () => Go(5)); Button(Line(body), "Forget the refusals", () => { f.Forget(); Build(); });
             Head("Distances (metres), for this session"); Step("Cabin returns at", () => f.ahead, v => f.ahead = Mathf.Clamp(v, 58, 110), 4); Step("Walked away at", () => f.far, v => f.far = Mathf.Clamp(v, 52, f.ahead - 4), 2); Step("Counts as seen within", () => f.seen, v => f.seen = Mathf.Clamp(v, 30, f.far - 8), 2); Step("Fog closed at", () => f.closed, v => f.closed = Mathf.Clamp(v, 40, f.far - 2), 2);
         }
-        void Places() { Head("Puts Claire somewhere. A developer's shortcut; the game itself never moves her"); var r = Line(body); int i = 0; foreach (var (n, node, look) in new[] { ("Living room", "living_in", "table_d"), ("Kitchen", "k_in", "stove"), ("Hall", "hall", "hall_front"), ("Bathroom", "bath", "bath"), ("Bedroom", "parents_in", "parents_bed"), ("Emily's room", "emily_in", "emily_desk"), ("Attic", "attic_in", "attic_in"), ("Toolshed", "shed_in", "bench"), ("Porch", "steps", "porch"), ("Chopping block", "side", "chop") }) { if (i++ % 4 == 0) r = Line(body); string a = node, b = look; Button(r, n, () => Do(n, () => { Put(House.I.At(a), House.I.At(b)); return null; })); } Button(Line(body), "In the trees", () => Do("trees", () => { var f = E.forest; Vector3 o = f.home.position + new Vector3(-8, 0, 46); o.y = f.ground.SampleHeight(o) + f.ground.transform.position.y; Put(o, o + new Vector3(-2, 0, 10)); return null; })); }
+        void Places() { Head("Puts Claire somewhere. A developer's shortcut; the game itself never moves her"); var r = Line(body); int i = 0; foreach (var (n, node, look) in new[] { ("Living room", "living_in", "table_d"), ("Kitchen", "k_in", "stove"), ("Hall", "hall", "hall_front"), ("Bathroom", "bath", "bath"), ("Bedroom", "bedroom_in", "parents_bed"), ("Emily's room", "emily_in", "emily_desk"), ("Guest room", "guest_in", "guest_bed"), ("Window nook", "nook", "nook_window"), ("Toolshed", "shed_in", "bench"), ("Porch", "steps", "porch"), ("Chopping block", "side", "chop") }) { if (i++ % 4 == 0) r = Line(body); string a = node, b = look; Button(r, n, () => Do(n, () => { Put(House.I.At(a), House.I.At(b)); return null; })); } Button(Line(body), "In the trees", () => Do("trees", () => { var f = E.forest; Vector3 o = f.home.position + new Vector3(-8, 0, 46); o.y = f.ground.SampleHeight(o) + f.ground.transform.position.y; Put(o, o + new Vector3(-2, 0, 10)); return null; })); }
         static void Put(Vector3 at, Vector3 look) { var d = look - at; PlayerController.I.Place(at + Vector3.up * .08f, d.sqrMagnitude < .1f ? 180 : Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg); }
 
         // ---- small parts

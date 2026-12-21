@@ -27,3 +27,7 @@ Findings recorded during approved work. An entry here is never permission to imp
 | 2026-12-20 | Towards the lake the open water is still the edge of the walk (about 40-46 m from the house, inside clear view). Further out, where the fog has closed, reaching it brings the house round like any other direction. | U004-R1 |
 | 2026-12-20 | `WrongMirror` can show any place (`place`), so other viewpoints are possible without new code. Only the forest is used. | U004-R1 |
 | 2026-12-20 | `HDRenderPipelineGlobalSettings.asset` is still rewritten by the Editor (a list emptied) and still left uncommitted. | U004 |
+| 2026-12-21 | Forest return: the move frame is down to about 37-47 ms in the Editor on the P520 (from 120-250 ms and a 2.7 s hitch); most of what remains is `Physics.SyncTransforms` over ~2,150 tree colliders. Splitting the far forest's colliders off, or not moving them, would remove it. Measure in a player on the RTX machine first. | U004-R2 |
+| 2026-12-21 | The hidden room (cupboard under the stairs) only opens onto its own small space; the basement and its story remain U006 work. The developer unlock is for inspection only. | U004-R2 |
+| 2026-12-21 | Proximity cloth covers towels and curtains. Coats on the hall hooks are still rigid models; cloth coats would need new meshes. | U004-R2 |
+| 2026-12-21 | ElevenLabs: 2,494 of the approved 4,000 R2 credits are unused. | U004-R2 |

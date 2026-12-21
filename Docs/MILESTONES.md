@@ -5,6 +5,14 @@ Statuses: Proposed -> Approved -> In progress -> Delivered -> Accepted (or Rejec
 
 ## Current
 
+### U004 Refinement 2 - The Illusion of Home
+- Branch: `milestone/u004-refinement-2` (from `milestone/u004-refinement`; not merged into `main`). Not U005: no new story.
+- Status: Delivered as pre-release `u004-r2` (version 0.3.2-U004-R2) for developer playtesting. Not creatively approved or accepted yet.
+- Scope: the 16 sections of `Docs/U004_REFINEMENT_2.md`.
+- Decided with the owner: the upper floor is a proper parents' bedroom, a little more luxurious; Claire wakes there and Daniel sleeps there; the downstairs bedroom became the guest room. ElevenLabs: up to 4,000 credits, sound effects only, no new voices (1,506 used).
+- The hidden room is the locked cupboard under the stairs. The developer tools can unlock it for a look and restore the lock, with no story consequence.
+- Checked: see the release notes.
+
 ### U004 Refinement (R1)
 - Branch: `milestone/u004-refinement` (from U003/U004; not merged into `main`). Not U005: no new story.
 - Status: Delivered as pre-release `u004-r1` (version 0.3.1-U004-R1) for developer playtesting. Not creatively approved or accepted yet.

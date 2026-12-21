@@ -24,6 +24,7 @@ Shader "Unwritten/Aurora"
         o.cs = TransformWorldToHClip(o.rel); return o;
     }
     float H(float2 p) { p = frac(p * float2(123.34, 456.21)); p += dot(p, p + 45.32); return frac(p.x * p.y); }
+    float H3(float3 p) { p = frac(p * float3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return frac((p.x + p.y) * p.z); }
     float N(float2 p) { float2 i = floor(p), f = frac(p); f = f * f * (3 - 2 * f); return lerp(lerp(H(i), H(i + float2(1, 0)), f.x), lerp(H(i + float2(0, 1)), H(i + 1), f.x), f.y); }
     float3 Sky(float3 d, float2 px, int steps)
     {
@@ -44,8 +45,9 @@ Shader "Unwritten/Aurora"
         float3 w = GetAbsolutePositionWS(i.rel); float t = _UMAurora.x; float2 r = float2(N(w.xz * 1.7 + t * .5) - .5 + (N(w.xz * .35 - t * .2) - .5), N(w.xz * 1.9 - t * .43) - .5 + (N(w.xz * .4 + t * .23) - .5)) * _Ripple;
         float3 n = normalize(float3(r.x, 1, r.y)); float f = .02 + .98 * pow(1 - saturate(-d.y), 5); d = reflect(d, n); d.y = abs(d.y); c = Sky(d, i.cs.xy, 7) * f * exp(-length(i.rel) * .008);
     #else
-        c = Sky(d, i.cs.xy, 14); float2 s = float2(atan2(d.x, d.z) * 95, asin(clamp(d.y, -1, 1)) * 95), g = floor(s); float a = H(g), b = H(g + 17.3); float2 o = frac(s) - .5 - (float2(H(g + 3.1), H(g + 5.7)) - .5) * .7;
-        c += step(.955, a) * smoothstep(.10, .02, length(o)) * (.25 + b * b) * .8 * smoothstep(.05, .4, d.y) * float3(.8, .9, 1);
+        // stars in cells of direction space: no angle that wraps, so no line where the sky is cut
+        c = Sky(d, i.cs.xy, 14); float3 s = d * 150, g = floor(s); float a = H3(g), b = H3(g + 17.3); float3 o = frac(s) - .5 - (float3(H3(g + 3.1), H3(g + 5.7), H3(g + 8.9)) - .5) * .6; o -= dot(o, d) * d;
+        c += step(.982, a) * smoothstep(.09, .02, length(o)) * (.25 + b * b) * .8 * smoothstep(.05, .4, d.y) * float3(.8, .9, 1);
     #endif
         return float4(c * _Strength * GetCurrentExposureMultiplier(), 1);
     }

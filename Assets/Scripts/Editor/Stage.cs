@@ -114,8 +114,8 @@ namespace UnwrittenMemories.EditorTools
         // ---- player, volumes
         public static PlayerController Player(Vector3 spawn, float yaw, float near = .05f)
         {
-            var g = new GameObject("Player") { layer = 2, tag = "Player" }; g.transform.position = spawn; var cc = g.AddComponent<CharacterController>(); cc.radius = .24f; cc.height = 1.76f; cc.center = Vector3.up * .88f; cc.stepOffset = .28f; cc.slopeLimit = 42; cc.skinWidth = .02f; var pc = g.AddComponent<PlayerController>(); g.AddComponent<Interactor>(); g.AddComponent<Footsteps>(); g.AddComponent<Voice>(); g.AddComponent<NearLight>();
-            var c = Cam("Eyes", g.transform, 66, near); c.transform.localPosition = Vector3.up * 1.62f; pc.cam = c; return pc;
+            var g = new GameObject("Player") { layer = 2, tag = "Player" }; g.transform.position = spawn; var cc = g.AddComponent<CharacterController>(); cc.radius = .24f; cc.height = 1.76f; cc.center = Vector3.up * .88f; cc.stepOffset = .36f; cc.slopeLimit = 46; cc.skinWidth = .02f; var pc = g.AddComponent<PlayerController>(); g.AddComponent<Interactor>(); g.AddComponent<Footsteps>(); g.AddComponent<Voice>(); g.AddComponent<NearLight>();
+            var c = Cam("Eyes", g.transform, 66, near); c.transform.localPosition = Vector3.up * 1.62f; pc.cam = c; g.AddComponent<Dust>().material = MaterialBuilder.Find("dust_mote"); return pc;
         }
         public static Camera Cam(string n, Transform p, float fov, float near = .05f)
         {

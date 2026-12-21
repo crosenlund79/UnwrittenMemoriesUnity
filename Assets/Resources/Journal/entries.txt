@@ -1,0 +1,26 @@
+# Claire's notebook. One line per entry: id|title|sketch|what she writes|what she adds once she has looked into it (empty: nothing to look into)
+# Claire writes only what she has seen and heard herself, as she understands it then. Never the truth about her, Daniel, Emily or the house.
+# Sketches: Assets/Resources/Journal/sketch_<name>.png (graphite on transparent). Add an entry here, then call Journal.I.Note("id") where it happens.
+waking|Waking|cabin|I slept so long. The bed is cold and the house is very quiet. I can hear Daniel and Emily downstairs. I should go down to them.|They were in the kitchen. They didn't come up to me.
+breakfast|Breakfast|plate|Daniel and Em talked all through breakfast as if I wasn't in the room. Not one word to me. Is this a game? Is he angry with me? I need to talk to him properly.|
+hall|The hall light|light|Daniel said he'd switched the hall light on. He said it was better. It was still dark. I was standing right there.|
+drawing|Em's drawing|window|Emily has been drawing at her desk all morning. Daniel loved it. I'd like to see it.|She drew me in the window. Looking out. When did she see me like that?
+plate|The plate|plate|Em didn't touch her breakfast. Daniel cleared it away and said he'd make her another one later. That isn't like her.|
+clock|The kitchen clock|clock|The clock on the microwave went mad when I stood next to it. Midnight, blinking. Daniel had to set it again. He says it's the second time today.|I think it was me. I don't know how.
+car|The car|garage|The car is gone from the garage. Nobody said anything about the car. Where has it gone?|
+toolshed|Daniel in the toolshed|garage|Daniel sat alone at the workbench and cried, very quietly, so Em wouldn't hear. He asked where I was. I was right beside him. Why can't he hear me?|
+footsteps|Footsteps upstairs|stairs|It sounded like someone walking above me. Then it became louder. Much louder. Daniel was outside chopping wood. I should go upstairs and check.|There was nobody up there. Nobody at all.
+lost|Lost time|clock|It was the middle of the afternoon. Then it was getting dark and I don't remember the hours in between. Where did they go?|
+porch|The porch light|light|Daniel switched the porch light on and left it on. So that I can find my way home, he said. I am home.|
+cupboard|The cupboard under the stairs|cupboard|The little cupboard under the stairs is locked. Cold air comes from under its door, as if there were a lot of space behind it.|
+calendar|The calendar|calendar|The twentieth of December. Four more days to Christmas. Em has crossed off every day so far.|
+gift|A present|door|A present under the tree. "To Mum. No peeking." I didn't peek.|
+knock|A knock|door|Someone knocked on the door, hard, from the other side. Right as I walked past it. I should open it and see who it was.|I opened it. There was nobody there. Nothing.
+shadow|Something in the floor|shadow|Something dark moved across the floor and into the wall. Not a shadow of anything. It moaned, like the shapes in the woods. It didn't seem to see me.|
+dog|The dog|garage|A dog was barking at me in the garage. Barking and snarling. We don't have a dog. The moment it stopped, the door slammed shut behind me.|There was no dog. No hair, no prints in the dust. Nothing.
+window|At the window|window|I looked out of the window upstairs and something rose up underneath it, dark, slowly. Then someone whispered right behind me. I turned round and there was no one.|
+snowman|The snowman|snowman|Em's snowman moved. It leaned towards me and came at me across the snow. I know what I saw.|It was standing where it always stands. My scarf round its neck. Not a mark in the snow.
+forest|The way back|forest|I walked away from the cabin into the trees. After a long time there was a light ahead. It was our cabin. I was walking away from it.|
+forest_again|Every way leads back|forest|It keeps happening. Whichever way I walk, the cabin is waiting in front of me. Something doesn't want me to leave.|
+mirror|The mirror|window|The bathroom mirror doesn't show me. It shows the trees outside, as if it were a window.|
+stomping|Someone stamping|stairs|The footsteps upstairs again. Slow at first, then heavy, stamping, as if someone was angry. The whole ceiling shook.|There was no one upstairs.

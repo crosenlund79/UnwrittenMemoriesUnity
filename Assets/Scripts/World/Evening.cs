@@ -28,7 +28,7 @@ namespace UnwrittenMemories
             {
                 Doing = Names[Mathf.Min(S.stage, Free)];
                 yield return S.stage switch { 0 => Waking(), 1 => Breakfast(), 2 => HallLight(), 3 => Upstairs(), 4 => Plate(), 5 => Clock(), 6 => Outside(), 7 => Above(), _ => Life() };
-                S.stage = Mathf.Min(S.stage + 1, Free); Game.I.Remember();
+                S.stage = Mathf.Min(S.stage + 1, Free); if (S.stage == 7 && Journal.I) Journal.I.Note("lost"); Game.I.Remember();
             }
         }
         // ---- the developer's hand
@@ -165,7 +165,7 @@ namespace UnwrittenMemories
         }
         IEnumerator Pottering() { At("tools", "bench", .8f); yield return Wait(Random.Range(3.5f, 7)); if (Random.value < .25f) { At("sniff", "bench", .8f, 1.4f); yield return Wait(2); } }
         // ---- stage 7: above
-        static readonly string[] Overhead = { "attic_in", "landing", "landing2", "emily_in" };
+        static readonly string[] Overhead = { "bedroom_in", "landing", "landing2", "emily_in" };
         IEnumerator Above()
         {
             living.Snap(false); var chopping = StartCoroutine(Chopping()); yield return Until(() => Downstairs, 150); yield return Wait(6);
@@ -174,7 +174,7 @@ namespace UnwrittenMemories
                 for (int i = 0; i < Overhead.Length; i++) { At("step_above_slow", Overhead[lap % 2 == 0 ? i : Overhead.Length - 1 - i], 1, .1f); yield return Wait(Random.Range(1.2f, 1.7f)); }
                 if (lap == 0) { yield return Wait(1); Say.Claire("c_steps_1"); yield return Wait(4.5f); At("chop", "chop", 1.3f, .5f); yield return Wait(1.6f); } else if (lap == 1) { Say.Claire("c_steps_2"); yield return Wait(5); }
             }
-            bool Up() => Where is "landing" or "emily" or "attic"; yield return Until(Up, 70); if (Up()) { yield return Wait(2.2f); Sound.I.Play("dread_swell", P.transform.position - P.transform.forward * 3); yield return Wait(1.5f); yield return Say.ClaireNow("c_steps_3"); }
+            bool Up() => Where is "landing" or "emily" or "bedroom"; yield return Until(Up, 70); if (Up()) { yield return Wait(2.2f); Sound.I.Play("dread_swell", P.transform.position - P.transform.forward * 3); yield return Wait(1.5f); yield return Say.ClaireNow("c_steps_3"); }
             yield return Lose(17 * 60 + 35); StopCoroutine(chopping); yield return Home();
         }
         /// Time that nobody saw pass.

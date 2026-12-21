@@ -24,7 +24,7 @@ namespace UnwrittenMemories.EditorTools
         {
             Begin(Game.Scene); lamps.Clear(); var nature = Group("Nature"); NatureBuilder.Ground(nature, Game.Scene); NatureBuilder.Forest(nature, Game.Scene);
             C = Group("Cabin"); C.localPosition = new Vector3(-W / 2, NatureBuilder.CabinY, 0); solid = Group("Solid", C);
-            Shell(); Roof(); Floors(); Partitions(); Stairs(); Rooms(); Garage(); Grounds(nature); Night(nature); SoundScape(); Acoustics(); Family(); End();
+            Shell(); Roof(); Dormer(); Floors(); Partitions(); Stairs(); Rooms(); Garage(); Grounds(nature); Night(nature); Home(); SoundScape(); Acoustics(); Family(); End();
         }
 
         // ---------------------------------------------------------------- helpers
@@ -94,8 +94,24 @@ namespace UnwrittenMemories.EditorTools
         // ---- doors: the leaf runs from the hinge along its own right
         public static Door DoorAt(Transform p, string model, Vector3 hinge, float yaw, string name, bool open = false, bool heavy = false, float angle = 92)
         {
-            var r = new GameObject(name).transform; r.SetParent(p, false); r.localPosition = hinge; var leaf = new GameObject("leaf").transform; leaf.SetParent(r, false); var m = Put(model, Vector3.zero, 180, leaf, 1, -1, 'n', default, true); m.transform.localPosition = Vector3.zero; var b = Bounds(m);
-            var bc = leaf.gameObject.AddComponent<BoxCollider>(); bc.center = V(b.size.x / 2, b.size.y / 2, 0); bc.size = V(b.size.x - .02f, b.size.y, .05f); r.localRotation = Quaternion.Euler(0, yaw, 0); var d = r.gameObject.AddComponent<Door>(); d.leaf = leaf; d.angle = angle; d.open = open; d.heavy = heavy; return d;
+            var r = new GameObject(name).transform; r.SetParent(p, false); r.localPosition = hinge; var leaf = new GameObject("leaf").transform; leaf.SetParent(r, false); Vector3 size;
+            if (model.StartsWith("panel:")) size = PanelLeaf(leaf, model[6..]); else { var m = Put(model, Vector3.zero, 180, leaf, 1, -1, 'n', default, true); m.transform.localPosition = Vector3.zero; size = Bounds(m).size; }
+            var bc = leaf.gameObject.AddComponent<BoxCollider>(); bc.center = V(size.x / 2, size.y / 2, 0); bc.size = V(size.x - .02f, size.y, .05f); r.localRotation = Quaternion.Euler(0, yaw, 0); var d = r.gameObject.AddComponent<Door>(); d.leaf = leaf; d.angle = angle; d.open = open; d.heavy = heavy; d.rustic = !model.StartsWith("panel:"); return d;
+        }
+        /// A painted Scandinavian door: two stiles, three rails, two recessed panels with a small moulding round each, a brass lever on both faces and two hinges.
+        static Vector3 PanelLeaf(Transform leaf, string paint)
+        {
+            const float w = .93f, h = 2.02f, t = .04f, st = .115f, top = .12f, mid = .17f, bot = .22f, my = .98f; var g = new Geo();
+            foreach (float x in new[] { st / 2, w - st / 2 }) g.Box(paint, V(x, h / 2, 0), V(st, h, t));
+            foreach (var (y, hh) in new[] { (h - top / 2, top), (my, mid), (bot / 2, bot) }) g.Box(paint, V(w / 2, y, 0), V(w - 2 * st, hh, t));
+            foreach (var (y0, y1) in new[] { (bot, my - mid / 2), (my + mid / 2, h - top) })
+            {
+                float cx = w / 2, cy = (y0 + y1) / 2, pw = w - 2 * st, ph = y1 - y0; g.Box(paint, V(cx, cy, 0), V(pw, ph, .016f));   // the panel, set back
+                foreach (int s in new[] { -1, 1 }) { g.Box(paint, V(cx, cy, s * .0125f), V(pw - .07f, ph - .07f, .012f)); foreach (var (a, b, sx, sy) in new[] { (cx, y0 + .008f, pw, .016f), (cx, y1 - .008f, pw, .016f), (st + .008f, cy, .016f, ph), (w - st - .008f, cy, .016f, ph) }) g.Box(paint, V(a, b, s * .016f), V(sx, sy, .012f)); }
+            }
+            foreach (int s in new[] { -1, 1 }) { g.Box("brass_knob", V(w - .075f, my, s * .027f), V(.035f, .11f, .008f)); g.Box("brass_knob", V(w - .12f, my + .025f, s * .05f), V(.11f, .018f, .02f)); g.Log("brass_knob", "brass_knob", V(w - .075f, my + .025f, s * .02f), V(w - .075f, my + .025f, s * .052f), .009f, 8, 0); g.Box("brass_knob", V(w - .075f, my - .07f, s * .0215f), V(.014f, .022f, .004f)); }
+            foreach (float y in new[] { .26f, h - .26f }) g.Box("brass_knob", V(.004f, y, 0), V(.016f, .1f, t + .006f));
+            g.Build("painted leaf", leaf, false); return V(w, h, t);
         }
 
         // ---------------------------------------------------------------- walls
@@ -122,24 +138,28 @@ namespace UnwrittenMemories.EditorTools
             var r = new Geo(); const float eave = .75f, slope = 40; float run = (D / 2 + eave) / Mathf.Cos(slope * Mathf.Deg2Rad);
             foreach (int s in new[] { -1, 1 })
             {
-                var q = Quaternion.Euler(s * slope, 0, 0); Vector3 mid = V(W / 2, Ridge + .12f, Mid) + q * V(0, 0, s * run / 2); r.Box("shingle", mid + q * Vector3.up * .06f, V(W + 1.5f, .07f, run), q, 1, false); r.Box("deck", mid - q * Vector3.up * .01f, V(W + 1.42f, .05f, run - .04f), q, .5f);
+                var q = Quaternion.Euler(s * slope, 0, 0); Vector3 mid = V(W / 2, Ridge + .12f, Mid) + q * V(0, 0, s * run / 2); float cos = Mathf.Cos(slope * Mathf.Deg2Rad);
+                void Part(float x0, float x1, float u0, float u1) { Vector3 c = V((x0 + x1) / 2, Ridge + .12f, Mid) + q * V(0, 0, s * (u0 + u1) / 2); r.Box("shingle", c + q * Vector3.up * .06f, V(x1 - x0, .07f, u1 - u0), q, 1, false); r.Box("deck", c - q * Vector3.up * .01f, V(x1 - x0 - (x0 < 0 || x1 > W ? .04f : 0), .05f, u1 - u0 - .04f), q, .5f); }
+                // the front slope is open where the dormer stands
+                float uj = (Mid - DZ) / cos, uf = Mid / cos; if (s > 0) Part(-.75f, W + .75f, 0, run); else { Part(-.75f, DX0, 0, run); Part(DX1, W + .75f, 0, run); Part(DX0, DX1, 0, uj + .05f); Part(DX0, DX1, uf - .03f, run); }
                 foreach (float x in new[] { -.72f, W + .72f }) r.Box("wood_trim", V(x, mid.y, mid.z) + q * Vector3.up * -.02f, V(.04f, .2f, run + .02f), q); r.Box("wood_trim", V(W / 2, Ridge + .12f, Mid) + q * V(0, -.02f, s * run), V(W + 1.48f, .16f, .035f), q);
                 foreach (float x in new[] { -.55f, -.3f, W + .3f, W + .55f }) r.Box("wood_trim", V(x, mid.y, mid.z) - q * Vector3.up * .1f, V(.07f, .14f, run - .06f), q);
                 // what the winter has left there: thick, sagging over the eaves, thin along the ridge
-                int side = s; Drape("roof snow", "snow", C, 60, 26, (u, v) => { float x = Mathf.Lerp(-.8f, W + .8f, u), z = v * (run + .1f), e = Mathf.Min(1, Mathf.Min(u, 1 - u) * 22) * Mathf.Min(1, (1 - v) * 12); return V(x, Ridge + .12f, Mid) + q * V(0, .135f + Mathf.Sqrt(Mathf.Max(0, e)) * (.16f + .12f * v + Nz(x, z * side, .6f) * .12f) - (v > .999f ? .02f : 0), side * z); });
+                int side = s; void Snow(float xa, float xb, float va, float vb, int nu, int nv) => Drape("roof snow", "snow", C, nu, nv, (u, v) => { float x = Mathf.Lerp(xa, xb, u), vv = Mathf.Lerp(va, vb, v), z = vv * (run + .1f), e = Mathf.Min(1, Mathf.Min(u, 1 - u) * 22 * (xb - xa) / (W + 1.6f)) * Mathf.Min(1, (1 - vv) * 12) * (va > 0 ? Mathf.Min(1, (vv - va) * 30 + .3f) : 1); return V(x, Ridge + .12f, Mid) + q * V(0, .135f + Mathf.Sqrt(Mathf.Max(0, e)) * (.16f + .12f * vv + Nz(x, z * side, .6f) * .12f) - (vv > .999f ? .02f : 0), side * z); });
+                if (s > 0) Snow(-.8f, W + .8f, 0, 1, 60, 26); else { float vj = uj / (run + .1f), vf = uf / (run + .1f); Snow(-.8f, DX0 - .02f, 0, 1, 28, 26); Snow(DX1 + .02f, W + .8f, 0, 1, 28, 26); Snow(DX0, DX1, 0, vj, 12, 8); Snow(DX0, DX1, vf, 1, 12, 6); }
             }
             for (float y = -.5f; y < 7.9f; y += .6f) { bool low = y < 2.2f; r.Box("chimney_stone", V(-.5f, y + .3f, Mid) + V(Geo.R(-.015f, .015f), 0, Geo.R(-.015f, .015f)), V(low ? .95f : .62f, .61f, low ? 1.3f : .66f), default, 1, false); }
             r.Build("roof", C, false); Drape("chimney snow", "snow", C, 8, 8, (u, v) => V(-.83f + u * .66f, 8.21f + .1f * Mathf.Sin(u * 3.14f) * Mathf.Sin(v * 3.14f), Mid - .35f + v * .7f));
             // the attic seen from inside
-            var c = new Geo(); foreach (var (x0, x1) in new[] { (.05f, W - .05f) }) { float f0 = Mid - (Ridge - Flat) / Tan, f1 = Mid + (Ridge - Flat) / Tan; c.Sheet("cabin_ceiling", x0, f0, x1, f1, Flat, false, null, .8f, null, true); Slope(c, "cabin_ceiling", x0, x1, .68f, Under(.68f), f0, Flat); Slope(c, "cabin_ceiling", x0, x1, f1, Flat, D - .68f, Under(.68f)); foreach (var (z, a, b) in new[] { (.7f, V(x0, Up, .7f), V(x1, Up, .7f)), (D - .7f, V(x1, Up, D - .7f), V(x0, Up, D - .7f)) }) c.Wall(a, b, Under(.7f) - Up, new[] { (9f, "cabin_partition") }, null, null, 0, null, .8f); }
-            c.Build("loft lining", C, false); Solid(V(0, 0, .6f), V(W, 0, .6f), Up, Flat, .2f); Solid(V(0, 0, D - .6f), V(W, 0, D - .6f), Up, Flat, .2f);
+            var c = new Geo(); foreach (var (x0, x1) in new[] { (.05f, W - .05f) }) { float f0 = Mid - (Ridge - Flat) / Tan, f1 = Mid + (Ridge - Flat) / Tan; c.Sheet("cabin_ceiling", x0, f0, x1, f1, Flat, false, null, .8f, null, true); Slope(c, "cabin_ceiling", x0, X1, .68f, Under(.68f), f0, Flat); Slope(c, "cabin_ceiling", X2, x1, .68f, Under(.68f), f0, Flat); Slope(c, "cabin_ceiling", x0, x1, f1, Flat, D - .68f, Under(.68f)); foreach (var (z, a, b) in new[] { (.7f, V(x0, Up, .7f), V(X1, Up, .7f)), (.7f, V(X2, Up, .7f), V(x1, Up, .7f)), (D - .7f, V(x1, Up, D - .7f), V(x0, Up, D - .7f)) }) c.Wall(a, b, Under(.7f) - Up, new[] { (9f, "cabin_partition") }, null, null, 0, null, .8f); }
+            c.Build("loft lining", C, false); Solid(V(0, 0, .6f), V(X1, 0, .6f), Up, Flat, .2f); Solid(V(X2, 0, .6f), V(W, 0, .6f), Up, Flat, .2f); Solid(V(0, 0, D - .6f), V(W, 0, D - .6f), Up, Flat, .2f);
         }
         static readonly (float x0, float z0, float x1, float z1)[] HallDeck = { (X1, .05f, X2, 2.0f), (6.0f, 2.0f, X2, 5.6f), (X1, 5.6f, X2, D - .05f) };
         static void Floors()
         {
             var f = new Geo(); f.Sheet("cabin_floor", .05f, .05f, X2, D - .05f, 0, true, null, .6f); f.Sheet("cabin_floor", X2, 4.2f, W - .05f, D - .05f, 0, true, null, .6f); f.Sheet("cabin_floor", X2, .05f, W - .05f, 1.7f, 0, true, null, .6f); f.Build("floor", C, true, SurfaceKind.Wood);
             var b = new Geo(); b.Sheet("cabin_bathtile", X2, 1.7f, W - .05f, 4.2f, .008f, true, null, .6f); b.Build("bath floor", C, true, SurfaceKind.Tile);
-            var u = new Geo(); u.Sheet("cabin_floor", .05f, .6f, X1, D - .6f, Up, true, null, .6f, null, true); u.Sheet("cabin_floor", X2, .6f, W - .05f, D - .6f, Up, true, null, .6f, null, true); foreach (var h in HallDeck) u.Sheet("cabin_floor", h.x0, Mathf.Max(.6f, h.z0), h.x1, Mathf.Min(D - .6f, h.z1), Up, true, null, .6f, null, true); u.Build("loft floor", C, true, SurfaceKind.Wood);
+            var u = new Geo(); u.Sheet("cabin_floor", .05f, .6f, X1, D - .6f, Up, true, null, .6f, null, true); u.Sheet("cabin_floor", X2, .6f, W - .05f, D - .6f, Up, true, null, .6f, null, true); foreach (var h in HallDeck) u.Sheet("cabin_floor", h.x0, Mathf.Max(h.z0 < .1f ? .14f : .6f, h.z0), h.x1, Mathf.Min(D - .6f, h.z1), Up, true, null, .6f, null, true); u.Build("loft floor", C, true, SurfaceKind.Wood);
             var c = new Geo(); c.Sheet("cabin_ceiling", .02f, .02f, X1, D - .02f, H, false, null, .8f, null, true); c.Sheet("cabin_ceiling", X2, .02f, W - .02f, D - .02f, H, false, null, .8f, null, true); foreach (var h in HallDeck) c.Sheet("cabin_ceiling", h.x0, h.z0, h.x1, h.z1, H, false, null, .8f, null, true);
             foreach (var (at, s) in new[] { (V(6.0f, 2.675f, 3.8f), V(.04f, .3f, 3.64f)), (V(5.5f, 2.675f, 2.0f), V(1.0f, .3f, .04f)), (V(5.5f, 2.66f, 5.6f), V(1.0f, .27f, .04f)) }) c.Box("wood_trim", at, s);
             c.Box("wood_trim", V(X1, 2.675f, 3.8f), V(.112f, .30f, 3.68f));   // between the two storeys, above the stairs: here there is no ceiling to hide the joint
@@ -160,8 +180,8 @@ namespace UnwrittenMemories.EditorTools
             O Lift(O o) => new(o.at, o.width, Up, Up + o.top); Sloped(g, "wall_blue", X1 - .05f, .7f, D - .7f, Up, LoftCeiling, -1, Lift(EmilyDoor)); Sloped(g, "cabin_partition", X1 + .05f, .7f, D - .7f, Up, LoftCeiling, 1, Lift(EmilyDoor)); Sloped(g, "cabin_partition", X2 - .05f, .7f, D - .7f, Up, LoftCeiling, -1, Lift(AtticDoor)); Sloped(g, "cabin_partition", X2 + .05f, .7f, D - .7f, Up, LoftCeiling, 1, Lift(AtticDoor));
             Frames(g, X1, Up, new[] { EmilyDoor }); Frames(g, X2, Up, new[] { AtticDoor }); g.Wall(V(.07f, Up, 3.7f), V(X1 - .05f, Up, 3.7f), Flat - Up, new[] { (9f, "wall_blue") }, null, null, 0, null, .6f); Solid(V(0, 0, 3.65f), V(X1, 0, 3.65f), Up, Flat, .1f); Solid(V(X1, 0, 0), V(X1, 0, D), Up, Flat, .1f, EmilyDoor); Solid(V(X2, 0, 0), V(X2, 0, D), Up, Flat, .1f, AtticDoor);
             foreach (var (a, b) in new[] { (V(.16f, .05f, 2.5f), V(.03f, .1f, 4.8f)), (V(2.5f, .05f, .16f), V(4.7f, .1f, .03f)) }) g.Box("wood_trim", a, b); foreach (int s in new[] { 1, 2 }) g.Box("wood_trim", V((X2 + W) / 2, 1.29f, s == 1 ? 1.765f : 4.135f), V(W - X2 - .1f, .05f, .03f)); g.Build("partitions", C, false);
-            var door = C; doors["front"] = DoorAt(door, "door_cabin", V(FrontDoor.at - .465f, .02f, -.02f), 0, "Front door", false, true); void In(string k, O o, float x, float y, bool open = false) { doors[k] = DoorAt(door, "door_cabin", V(x, y + .01f, o.at - .465f), -90, k + " door", open); }
-            In("living", LivingDoor, X1, 0, true); In("kitchen", KitchenDoor, X1, 0, true); In("storage", StoreDoor, X2, 0); In("bath", BathDoor, X2, 0); In("parents", ParentsDoor, X2, 0); In("emily", EmilyDoor, X1, Up); In("attic", AtticDoor, X2, Up);
+            var door = C; doors["front"] = DoorAt(door, "panel:paint_door_red", V(FrontDoor.at - .465f, .02f, -.02f), 0, "Front door", false, true); void In(string k, O o, float x, float y, bool open = false, string paint = "paint_door_cream") { doors[k] = DoorAt(door, "panel:" + paint, V(x, y + .01f, o.at - .465f), -90, k + " door", open); }
+            In("living", LivingDoor, X1, 0, true); In("kitchen", KitchenDoor, X1, 0, true); In("storage", StoreDoor, X2, 0, false, "paint_door_sage"); In("bath", BathDoor, X2, 0, false, "paint_door_sage"); In("guest", ParentsDoor, X2, 0); In("emily", EmilyDoor, X1, Up, false, "paint_door_blue"); In("bedroom", AtticDoor, X2, Up);
         }
         static Vector3 With(this Vector3 v, float z) => new(v.x, v.y, z);
         static readonly Dictionary<string, Door> doors = new();
@@ -174,7 +194,7 @@ namespace UnwrittenMemories.EditorTools
             var ramp = new GameObject("stair ramp"); ramp.transform.SetParent(C, false); ramp.transform.localPosition = V(5.5f, Up / 2 + .02f, (z0 + z1) / 2) - q * Vector3.up * .05f; ramp.transform.localRotation = q; ramp.AddComponent<BoxCollider>().size = V(.96f, .1f, len + .06f); ramp.AddComponent<Surface>().kind = SurfaceKind.Stair;
             O cup = new(4.85f, .72f, 0, 1.52f); var p = new Geo(); Sloped(p, "cabin_partition", 6.02f, z0, z1, 0, z => Mathf.Min(H, (z - z0) / (z1 - z0) * Up), 1, cup); p.Wall(V(X1, 0, z1 + .02f), V(6.02f, 0, z1 + .02f), H, new[] { (9f, "cabin_partition") }, null, null, 0, null, .6f); foreach (int e in new[] { -1, 1 }) p.Box("wood_trim", V(6.035f, .76f, cup.at + e * .395f), V(.03f, 1.6f, .07f)); p.Box("wood_trim", V(6.035f, 1.56f, cup.at), V(.03f, .08f, .86f)); p.Build("stair side", C, false); Solid(V(6.0f, 0, z0 + .9f), V(6.0f, 0, z1), 0, 2.5f, .06f); Solid(V(X1, 0, z1), V(6, 0, z1), 0, 2.5f, .06f);
             // a low door that has never opened. Nothing is decided about what is below; the cold is.
-            var r = new GameObject("Cupboard under the stairs").transform; r.SetParent(C, false); r.localPosition = V(6.03f, .015f, cup.at - .36f); r.localRotation = Quaternion.Euler(0, -90, 0); var leaf = new GameObject("leaf").transform; leaf.SetParent(r, false); var l = new Geo(); for (int i = 0; i < 5; i++) l.Box("wood_door", V(.072f + i * .144f, .75f, 0), V(.139f, 1.5f, .028f), Quaternion.Euler(0, 0, Geo.R(-.2f, .2f))); foreach (float y in new[] { .28f, 1.22f }) l.Box("wood_trim", V(.36f, y, -.022f), V(.66f, .1f, .02f)); l.Box("iron_dark", V(.63f, .78f, -.03f), V(.035f, .16f, .02f)); l.Build("planks", leaf, true); var d = r.gameObject.AddComponent<Door>(); d.leaf = leaf; d.locked = true; d.lockedLine = "c_cupboard"; doors["cupboard"] = d;
+            var r = new GameObject("Cupboard under the stairs").transform; r.SetParent(C, false); r.localPosition = V(6.03f, .015f, cup.at - .36f); r.localRotation = Quaternion.Euler(0, -90, 0); var leaf = new GameObject("leaf").transform; leaf.SetParent(r, false); var l = new Geo(); for (int i = 0; i < 5; i++) l.Box("wood_door", V(.072f + i * .144f, .75f, 0), V(.139f, 1.5f, .028f), Quaternion.Euler(0, 0, Geo.R(-.2f, .2f))); foreach (float y in new[] { .28f, 1.22f }) l.Box("wood_trim", V(.36f, y, -.022f), V(.66f, .1f, .02f)); l.Box("iron_dark", V(.63f, .78f, -.03f), V(.035f, .16f, .02f)); l.Build("planks", leaf, true); var d = r.gameObject.AddComponent<Door>(); d.leaf = leaf; d.locked = true; d.rustic = true; d.lockedLine = "c_cupboard"; doors["cupboard"] = d;
             // balustrade
             var b = new Geo(); for (float z = z0; z <= z1 + .01f; z += .3f) b.Box("wood_trim", V(6.0f, Up + .45f, z), V(.035f, .9f, .035f)); for (float x = 5.1f; x < 6; x += .3f) b.Box("wood_trim", V(x, Up + .45f, z0), V(.035f, .9f, .035f)); b.Box("wood_trim", V(6, Up + .92f, (z0 + z1) / 2), V(.06f, .05f, z1 - z0 + .06f)); b.Box("wood_trim", V(5.5f, Up + .92f, z0), V(1, .05f, .06f)); b.Log("wood_trim", null, V(6.02f, .95f, z0 + .1f), V(6.02f, Up + .92f, z1), .026f, 10, .002f); for (int i = 1; i < 7; i++) { float z = z0 + i * .5f, y = (z - z0) / (z1 - z0) * Up; b.Box("wood_trim", V(6.02f, y + .5f, z), V(.03f, .92f, .03f)); } b.Build("balustrade", C, false);
             Solid(V(6, 0, z0), V(6, 0, z1), Up, Up + 1.0f, .06f); Solid(V(X1, 0, z0), V(6, 0, z0), Up, Up + 1, .06f); Solid(V(6.02f, 0, z0 + .55f), V(6.02f, 0, z1), 1.4f, Up, .05f);

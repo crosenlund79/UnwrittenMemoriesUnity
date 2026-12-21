@@ -26,7 +26,7 @@ namespace UnwrittenMemories
         // ---- the family
         /// Plays a line from a mouth that may move. Yields until it is over.
         public IEnumerator Family(string id, Transform mouth, float volume = 1)
-        {
+        { if (Journal.I) Journal.I.Heard(id);
             float patience = Time.time + 9; while ((ClaireSpeaking || FamilySpeaking) && Time.time < patience) yield return null;
             var src = Sound.I.Play("vo_" + id, mouth.position, volume); float len = Length(id, src ? src.clip : null), end = Time.time + len; familyUntil = end; Now = id; bool emily = id[0] == 'e';
             AudioLowPassFilter lp = null; if (src) { lp = src.GetComponent<AudioLowPassFilter>(); if (!lp) lp = src.gameObject.AddComponent<AudioLowPassFilter>(); }
@@ -53,7 +53,7 @@ namespace UnwrittenMemories
         public IEnumerator ClaireNow(string id) { while (FamilySpeaking || ClaireSpeaking) yield return null; Speak(id); while (ClaireSpeaking) yield return null; yield return new WaitForSeconds(.25f); }
         void Speak(string id)
         {
-            queued = null; var c = Game.I.Bank.Find("vo_" + id); var clip = c?.Pick(); float len = Length(id, clip); claireUntil = Time.time + len + .15f;
+            queued = null; if (Journal.I) Journal.I.Heard(id); var c = Game.I.Bank.Find("vo_" + id); var clip = c?.Pick(); float len = Length(id, clip); claireUntil = Time.time + len + .15f;
             if (clip) { var g = new GameObject("Claire"); g.transform.SetParent(transform, false); claire = g.AddComponent<AudioSource>(); claire.spatialBlend = 0; claire.clip = clip; claire.volume = c.volume * Sound.I.Group(SoundGroup.Voice); claire.Play(); Destroy(g, len + .3f); }
             Caption(Text(id), len + .4f);
         }

@@ -6,6 +6,7 @@ using UnityEngine;
 namespace UnwrittenMemories
 {
     public enum PlayMode { Menu, Story }
+    [Serializable] public class JournalRecord { public string id; public float minutes; public bool resolved; public float resolvedAt; }
 
     /// What survives a session: how far the evening has gone, the house's clock, what has been said once, and where Claire stood.
     [Serializable]
@@ -15,6 +16,8 @@ namespace UnwrittenMemories
         public int version = Current;
         public bool started; public int stage; public float minutes = 520;                 // 08:40, the twentieth of December
         public List<string> flags = new(); public Vector3 at; public float yaw; public bool placed; public int refusals;
+        /// Claire's notebook, in the order she wrote it. Older saves simply start with an empty one.
+        public List<JournalRecord> journal = new(); public int chapterSeen = -1;
 
         public bool Has(string f) => flags.Contains(f);
         /// True the first time only.

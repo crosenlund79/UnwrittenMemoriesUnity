@@ -34,6 +34,7 @@ namespace UnwrittenMemories
         void Start()
         {
             wild = ground.terrainData; live = Instantiate(wild); live.name = "ground, this evening"; ground.terrainData = live; ground.GetComponent<TerrainCollider>().terrainData = live;
+            foreach (var t in world) foreach (Transform c in t) if (c.GetComponentInChildren<Collider>(true) && !c.GetComponentInChildren<TerrainCollider>(true) && !c.GetComponent<Rigidbody>()) { var rb = c.gameObject.AddComponent<Rigidbody>(); rb.isKinematic = true; rb.useGravity = false; rb.interpolation = RigidbodyInterpolation.None; }
             if (thick.profile.TryGet(out veil)) veilPath = veil.meanFreePath.value; if (Game.I.Mode == PlayMode.Story) refusals = Mathf.Clamp(Game.I.State.refusals, 0, takes - 1);
         }
         void OnDestroy() { hush?.Stop(0); if (live) Destroy(live); }
@@ -80,51 +81,79 @@ namespace UnwrittenMemories
         IEnumerator Bring(Vector3 dir, bool refusal)
         {
             busy = true; walked = 0; float path = veilPath; bool wet = Wet(core); if (wet) Sound.I.Play("snow_gust", P.transform.position + dir * 6 + Vector3.up * 2, .9f);
-            for (float t = 0; t < 1; t += Time.deltaTime / (wet ? 3 : 1.2f)) { thick.weight = Mathf.MoveTowards(thick.weight, 1, Time.deltaTime * .8f); if (veil) veil.meanFreePath.value = Mathf.Lerp(path, wet ? 2 : 6, t); yield return null; }     // near ice or water the air goes white: there is more to hide
-            thick.weight = 1; if (heading.magnitude > .2f) dir = heading.normalized; yield return null; Relocate(dir); phase = Phase.Ahead; if (refusals == speaks && refusal) StartCoroutine(Speak());
+            if (heading.magnitude > .2f) dir = heading.normalized; var plan = new Plan(); StartCoroutine(Prepare(dir, plan, 14));   // the heavy part is done while the fog comes in, a little each frame
+            for (float t = 0; t < 1 || !plan.ready; t += Time.deltaTime / (wet ? 3 : 1.2f)) { thick.weight = Mathf.MoveTowards(thick.weight, 1, Time.deltaTime * .8f); if (veil) veil.meanFreePath.value = Mathf.Lerp(path, wet ? 2 : 6, Mathf.Min(1, t)); yield return null; }     // near ice or water the air goes white: there is more to hide
+            thick.weight = 1; Stamp(plan, true, false); yield return null; Stamp(plan, false, true); yield return null; Physics.SyncTransforms(); yield return null;   // the new ground is laid where the house will stand, out of sight, a part per frame
+            Apply(plan); phase = Phase.Ahead; yield return null; Restore(plan, true, false); yield return null; Restore(plan, false, true); if (refusals == speaks && refusal) StartCoroutine(Speak());
             yield return new WaitForSeconds(wet ? 1.5f : .4f); for (float t = 0; t < 1; t += Time.deltaTime / 4) { if (veil) veil.meanFreePath.value = Mathf.Lerp(wet ? 2 : 6, path, t); yield return null; }
             if (veil) veil.meanFreePath.value = path; busy = false;
         }
         IEnumerator Speak() { float end = Time.time + 90; while (Time.time < end && phase == Phase.Ahead && distance > seen + 6) yield return null; yield return new WaitForSeconds(.8f); if (phase != Phase.Home) Dialogue.I.Claire(line, 14); }
         bool Wet(float r) { if (!water) return false; Vector3 p = P.transform.position; for (int k = 1; k <= 3; k++) for (int i = 0; i < 12; i++) { Vector3 q = p + Quaternion.Euler(0, i * 30, 0) * Vector3.forward * (r * k / 3); if (ground.SampleHeight(q) + ground.transform.position.y < water.position.y + .25f) return true; } return false; }
 
+        /// Everything a move needs, worked out before it happens: where the world goes, the ground and snow to set, the trees to keep as copies (made already, waiting) and those to hide.
+        class Plan { public bool ready; public Vector3 d, p; public RectInt stamp, restoreAt; public float[,] heights, restore; public float[,,] snow, snowBack; public RectInt snowAt, snowBackAt; public readonly List<GameObject> copies = new(), stay = new(), hide = new(); }
         /// The whole authored world moves so that the house is `ahead` metres away along dir. Shifts are whole terrain samples, so the ground that stays is copied exactly.
-        public void Relocate(Vector3 dir)
+        public void Relocate(Vector3 dir) { var plan = new Plan(); var e = Prepare(dir, plan, int.MaxValue); while (e.MoveNext()) { } Stamp(plan, true, true); Apply(plan); Restore(plan, true, true); }
+        /// The new patch, set where it will be under her once the world has moved: before the move that place is far off in the fog.
+        void Stamp(Plan plan, bool heights, bool snowy) { if (heights) { live.SetHeightsDelayLOD(plan.stamp.x, plan.stamp.y, plan.heights); live.SyncHeightmap(); } if (snowy) live.SetAlphamaps(plan.snowAt.x, plan.snowAt.y, plan.snow); }
+        /// The last patch given back to the land, after the move, where it too is far off now; where it overlaps the new one, the new one stays.
+        void Restore(Plan plan, bool heights, bool snowy) { if (plan.restore == null) return; if (heights) { live.SetHeightsDelayLOD(plan.restoreAt.x, plan.restoreAt.y, plan.restore); live.SyncHeightmap(); } if (snowy) live.SetAlphamaps(plan.snowBackAt.x, plan.snowBackAt.y, plan.snowBack); }
+        /// perFrame: how many tree copies to make before waiting for the next frame.
+        IEnumerator Prepare(Vector3 dir, Plan plan, int perFrame)
         {
-            dir.y = 0; dir.Normalize(); int n = wild.heightmapResolution; float step = wild.size.x / (n - 1), lo = ground.transform.position.y, span = wild.size.y; Vector3 p = P.transform.position, o = ground.transform.position;
+            dir.y = 0; dir.Normalize(); int n = wild.heightmapResolution; float step = wild.size.x / (n - 1), lo = ground.transform.position.y, span = wild.size.y; Vector3 p = P.transform.position, o = ground.transform.position; plan.p = p;
             int pi = Mathf.RoundToInt((p.x - o.x) / step), pj = Mathf.RoundToInt((p.z - o.z) / step); Vector3 d = p + dir * ahead - home.position; int di = Mathf.RoundToInt(d.x / step), dj = Mathf.RoundToInt(d.z / step), r = Mathf.CeilToInt(rim / step) + 1, w = r * 2 + 1, qi = pi - di, qj = pj - dj;
 
             // the ground under her, as it is now, ice and all
             var now = new float[w, w]; float low = 1e9f; for (int j = 0; j < w; j++) for (int i = 0; i < w; i++) { int a = Mathf.Clamp(pi - r + i, 0, n - 1), b = Mathf.Clamp(pj - r + j, 0, n - 1); float h = live.GetHeight(a, b) + lo; if (water && h < water.position.y + .35f) h = Mathf.Max(h, water.position.y + .22f); { float q = new Vector2(i - r, j - r).magnitude * step; if (q < 4 && h > p.y - .02f) h = Mathf.Lerp(p.y - .02f, h, q / 4); } now[j, i] = h; if ((i - r) * (i - r) + (j - r) * (j - r) < core * core / step / step) low = Mathf.Min(low, h); }
             // the property's own height: level with what it meets out there, and never with the lake above her
             float there = 0; int m = 0; for (int k = 0; k < 16; k++) { float an = k * Mathf.PI / 8; there += wild.GetHeight(Mathf.Clamp(qi + Mathf.RoundToInt(Mathf.Cos(an) * core / step), 0, n - 1), Mathf.Clamp(qj + Mathf.RoundToInt(Mathf.Sin(an) * core / step), 0, n - 1)); m++; } there /= m; float mean = 0; for (int k = 0; k < 16; k++) { float an = k * Mathf.PI / 8; mean += now[r + Mathf.RoundToInt(Mathf.Sin(an) * core / step), r + Mathf.RoundToInt(Mathf.Cos(an) * core / step)]; } mean /= 16;
-            float dy = mean - (there + lo); if (water) dy = Mathf.Min(dy, low - .5f - water.position.y); d = new Vector3(di * step, dy, dj * step);
+            float dy = mean - (there + lo); if (water) dy = Mathf.Min(dy, low - .5f - water.position.y); d = new Vector3(di * step, dy, dj * step); plan.d = d;
+            yield return null;
 
-            // trees near her stay as copies; the moved woods leave room for them
-            var stay = new List<GameObject>(); float rr = rim * rim; bool Near(Vector3 q) { float x = q.x - p.x, z = q.z - p.z; return x * x + z * z < rr; }
-            foreach (var g in kept) if (g && Near(g.transform.position)) stay.Add(g); else Destroy(g); kept.Clear(); foreach (var g in trees.Live) if (g.activeSelf && Near(g.transform.position)) stay.Add(Instantiate(g, g.transform.position, g.transform.rotation)); kept.AddRange(stay);
+            // ground: her patch set into the moved land, blended at the rim; and the last patch given back
+            if (stamped.width > 0) { plan.restore = wild.GetHeights(stamped.x, stamped.y, stamped.width, stamped.height); plan.snowBack = Snow(stamped, 0, 0, 0, out plan.snowBackAt); }
+            int x0 = Mathf.Clamp(qi - r, 0, n - 1), y0 = Mathf.Clamp(qj - r, 0, n - 1), x1 = Mathf.Clamp(qi + r, 0, n - 1), y1 = Mathf.Clamp(qj + r, 0, n - 1); plan.stamp = new RectInt(x0, y0, x1 - x0 + 1, y1 - y0 + 1); var hs = wild.GetHeights(x0, y0, plan.stamp.width, plan.stamp.height); float nlo = lo + dy;
+            for (int j = 0; j < plan.stamp.height; j++) for (int i = 0; i < plan.stamp.width; i++) { int a = x0 + i - qi, b = y0 + j - qj; float q = Mathf.Sqrt(a * a + b * b) * step, k = Mathf.SmoothStep(1, 0, Mathf.InverseLerp(core, rim, q)); hs[j, i] = Mathf.Lerp(hs[j, i], (now[b + r, a + r] - nlo) / span, k); }
+            plan.heights = hs; yield return null; plan.snow = Snow(plan.stamp, qi, qj, r, out plan.snowAt); yield return null;
+            if (plan.restore != null)
+            {
+                plan.restoreAt = stamped; for (int j = 0; j < stamped.height; j++) for (int i = 0; i < stamped.width; i++) { int a = stamped.x + i - plan.stamp.x, b = stamped.y + j - plan.stamp.y; if (a >= 0 && b >= 0 && a < plan.stamp.width && b < plan.stamp.height) plan.restore[j, i] = hs[b, a]; }
+                var sb = plan.snowBackAt; var sn = plan.snowAt; int layers = live.alphamapLayers; for (int j = 0; j < sb.height; j++) for (int i = 0; i < sb.width; i++) { int a = sb.x + i - sn.x, b = sb.y + j - sn.y; if (a >= 0 && b >= 0 && a < sn.width && b < sn.height) for (int l = 0; l < layers; l++) plan.snowBack[j, i, l] = plan.snow[b, a, l]; }
+                yield return null;
+            }
+
+            // trees near her stay as copies, made now and shown at the move; the moved woods leave room for them
+            float rr = rim * rim; bool Near(Vector3 q) { float x = q.x - p.x, z = q.z - p.z; return x * x + z * z < rr; }
+            foreach (var g in kept) if (g && Near(g.transform.position)) plan.stay.Add(g);
+            int made = 0; foreach (var g in trees.Live) { if (!g.activeSelf || !Near(g.transform.position)) continue; var c = Instantiate(g, g.transform.position, g.transform.rotation); plan.copies.Add(c); /* it stands exactly where its original does until the move takes the original away */ if (++made % perFrame == 0) yield return null; }
+            foreach (var g in trees.Live) if (Near(g.transform.position + d)) plan.hide.Add(g); foreach (var g in shore) if (g && Near(g.transform.position + d)) plan.hide.Add(g);
+            plan.ready = true;
+        }
+        /// The one frame in which it happens: nothing in it is worked out, only set.
+        void Apply(Plan plan)
+        {
+            Vector3 d = plan.d, p = plan.p; float dy = d.y;
+            foreach (var g in kept) if (g && !plan.stay.Contains(g)) Destroy(g); kept.Clear(); kept.AddRange(plan.stay); kept.AddRange(plan.copies);
             foreach (var g in hidden) if (g) g.SetActive(true); hidden.Clear();
-
             foreach (var t in world) t.position += d; shift += d;                                           // --- the one move ---
-            foreach (var g in trees.Live) if (Near(g.transform.position)) { g.SetActive(false); hidden.Add(g); } foreach (var g in shore) if (g && Near(g.transform.position)) { g.SetActive(false); hidden.Add(g); }
-
-            // ground: her patch set into the moved land, blended at the rim
-            if (stamped.width > 0) { live.SetHeightsDelayLOD(stamped.x, stamped.y, wild.GetHeights(stamped.x, stamped.y, stamped.width, stamped.height)); Paint(stamped, 0, 0, 0); }
-            int x0 = Mathf.Clamp(qi - r, 0, n - 1), y0 = Mathf.Clamp(qj - r, 0, n - 1), x1 = Mathf.Clamp(qi + r, 0, n - 1), y1 = Mathf.Clamp(qj + r, 0, n - 1); stamped = new RectInt(x0, y0, x1 - x0 + 1, y1 - y0 + 1); var hs = wild.GetHeights(x0, y0, stamped.width, stamped.height); float nlo = lo + dy;
-            for (int j = 0; j < stamped.height; j++) for (int i = 0; i < stamped.width; i++) { int a = x0 + i - qi, b = y0 + j - qj; float q = Mathf.Sqrt(a * a + b * b) * step, k = Mathf.SmoothStep(1, 0, Mathf.InverseLerp(core, rim, q)); hs[j, i] = Mathf.Lerp(hs[j, i], (now[b + r, a + r] - nlo) / span, k); }
-            live.SetHeights(x0, y0, hs); Paint(stamped, qi, qj, r);
+            foreach (var g in plan.hide) if (g) { g.SetActive(false); hidden.Add(g); }
+            stamped = plan.stamp;
             foreach (var g in kept) if (g) { var q = g.transform.position; float e = new Vector2(q.x - p.x, q.z - p.z).magnitude; if (e > core) { q.y = ground.SampleHeight(q) + ground.transform.position.y - .06f; g.transform.position = q; } }
 
             // everything that remembers a place in the world
             House.I.Shift(d); if (snow) snow.Shift(d); Sound.I.Shift(d, p, rim); foreach (var v in new[] { night, thick }) if (v && v.profile.TryGet(out Fog f)) { f.baseHeight.value += dy; f.maximumHeight.value += dy; }
-            foreach (var l in FindObjectsByType<Lamp>(FindObjectsSortMode.None)) l.Redraw(); Physics.SyncTransforms(); Moves++; Moved?.Invoke(d);
+            Physics.SyncTransforms(); Moves++; Moved?.Invoke(d); StartCoroutine(Redraw());
         }
+        /// Lamps redraw their shadows a few at a time: the house is in the fog, nobody sees them catch up.
+        IEnumerator Redraw() { var all = FindObjectsByType<Lamp>(); for (int i = 0; i < all.Length; i++) { if (all[i]) all[i].Redraw(); if (i % 3 == 2) yield return null; } }
         /// Snow texture follows the shape. The patch takes deep snow; the rim goes back to what the land had.
-        void Paint(RectInt h, int qi, int qj, int r)
+        float[,,] Snow(RectInt h, int qi, int qj, int r, out RectInt at)
         {
-            int am = live.alphamapResolution; int x = Mathf.Min(h.x, am - 1), y = Mathf.Min(h.y, am - 1), wx = Mathf.Min(h.width, am - x), wy = Mathf.Min(h.height, am - y); var a = wild.GetAlphamaps(x, y, wx, wy);
+            int am = live.alphamapResolution; int x = Mathf.Min(h.x, am - 1), y = Mathf.Min(h.y, am - 1), wx = Mathf.Min(h.width, am - x), wy = Mathf.Min(h.height, am - y); var a = wild.GetAlphamaps(x, y, wx, wy); at = new RectInt(x, y, wx, wy);
             if (r > 0) { float step = wild.size.x / am; int layers = live.alphamapLayers; for (int j = 0; j < wy; j++) for (int i = 0; i < wx; i++) { float q = Mathf.Sqrt((x + i - qi) * (x + i - qi) + (y + j - qj) * (y + j - qj)) * step, k = Mathf.SmoothStep(1, 0, Mathf.InverseLerp(core, rim, q)); for (int l = 0; l < layers; l++) a[j, i, l] = Mathf.Lerp(a[j, i, l], l == 0 ? 1 : 0, k); } }
-            live.SetAlphamaps(x, y, a);
+            return a;
         }
 
         // ---------------------------------------------------------------- the shadows on the ground. They have no bodies and never had

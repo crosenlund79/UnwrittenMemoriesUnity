@@ -1,6 +1,6 @@
 # Unwritten Memories — Game Design Document
 
-**Revision:** 1.3 — 20 December 2026  
+**Revision:** 1.4 — 21 December 2026  
 **Project:** UnwrittenMemoriesUnity (Unity, Windows x64)  
 **Status:** New creative direction; implementation milestones require owner approval.  
 **Audience:** Chris / FrogBox Games, Claude and other development collaborators. **FULL STORY SPOILERS.**
@@ -46,10 +46,12 @@ A fictional isolated property in the Stabbursdalen area of northern Norway, in t
 
 **Proposed layout:** two compact above-ground floors, with a living/dining area, kitchen, bathroom, entry and stairs; Emily's room upstairs, parents' room and necessary storage. Allocate approximately 185 m² across the floors and account for the basement in the overall footprint planning. Keep routes readable, especially stairs, doors and access to the garage/shed. Final layout and the basement's size are subject to review.
 
+**Established (U004 R2):** the whole upper floor is the parents' bedroom, a little more luxurious than the other rooms, with a dormer window nook over the porch side. Claire wakes there and Daniel sleeps there. The downstairs bedroom is a guest room. Emily's room stays upstairs. Interior doors are Scandinavian painted panel doors (cream, sage, Nordic red, one blue for Emily); the toolshed, garage and the cupboard under the stairs keep rustic plank doors. The rooms show ordinary Norwegian family life (woven runners and cushions, set table, winter clothing, belongings) with quiet signs of neglect: an overturned chair, cobwebs, dust, crooked frames and flies.
+
 ### Forest
 The forest should be considerably denser than U000 while remaining traversable. Trees should almost always be close, with irregular spacing, undergrowth and occluding trunks rather than tree-grid corridors. Nearby routes allow exploration of the shoreline, woods and outbuildings. The forest is both a place to investigate and a source of dread; the cabin remains a recognizable anchor.
 
-Farther from the cabin, fog gradually thickens until it conceals the property and surrounding landmarks. Never steer, rotate, teleport or otherwise take control of Claire or her camera. Instead, when Claire has gone far enough, conceal the original cabin and relocate the same property ahead of her within the fog. The first identifiable thing in the distance is a light, gradually revealing the familiar cabin. Preserve the same household, clocks, doors, objects, progress and logical property; no duplicate cabin. If she turns away and deliberately continues into the fog, repeat the phenomenon. On the third deliberate refusal to approach the returned cabin, Claire remarks that it is strange she keeps coming back to it. On the fifth refusal, original surface-like shadows emerge from the ground, seize Claire and drag her beneath the snow, ending the run (game over; checkpoint/retry behavior to be tuned). Do not spoil the fact that she is already dead. Returning to the cabin ends the active cycle; reset rules and thresholds should be tuned for a fair, readable experience. No old shadow detector or humanoid models.
+Farther from the cabin, fog gradually thickens until it conceals the property and surrounding landmarks. Never steer, rotate, teleport or otherwise take control of Claire or her camera. Instead, when Claire has gone far enough, conceal the original cabin and relocate the same property ahead of her within the fog. The first identifiable thing in the distance is a light, gradually revealing the familiar cabin. Preserve the same household, clocks, doors, objects, progress and logical property; no duplicate cabin. If she turns away and deliberately continues into the fog, repeat the phenomenon. On the third deliberate refusal to approach the returned cabin, Claire remarks that it is strange she keeps coming back to it. On the fifth refusal, original surface-like shadows emerge from the ground, seize Claire and drag her beneath the snow, ending the run (game over; checkpoint/retry behavior to be tuned). Do not spoil the fact that she is already dead. Returning to the cabin ends the active cycle; reset rules and thresholds should be tuned for a fair, readable experience. No old shadow detector or humanoid models. Outdoors the night is foggy even near the house (Established, U004 R2); the escape fog is much thicker and distinct from it. The move is prepared while the fog closes, a little each frame, so that nothing stutters when it happens.
 
 ## 4. Visual direction (Established)
 
@@ -152,11 +154,28 @@ These are primarily black, surface-bound silhouettes roaming on walls, ceilings,
 
 **Proposed implementation:** project original irregular moving silhouettes through surface-aligned decals, masks or similarly inexpensive methods; manage occlusion, corners, scale and transitions without making them look like stickers or sprites pasted in midair. Give them subtle, irregular motion and believable sound; briefly glimpsed figures disappearing into darkness are often stronger than a prolonged direct view. The shadows' origin, motives and link to Claire remain open.
 
+### Haunting events (Established, U004 R2)
+The house is active more often than before, with quiet stretches between events. Each event has eligibility rules and does not repeat itself soon. Developer tools can play every one of them without touching progress.
+- **Escalating footsteps:** overhead steps that go from light to slow to stomping, with creaks. Door sounds match the doors that actually move.
+- **The knock:** from Act II, on a closed interior door near Claire while she moves about. Opening that door ends it.
+- **Passing shadows:** surface-bound arms travel along floors and walls on authored routes, then go into a wall, up through the house or down beneath it.
+- **The garage:** the first time Claire goes all the way into the garage, its door is open, a dog barks somewhere inside, and the door slams when the barking ends. There is no dog.
+- **The window:** looking out of an upstairs window for a moment, a dark figure rises outside it. When it is gone, something whispers behind her.
+- **The snowman:** outdoors, under stress, the snowman she is looking at comes after her, gliding, and bursts into snow when it reaches her. Later it is back in its place.
+
+### Stress and what Claire sees (Established, U004 R2)
+A hidden stress value rises with frights and with distance into the fog, and falls slowly with calm. It shows only through the picture: vignette, film grain, colour and a slow breathing at the edges. No chromatic aberration, blur or camera shake. Drifting dust in the light, and the faint personal light, remain.
+
 ### Sleep paralysis (Established)
 During one night, the husband wakes unable to move and sees a shadow resembling Claire standing in the doorway. He hopes it is simply Claire returning and tries to talk to her. Claire can hear and answer but he cannot hear her normal reply. When the paralysis passes, his perception changes again. A rare exception to the usual invisibility rule, delivered through his voice, environment and an intentional sequence, not a visible human model or a disconnected sleep-paralysis minigame. Exact timing remains open.
 
 ### Secret basement (Established)
 The family and Claire gradually discover a hidden basement beneath/associated with the cabin. It is integral to the central mystery. Foreshadow it through believable environmental clues, family investigation and/or contradictory perception before opening access. It should feel like part of the cabin, not the hospital basement or another portal world. The nature of the basement, how access opens and what really happened there are open.
+
+## 9a. Journal and chapters (Established, U004 R2)
+Claire keeps a handwritten journal (J or the gamepad View/Select button). It records things she has noticed, with the time she noticed them and a pencil sketch, never conclusions and never the truth about her death. An entry she later understands better gains a short "Later:" line. A pencil sound and a brief "She writes something down" note mark new entries. The journal is saved with the game.
+
+Chapter titles (I Morning, II The Holiday, III Afternoon Light, IV Dusk, V The Long Evening) appear in an ivory serif when a chapter begins, then sit small in a corner. They can be turned off in Settings.
 
 ## 10. Narrative progression
 
@@ -232,6 +251,7 @@ Before the relevant milestone, discuss with the owner:
 These questions do not block U003 environment work or the first believable family-life slice once its commission is approved. Do not invent final answers merely to fill the document.
 
 ## Revision history
+- 1.4 (2026-12-21): U004 Refinement 2, "The Illusion of Home": upper floor becomes the parents' bedroom with a dormer nook; guest room downstairs; Scandinavian panel doors, textiles, clutter and abandonment; foggier nights; haunting events (knock, shadows, garage, window, snowman, escalating footsteps); stress-driven picture; journal and chapter titles. See U004_REFINEMENT_2.md.
 - 1.3 (2026-12-20): Replaced forest steering with fog-concealed relocation of the existing cabin and escalating refusals; added opt-in testing/cheat menu, a very faint short-range Claire-only personal light, live impossible mirror views, and an original musical theme direction. See U004_REFINEMENT.md for playtest findings.
 - 1.2 (2026-12-20): Closer cabin menu/start composition; significantly darker default atmosphere; complete detector removal; rare light-switch-triggered environmental anomalies.
 - 1.1 (2026-12-20): Both parents are already dead. Consolidated the family to one daughter, Emily; minimal intelligible dialogue, faded memory replies and Daniel's apparently normal responses. Reopened the ending and Emily's actual fate.

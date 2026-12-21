@@ -20,7 +20,7 @@ namespace UnwrittenMemories
         public Vector3 Velocity { get; private set; }
         public event System.Action<float> Step;
 
-        CharacterController cc; public float Shiver { get; set; } float yaw, pitch, travelled, vy, bob, height, sway, roll; Vector3 planar; bool foot;
+        CharacterController cc; public float Shiver { get; set; } float yaw, pitch, travelled, vy, bob, height, sway, roll; Vector3 planar; bool foot; float lift;
 
         void Awake() { cc = GetComponent<CharacterController>(); height = eye; }
         void OnEnable() { I = this; }
@@ -62,7 +62,8 @@ namespace UnwrittenMemories
             bool low = height < eye - .15f; float speed = (crouch || low ? .85f : fast ? brisk : walk) * (move.y < -.1f ? .8f : 1);
             Vector3 want = transform.rotation * new Vector3(move.x, 0, move.y) * speed; planar = Vector3.MoveTowards(planar, want, (want.sqrMagnitude > .01f ? accel : decel) * dt);
             vy = cc.isGrounded ? -2 : vy - 14 * dt; Vector3 before = transform.position; cc.Move((planar + Vector3.up * vy) * dt);
-            Vector3 d = transform.position - before; d.y = 0; Velocity = d / dt; float v = Velocity.magnitude; if (v < planar.magnitude * .5f) planar = Vector3.Lerp(planar, Velocity, 10 * dt);
+            Vector3 d = transform.position - before; if (cc.isGrounded && d.y > .03f && d.y < .5f) lift = Mathf.Max(-.45f, lift - d.y * .85f); lift = Mathf.MoveTowards(lift, 0, (.35f + Mathf.Abs(lift) * 7) * dt); d.y = 0;   // a step: the body rises at once, the eyes follow
+            Velocity = d / dt; float v = Velocity.magnitude; if (v < planar.magnitude * .5f) planar = Vector3.Lerp(planar, Velocity, 10 * dt);
 
             bool room = !Physics.SphereCast(transform.position + Vector3.up * .6f, .2f, Vector3.up, out _, eye - .55f, ~0, QueryTriggerInteraction.Ignore);
             height = Mathf.MoveTowards(height, crouch || (low && !room) ? crouchEye : eye, 1.9f * dt); if (Held > 0) height = Held; cc.height = height + .14f; cc.center = Vector3.up * (cc.height / 2);
@@ -81,7 +82,7 @@ namespace UnwrittenMemories
             if (!cam) return; float m = GraphicsOptions.I ? GraphicsOptions.I.Data.cameraMotion : 1, ph = bob * Mathf.PI, side = foot ? 1 : -1, t = Time.time;
             float px = pitch + Mathf.Sin(t * .9f) * .07f * m, py = Mathf.Sin(t * .63f) * .06f * m, pz = (roll + Mathf.Sin(ph) * side * .16f * w) * m + Shiver * Mathf.Sin(t * 61) * m;
             Vector3 off = new(Mathf.Sin(ph) * side * .011f * w, -Mathf.Cos(ph * 2) * .012f * w + Mathf.Sin(t * 1.5f) * .0022f, 0);
-            cam.transform.localPosition = Vector3.up * height + off * m;
+            cam.transform.localPosition = Vector3.up * (height + lift) + off * m;
             cam.transform.localRotation = Quaternion.Euler(px, py, pz);
         }
     }

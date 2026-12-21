@@ -91,6 +91,7 @@ namespace UnwrittenMemories
             Row(c, "Render scale", $"{d.renderScale * 100:0}%", s => { d.renderScale = Mathf.Clamp(Mathf.Round(d.renderScale * 20 + s) / 20, .5f, 1); Redo(); }); Row(c, "Shadows", sh[d.shadows], s => { d.shadows = Mathf.Clamp(d.shadows + s, 0, 3); Redo(); }); Row(c, "Reflections", lv[d.reflections], s => { d.reflections = Mathf.Clamp(d.reflections + s, 0, 3); Redo(); }); Row(c, "Volumetric fog", lv[d.volumetrics], s => { d.volumetrics = Mathf.Clamp(d.volumetrics + s, 0, 3); Redo(); }); Row(c, "Post-processing", po[d.post], s => { d.post = Mathf.Clamp(d.post + s, 0, 2); Redo(); });
             Gap(c); Slide(c, "Brightness", -.3f, .3f, d.gamma, v => { d.gamma = v; }); Slide(c, "Mouse sensitivity", .2f, 3, d.sensitivity, v => d.sensitivity = v); Slide(c, "Camera motion", 0, 1, d.cameraMotion, v => d.cameraMotion = v);
             Gap(c); Slide(c, "Master volume", 0, 1, d.master, v => d.master = v); Slide(c, "Music", 0, 1, d.music, v => d.music = v); Slide(c, "Effects and ambience", 0, 1, d.effects, v => d.effects = v); Slide(c, "Voice", 0, 1, d.voice, v => d.voice = v); Row(c, "Subtitles", d.subtitles ? "On" : "Off", _ => { d.subtitles = !d.subtitles; o.Commit(); ShowSettings(ret); });
+            Row(c, "Chapter titles", d.chapters ? "On" : "Off", _ => { d.chapters = !d.chapters; o.Commit(); ShowSettings(ret); });
             Row(c, "Developer tools (F8)", d.cheats ? "On" : "Off", _ => { d.cheats = !d.cheats; o.Commit(); ShowSettings(ret); });
             var b = Item(c, "Back", ret); b.style.marginTop = 18;
         }

@@ -1051,6 +1051,322 @@ MonoBehaviour:
     occlude: 1
     reflect: 0
     limit: 4
+  - name: door_latch
+    clips:
+    - {fileID: 8300000, guid: 5086853f982a08142be764a27aa1a28f, type: 3}
+    - {fileID: 8300000, guid: 4842dd99e19acc34dab5c1957c66fce7, type: 3}
+    - {fileID: 8300000, guid: c14eada055473514e82010746f723932, type: 3}
+    group: 0
+    volume: 0.5
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.04
+    min: 1
+    max: 18
+    world: 1
+    occlude: 1
+    reflect: 1
+    limit: 4
+  - name: door_strain
+    clips:
+    - {fileID: 8300000, guid: 916049c3d27504e478b1696f7cd02023, type: 3}
+    - {fileID: 8300000, guid: 986fd2e9c594d59498759f9a15c2d54e, type: 3}
+    - {fileID: 8300000, guid: 81ca56c6027189942b4b70d32110bb4b, type: 3}
+    group: 0
+    volume: 0.42
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.08
+    min: 1.2
+    max: 24
+    world: 1
+    occlude: 1
+    reflect: 1
+    limit: 4
+  - name: door_slam
+    clips:
+    - {fileID: 8300000, guid: 2ed381fdeefbe2e40aa4cd5a69ff9470, type: 3}
+    - {fileID: 8300000, guid: 0c13e88d39cb7a144a18d5c5aade81f7, type: 3}
+    - {fileID: 8300000, guid: 57ead757ee5abab4fb38efb7c8e69ab3, type: 3}
+    group: 0
+    volume: 1.15
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.05
+    min: 2.4
+    max: 48
+    world: 1
+    occlude: 1
+    reflect: 1
+    limit: 2
+  - name: door_bump
+    clips:
+    - {fileID: 8300000, guid: df3409f87a5144245bbb2279ad306e49, type: 3}
+    - {fileID: 8300000, guid: 56092b8b120da9540a396f777ba10c18, type: 3}
+    group: 0
+    volume: 0.5
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.04
+    min: 1
+    max: 18
+    world: 1
+    occlude: 1
+    reflect: 1
+    limit: 4
+  - name: door_knock
+    clips:
+    - {fileID: 8300000, guid: ce2c5c35154f63d42a7f5a8cc60ee818, type: 3}
+    - {fileID: 8300000, guid: e439778b8438599429662a9804e9ac0a, type: 3}
+    - {fileID: 8300000, guid: 6c05cfb6c0890d44db62cca460d371b8, type: 3}
+    group: 0
+    volume: 1.3
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.03
+    min: 2.6
+    max: 40
+    world: 1
+    occlude: 1
+    reflect: 1
+    limit: 1
+  - name: dog_bark
+    clips:
+    - {fileID: 8300000, guid: 436a4dcbcfb215e4d88255222112717a, type: 3}
+    - {fileID: 8300000, guid: d5503cd027ecaaa468f208d23ed83e78, type: 3}
+    - {fileID: 8300000, guid: d3abdd3e13241a448822df0d9ed3a92d, type: 3}
+    group: 0
+    volume: 1.25
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.02
+    min: 3
+    max: 60
+    world: 1
+    occlude: 1
+    reflect: 1
+    limit: 1
+  - name: stomp_above
+    clips:
+    - {fileID: 8300000, guid: 6550265f021848240944816693fef607, type: 3}
+    - {fileID: 8300000, guid: 05a4970be9a44d6449d150b2f311231a, type: 3}
+    - {fileID: 8300000, guid: 4a68ac475ea09cd48bcda74ff928d59c, type: 3}
+    - {fileID: 8300000, guid: 786a15c8ae507644f83848640eb32005, type: 3}
+    group: 0
+    volume: 1.2
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.04
+    min: 2.6
+    max: 40
+    world: 1
+    occlude: 1
+    reflect: 1
+    limit: 4
+  - name: step_above_light
+    clips:
+    - {fileID: 8300000, guid: 6171be992d2d97b4a893830e391ce312, type: 3}
+    - {fileID: 8300000, guid: ae6711c2755dd1d4e918c45d3629d1a6, type: 3}
+    - {fileID: 8300000, guid: 2dafbac2cf606d846b8b031d8778a39a, type: 3}
+    - {fileID: 8300000, guid: 1c8b24b105a9dbe4594cf99f11ccaf35, type: 3}
+    group: 0
+    volume: 0.7
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.04
+    min: 2
+    max: 28
+    world: 1
+    occlude: 1
+    reflect: 1
+    limit: 4
+  - name: snowman_howl
+    clips:
+    - {fileID: 8300000, guid: c9cfe235586be8849a43a3eb7967b613, type: 3}
+    - {fileID: 8300000, guid: 1273f8a075d2c19478d44d9b356d74b2, type: 3}
+    - {fileID: 8300000, guid: b9cd2c81dbb177d439ded04f24d416da, type: 3}
+    group: 0
+    volume: 1.2
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.04
+    min: 3
+    max: 70
+    world: 1
+    occlude: 1
+    reflect: 0
+    limit: 1
+  - name: snow_burst
+    clips:
+    - {fileID: 8300000, guid: 06e32b1969804384f985a39fec506001, type: 3}
+    - {fileID: 8300000, guid: c31cc524a1729a6418a09fd115a287d2, type: 3}
+    - {fileID: 8300000, guid: bcd50619bbdfd8b4d93317baf3065c2d, type: 3}
+    group: 0
+    volume: 1.1
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.04
+    min: 2.5
+    max: 50
+    world: 1
+    occlude: 1
+    reflect: 0
+    limit: 2
+  - name: snow_roll
+    clips:
+    - {fileID: 8300000, guid: fac7e0b6b4c27f24d8b49d4cb1eedcda, type: 3}
+    - {fileID: 8300000, guid: b335f13a55619bf47a0c2873dc2d9289, type: 3}
+    group: 1
+    volume: 1
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0.01
+    min: 2
+    max: 45
+    world: 1
+    occlude: 1
+    reflect: 0
+    limit: 4
+  - name: shadow_pass
+    clips:
+    - {fileID: 8300000, guid: 55dbdefd6b5e09c43a7c17ad76c51359, type: 3}
+    - {fileID: 8300000, guid: 262c145f8ad562e43971eb913879dd6f, type: 3}
+    - {fileID: 8300000, guid: 20c81817fcac8374e99c5ef0ca3bef85, type: 3}
+    group: 0
+    volume: 0.9
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.06
+    min: 2.2
+    max: 34
+    world: 1
+    occlude: 1
+    reflect: 1
+    limit: 2
+  - name: whispers
+    clips:
+    - {fileID: 8300000, guid: fe35fbf4f580e90428ec3a489e35d4e8, type: 3}
+    - {fileID: 8300000, guid: 8bff3993f90bdef4cb76b69ff2675d9e, type: 3}
+    - {fileID: 8300000, guid: 11863fcc2d8f7fc4dbe20a87fc5581c2, type: 3}
+    group: 0
+    volume: 0.5
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.03
+    min: 0.6
+    max: 6
+    world: 1
+    occlude: 0
+    reflect: 0
+    limit: 1
+  - name: flies
+    clips:
+    - {fileID: 8300000, guid: 3b046ca5fa2dd804894c132e942c7497, type: 3}
+    - {fileID: 8300000, guid: 361225faf4354b34388ee6cba62170f0, type: 3}
+    group: 1
+    volume: 0.32
+    volumeJitter: 0
+    pitch: 1
+    pitchJitter: 0.01
+    min: 0.35
+    max: 5.5
+    world: 1
+    occlude: 1
+    reflect: 0
+    limit: 4
+  - name: lantern_on
+    clips:
+    - {fileID: 8300000, guid: b2e6fdee4f43f61488e0aa78f5f0c4a8, type: 3}
+    - {fileID: 8300000, guid: 113570c438ac0ba47bec69229e82e279, type: 3}
+    group: 0
+    volume: 0.5
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.04
+    min: 1
+    max: 12
+    world: 1
+    occlude: 1
+    reflect: 1
+    limit: 4
+  - name: lantern_off
+    clips:
+    - {fileID: 8300000, guid: 536b4e15142e7c247a292f5230db3039, type: 3}
+    - {fileID: 8300000, guid: e01fef782d2ee4647b0459321492ddfd, type: 3}
+    group: 0
+    volume: 0.45
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.04
+    min: 1
+    max: 12
+    world: 1
+    occlude: 1
+    reflect: 1
+    limit: 4
+  - name: cloth_brush
+    clips:
+    - {fileID: 8300000, guid: a9d20e02bd5e11046b02e3ad8802361c, type: 3}
+    - {fileID: 8300000, guid: f56e74f7459144b43b6b67f6a5b83e40, type: 3}
+    - {fileID: 8300000, guid: 6e080ecce318f0841b8ac28f4afcf431, type: 3}
+    group: 0
+    volume: 0.22
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.08
+    min: 0.8
+    max: 7
+    world: 1
+    occlude: 1
+    reflect: 0
+    limit: 4
+  - name: pencil
+    clips:
+    - {fileID: 8300000, guid: b7ffde9a5a064d54aaf6a08756d75e24, type: 3}
+    - {fileID: 8300000, guid: 799e0a2e60c3f2c48bc1cd5ca8eb42d6, type: 3}
+    - {fileID: 8300000, guid: 0ef7f6193a062e04795d7c9de29d1189, type: 3}
+    group: 0
+    volume: 0.32
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.05
+    min: 1
+    max: 10
+    world: 0
+    occlude: 1
+    reflect: 0
+    limit: 4
+  - name: journal_open
+    clips:
+    - {fileID: 8300000, guid: ac92716c49476874e9f590020f966a4d, type: 3}
+    - {fileID: 8300000, guid: 2e6b4883cd127254a8b640b5a58e7c3e, type: 3}
+    group: 0
+    volume: 0.4
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.04
+    min: 1
+    max: 10
+    world: 0
+    occlude: 1
+    reflect: 0
+    limit: 4
+  - name: journal_page
+    clips:
+    - {fileID: 8300000, guid: 0fdf076bf3cdfa14d81a5707fd521f75, type: 3}
+    - {fileID: 8300000, guid: ae31b16caca57a5428971dde87bb4d7d, type: 3}
+    - {fileID: 8300000, guid: c0de25edf1724534588f00cc05f8cabf, type: 3}
+    group: 0
+    volume: 0.4
+    volumeJitter: 0.12
+    pitch: 1
+    pitchJitter: 0.05
+    min: 1
+    max: 10
+    world: 0
+    occlude: 1
+    reflect: 0
+    limit: 4
   - name: stove
     clips:
     - {fileID: 8300000, guid: 7ff6f7fce8a0ce94f8f79bc0df640cba, type: 3}

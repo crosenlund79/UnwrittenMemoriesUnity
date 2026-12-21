@@ -15,6 +15,9 @@ Everything here is free to use commercially in Unity. Nothing was purchased.
 | Made for this project, U003 | `Assets/Art/Story` (map, calendar, drawings, dials, gift tag, footprints, mirror plate), from `Tools/make_story_textures.py` and the game's own forest | Project-owned | The map is an invented drawing that uses real place names; it is not traced from a published map. |
 | [Steam Audio 4.8.1](https://github.com/ValveSoftware/steam-audio) | `Assets/Plugins/SteamAudio` | Apache 2.0 | Unmodified. |
 | EB Garamond | Font | SIL OFL 1.1 | Licence text beside the font. |
+| [Kalam](https://github.com/google/fonts/tree/main/ofl/kalam) (Indian Type Foundry) | `Assets/Resources/Fonts/Kalam.ttf`, Claire's journal hand | SIL OFL 1.1 | Licence text beside the font (`Kalam-OFL.txt`). |
+| ElevenLabs, U004-R2 | Sound effects in `Assets/Audio/Generated/U003`: cloth brush, dog bark, door bump/knock/latch/slam/strain, flies, journal, lantern on/off, pencil, shadow pass, snow burst/roll, snowman howl, light steps and stomping overhead, whispers (raw takes in `Tools/audio_raw/u003`) | As ElevenLabs above | 1,506 credits of the approved 4,000. Sound effects only, no new voices. Listed in `audio_u003_manifest.csv`. |
+| Made for this project, U004-R2 | Journal paper, 14 pencil sketches and the window figure in `Assets/Resources/Journal` (`Tools/make_journal_art.py`); rag runner and rug, cushion weaves, cobwebs, dust mote and newsprint in `Assets/Art/Home` (`Tools/make_home_textures.py` and the builder); painted panel doors, cloth curtains and towels, flies, the dormer, built in code | Project-owned | |
 
 **Open question.** The old repository says the provenance of the recordings in its `assets/audio/_inbox` is held by the project owner. Most of those recordings left the project with the hospital in U003; what remains is in `Assets/Audio/Legacy` and `Derived`. Confirm those sources before a commercial release.
 
@@ -27,19 +30,25 @@ Used or kept in reserve. Assets that only the retired scenes used were removed i
 | [ArmChair_01](https://polyhaven.com/a/ArmChair_01) | model 2k | Kirill Sannikov |
 | [ClassicNightstand_01](https://polyhaven.com/a/ClassicNightstand_01) | model 1k | Kirill Sannikov |
 | [GothicBed_01](https://polyhaven.com/a/GothicBed_01) | model 2k | Kirill Sannikov |
+| [GothicCabinet_01](https://polyhaven.com/a/GothicCabinet_01) | model 1k | Kirill Sannikov |
+| [GothicCommode_01](https://polyhaven.com/a/GothicCommode_01) | model 1k | Kirill Sannikov |
 | [Rockingchair_01](https://polyhaven.com/a/Rockingchair_01) | model 1k | Jorge Camacho |
 | [adjustable_wrench](https://polyhaven.com/a/adjustable_wrench) | model 1k | Mateusz Sadek |
+| [alarm_clock_01](https://polyhaven.com/a/alarm_clock_01) | model 1k | Yann Kervran, James Ray Cock |
 | [asphalt_snow](https://polyhaven.com/a/asphalt_snow) | texture 2k | eye-candy.xyz |
+| [bananas](https://polyhaven.com/a/bananas) | model 1k | Alexander Shulha |
 | [bark_debris_01](https://polyhaven.com/a/bark_debris_01) | model 1k | Greg Zaal, Jenelle van Heerden |
 | [barrel_stove](https://polyhaven.com/a/barrel_stove) | model 2k | MP |
 | [bench_vice_01](https://polyhaven.com/a/bench_vice_01) | model 1k | Antanas Kep, Yann Kervran |
 | [book_encyclopedia_set_01](https://polyhaven.com/a/book_encyclopedia_set_01) | model 1k | John Malcolm |
 | [boulder_01](https://polyhaven.com/a/boulder_01) | model 2k | Rico Cilliers |
 | [brass_candleholders](https://polyhaven.com/a/brass_candleholders) | model 1k | Tina |
+| [brass_goblets](https://polyhaven.com/a/brass_goblets) | model 1k | Tina |
 | [brass_pan_01](https://polyhaven.com/a/brass_pan_01) | model 1k | Rico Cilliers |
 | [brown_mud_leaves_01](https://polyhaven.com/a/brown_mud_leaves_01) | texture 2k | Rob Tuytel |
 | [caged_hanging_light](https://polyhaven.com/a/caged_hanging_light) | model 1k | Ulan Cabanilla |
 | [cardboard_box_01](https://polyhaven.com/a/cardboard_box_01) | model 1k | Rahul Chaudhary |
+| [carrot_cake](https://polyhaven.com/a/carrot_cake) | model 1k | Greg Zaal, James Ray Cock |
 | [carved_wooden_elephant](https://polyhaven.com/a/carved_wooden_elephant) | model 1k | Greg Zaal |
 | [carved_wooden_plate](https://polyhaven.com/a/carved_wooden_plate) | model 1k | Jan Martens |
 | [ceramic_vase_01](https://polyhaven.com/a/ceramic_vase_01) | model 1k | James Ray Cock |
@@ -48,6 +57,7 @@ Used or kept in reserve. Assets that only the retired scenes used were removed i
 | [clipboard](https://polyhaven.com/a/clipboard) | model 1k | ProgrammerOnCoffee |
 | [concrete_floor_worn_001](https://polyhaven.com/a/concrete_floor_worn_001) | texture 2k | Dimitrios Savva, Rico Cilliers |
 | [cotton_jersey](https://polyhaven.com/a/cotton_jersey) | texture 2k | Rico Cilliers, colormass |
+| [croissant](https://polyhaven.com/a/croissant) | model 1k | Greg Zaal, Dario Barresi |
 | [cross_pein_hammer](https://polyhaven.com/a/cross_pein_hammer) | model 1k | Tics |
 | [damaged_plaster](https://polyhaven.com/a/damaged_plaster) | texture 2k | Amal Kumar |
 | [dark_wood](https://polyhaven.com/a/dark_wood) | texture 2k | Dario Barresi, Dimitrios Savva, Rico Cilliers |
@@ -62,6 +72,7 @@ Used or kept in reserve. Assets that only the retired scenes used were removed i
 | [dustpan](https://polyhaven.com/a/dustpan) | model 1k | Balen |
 | [electric_stove](https://polyhaven.com/a/electric_stove) | model 2k | Kuutti Siitonen |
 | [fancy_picture_frame_01](https://polyhaven.com/a/fancy_picture_frame_01) | model 1k | Rico Cilliers, Rob Tuytel |
+| [fancy_picture_frame_02](https://polyhaven.com/a/fancy_picture_frame_02) | model 1k | Rob Tuytel, Rico Cilliers |
 | [fern_02](https://polyhaven.com/a/fern_02) | model 1k | Rico Cilliers, Rob Tuytel |
 | [fir_sapling](https://polyhaven.com/a/fir_sapling) | model 1k | Rico Cilliers, Rob Tuytel |
 | [fir_sapling_medium](https://polyhaven.com/a/fir_sapling_medium) | model 1k | Rico Cilliers, Rob Tuytel |
@@ -73,6 +84,7 @@ Used or kept in reserve. Assets that only the retired scenes used were removed i
 | [football](https://polyhaven.com/a/football) | model 1k | Amal Kumar |
 | [forest_leaves_03](https://polyhaven.com/a/forest_leaves_03) | texture 2k | Dimitrios Savva, Rob Tuytel |
 | [forrest_ground_01](https://polyhaven.com/a/forrest_ground_01) | texture 2k | Rob Tuytel |
+| [garden_gloves_01](https://polyhaven.com/a/garden_gloves_01) | model 1k | Satyaki Mandal |
 | [garden_gnome](https://polyhaven.com/a/garden_gnome) | model 1k | Bhargav Kubal |
 | [grass_medium_01](https://polyhaven.com/a/grass_medium_01) | model 1k | Rico Cilliers, Rob Tuytel |
 | [grass_medium_02](https://polyhaven.com/a/grass_medium_02) | model 1k | Rico Cilliers |
@@ -83,14 +95,18 @@ Used or kept in reserve. Assets that only the retired scenes used were removed i
 | [handsaw_wood](https://polyhaven.com/a/handsaw_wood) | model 1k | Konrad Szałankiewicz |
 | [hanging_picture_frame_01](https://polyhaven.com/a/hanging_picture_frame_01) | model 1k | James Ray Cock |
 | [hanging_picture_frame_02](https://polyhaven.com/a/hanging_picture_frame_02) | model 1k | James Ray Cock |
+| [hanging_picture_frame_03](https://polyhaven.com/a/hanging_picture_frame_03) | model 1k | James Ray Cock |
 | [hessian_230](https://polyhaven.com/a/hessian_230) | texture 2k | Rico Cilliers, colormass |
 | [industrial_wall_lamp](https://polyhaven.com/a/industrial_wall_lamp) | model 1k | Kuutti Siitonen |
 | [jug_01](https://polyhaven.com/a/jug_01) | model 1k | Kuutti Siitonen |
 | [kloppenheim_02_puresky](https://polyhaven.com/a/kloppenheim_02_puresky) | hdri 4k | Greg Zaal, Jarod Guest |
 | [knitted_fleece](https://polyhaven.com/a/knitted_fleece) | texture 2k | Rico Cilliers, colormass |
 | [korean_fire_extinguisher_01](https://polyhaven.com/a/korean_fire_extinguisher_01) | model 1k | UM JOORIN |
+| [lemon](https://polyhaven.com/a/lemon) | model 1k | Kuutti Siitonen |
 | [linoleum_brown](https://polyhaven.com/a/linoleum_brown) | texture 2k | Rob Tuytel |
+| [long_life_food](https://polyhaven.com/a/long_life_food) | model 1k | Mia Pecina Zorko |
 | [long_white_tiles](https://polyhaven.com/a/long_white_tiles) | texture 2k | Jenelle van Heerden, Sergej Majboroda |
+| [mantel_clock_01](https://polyhaven.com/a/mantel_clock_01) | model 1k | Yann Kervran, Rico Cilliers |
 | [medical_box](https://polyhaven.com/a/medical_box) | model 1k | Ulan Cabanilla |
 | [metal_jerrycan_green](https://polyhaven.com/a/metal_jerrycan_green) | model 1k | Ulan Cabanilla |
 | [metal_jug](https://polyhaven.com/a/metal_jug) | model 1k | Anzor Lezhava |
@@ -112,7 +128,9 @@ Used or kept in reserve. Assets that only the retired scenes used were removed i
 | [painted_wooden_cabinet](https://polyhaven.com/a/painted_wooden_cabinet) | model 2k | Kirill Sannikov |
 | [painted_wooden_cabinet_02](https://polyhaven.com/a/painted_wooden_cabinet_02) | model 2k | Kirill Sannikov |
 | [painted_wooden_chair_01](https://polyhaven.com/a/painted_wooden_chair_01) | model 1k | Kuutti Siitonen |
+| [painted_wooden_nightstand](https://polyhaven.com/a/painted_wooden_nightstand) | model 1k | Kirill Sannikov |
 | [painted_wooden_shelves](https://polyhaven.com/a/painted_wooden_shelves) | model 1k | Kirill Sannikov |
+| [painted_wooden_stool](https://polyhaven.com/a/painted_wooden_stool) | model 1k | Kirill Sannikov |
 | [painted_wooden_table](https://polyhaven.com/a/painted_wooden_table) | model 1k | Kirill Sannikov |
 | [pine_bark](https://polyhaven.com/a/pine_bark) | texture 2k | Dimitrios Savva |
 | [pine_roots](https://polyhaven.com/a/pine_roots) | model 2k | Rob Tuytel |
@@ -136,6 +154,7 @@ Used or kept in reserve. Assets that only the retired scenes used were removed i
 | [round_spectacles](https://polyhaven.com/a/round_spectacles) | model 1k | Sean Buckley |
 | [rubber_boots](https://polyhaven.com/a/rubber_boots) | model 1k | L |
 | [rubber_duck_toy](https://polyhaven.com/a/rubber_duck_toy) | model 1k | Plat251 |
+| [russian_food_cans_01](https://polyhaven.com/a/russian_food_cans_01) | model 1k | Kosan Aziz |
 | [rusted_spade_01](https://polyhaven.com/a/rusted_spade_01) | model 1k | Blemonade |
 | [rustic_stone_wall](https://polyhaven.com/a/rustic_stone_wall) | texture 2k | Dimitrios Savva |
 | [shrub_01](https://polyhaven.com/a/shrub_01) | model 1k | Rico Cilliers |
@@ -152,8 +171,10 @@ Used or kept in reserve. Assets that only the retired scenes used were removed i
 | [sofa_02](https://polyhaven.com/a/sofa_02) | model 1k | Kirill Sannikov |
 | [square_tiles_03](https://polyhaven.com/a/square_tiles_03) | texture 2k | Charlotte Baglioni |
 | [standing_picture_frame_01](https://polyhaven.com/a/standing_picture_frame_01) | model 1k | James Ray Cock |
+| [standing_picture_frame_02](https://polyhaven.com/a/standing_picture_frame_02) | model 1k | James Ray Cock |
 | [stationery_supplies](https://polyhaven.com/a/stationery_supplies) | model 1k | Mateusz Sadek |
 | [stone_01](https://polyhaven.com/a/stone_01) | model 1k | Dario Barresi, Rico Cilliers |
+| [strawberry_chocolate_cake](https://polyhaven.com/a/strawberry_chocolate_cake) | model 1k | Kuutti Siitonen |
 | [tea_set_01](https://polyhaven.com/a/tea_set_01) | model 1k | James Ray Cock, Jurita Burger, Rico Cilliers |
 | [terry_cloth](https://polyhaven.com/a/terry_cloth) | texture 2k | Rico Cilliers, colormass |
 | [throw_pillows_01](https://polyhaven.com/a/throw_pillows_01) | model 1k | Serhii Khromov |
@@ -167,6 +188,7 @@ Used or kept in reserve. Assets that only the retired scenes used were removed i
 | [vintage_oil_lamp](https://polyhaven.com/a/vintage_oil_lamp) | model 1k | Monsta3D |
 | [vintage_suitcase](https://polyhaven.com/a/vintage_suitcase) | model 1k | Maximilian Schuster |
 | [vintage_telephone_wall_clock](https://polyhaven.com/a/vintage_telephone_wall_clock) | model 1k | Adrian C |
+| [vintage_wooden_drawer_01](https://polyhaven.com/a/vintage_wooden_drawer_01) | model 1k | James Ray Cock |
 | [wall_clock](https://polyhaven.com/a/wall_clock) | model 1k | PierreB3D |
 | [weathered_brown_planks](https://polyhaven.com/a/weathered_brown_planks) | texture 2k | Dimitrios Savva, Rico Cilliers |
 | [weathered_planks](https://polyhaven.com/a/weathered_planks) | texture 2k | Dario Barresi, Dimitrios Savva |
@@ -187,6 +209,7 @@ Used or kept in reserve. Assets that only the retired scenes used were removed i
 | [wooden_broom](https://polyhaven.com/a/wooden_broom) | model 1k | Balen |
 | [wooden_bucket_01](https://polyhaven.com/a/wooden_bucket_01) | model 1k | James Ray Cock |
 | [wooden_bucket_02](https://polyhaven.com/a/wooden_bucket_02) | model 1k | James Ray Cock |
+| [wooden_candlestick](https://polyhaven.com/a/wooden_candlestick) | model 1k | Josh Dean |
 | [wooden_crate_01](https://polyhaven.com/a/wooden_crate_01) | model 1k | James Ray Cock |
 | [wooden_cutting_board](https://polyhaven.com/a/wooden_cutting_board) | model 1k | Kuutti Siitonen |
 | [wooden_display_shelves_01](https://polyhaven.com/a/wooden_display_shelves_01) | model 1k | James Ray Cock |
@@ -198,3 +221,4 @@ Used or kept in reserve. Assets that only the retired scenes used were removed i
 | [wool_boucle](https://polyhaven.com/a/wool_boucle) | texture 2k | Rico Cilliers, colormass |
 | [worn_metal_rack](https://polyhaven.com/a/worn_metal_rack) | model 2k | Luca B |
 | [worn_tile_floor](https://polyhaven.com/a/worn_tile_floor) | texture 2k | Dimitrios Savva |
+| [yellow_onion](https://polyhaven.com/a/yellow_onion) | model 1k | Kuutti Siitonen |

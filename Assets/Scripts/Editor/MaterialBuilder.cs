@@ -74,7 +74,7 @@ namespace UnwrittenMemories.EditorTools
                 foreach (var m in AssetDatabase.LoadAllAssetsAtPath(p).OfType<Material>().Select(x => x.name).Concat(Names(p)).Distinct().ToList())
                 {
                     string n = System.Text.RegularExpressions.Regex.Replace(m, @"\.\d{3}$", ""); if (n == "fir_tree_01_trunk_c") n = "fir_tree_01_trunk_b";
-                    var t = Find(n); if (!t) { Debug.LogWarning($"{p}: no material {n}"); continue; }
+                    var t = Find(n) ?? Find(m); if (!t) { Debug.LogWarning($"{p}: no material {n}"); continue; }
                     var id = new AssetImporter.SourceAssetIdentifier(typeof(Material), m);
                     if (imp.GetExternalObjectMap().TryGetValue(id, out var cur) && cur == t) continue;
                     imp.AddRemap(id, t); dirty = true;

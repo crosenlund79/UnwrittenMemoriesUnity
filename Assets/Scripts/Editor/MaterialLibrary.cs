@@ -129,7 +129,7 @@ ski_pole|-|A88C58|1|.7|0|0";
             var mir = Simple("mirror_old", "@mirror", "FFFFFF", 1, 1, 1, .4f); mir.SetTextureScale("_BaseColorMap", new Vector2(1 / .46f, 1 / .66f)); mir.SetTextureOffset("_BaseColorMap", new Vector2(.5f, 0)); Done(mir);
             // everything that has lain outside wears the snow of the foliage shader
             foreach (var rn in new[] { "tree_stump_01", "tree_stump_02", "rock_moss_set_01", "rock_moss_set_02", "boulder_01", "boulder_02", "namaqualand_boulder_02", "dry_branches_medium_01", "dead_tree_trunk", "dead_tree_trunk_02", "stone_01" }) { var k = MaterialBuilder.Find(rn); if (!k) continue; k.shader = Shader.Find("Unwritten/Foliage"); k.SetColor("_BaseColor", new Color(.50f, .52f, .56f)); k.SetFloat("_Anisotropy", -1); k.DisableKeyword("_WIND_HEIGHT"); Done(k); }   // -1: no wind moves it
-            Cabin(); Refinement();
+            Cabin(); Refinement(); Home();
             Emissive("bulb_warm", new Color(1f, .62f, .32f), 260); Emissive("bulb_cold", new Color(.80f, .93f, .86f), 900); Emissive("opal_glass", new Color(1f, .83f, .60f), 24); Emissive("opal_glass_off", Color.white, 0); Emissive("fire", new Color(1f, .36f, .10f), 46);
             var sh = Simple("lampshade", "hessian_230", "D9B98A", 5, .2f, 0, .8f); sh.SetColor("_EmissiveColor", new Color(1f, .56f, .26f) * 13); sh.SetTexture("_EmissiveColorMap", T(S + "hessian_230_BaseColor.jpg")); TwoSided("lampshade"); Done(sh);
             Simple("void_black", "-", "040404", 1, 0, 0, 0); Emissive("tube_cold", new Color(.86f, .95f, 1f), 2600); Simple("tube_dead", "-", "B9B8AE", 1, .7f, 0, 0);
@@ -209,6 +209,20 @@ ski_pole|-|A88C58|1|.7|0|0";
             foreach (var (n, t) in new[] { ("doll_dress", "print_cotton"), ("wool_plaid", "plaid_wool") }) { var m = Simple(n, n == "doll_dress" ? "cotton_jersey" : "poly_wool_herringbone", "E6E2DA", 4.2f, .2f, 0, 1); m.SetTexture("_BaseColorMap", T(Y + t + ".jpg")); Done(m); TwoSided(n); }
             var s = MaterialBuilder.Get(C + "tendril.mat"); s.shader = Shader.Find("HDRP/Decal"); s.SetTexture("_BaseColorMap", T(Y + "tendril.png")); s.SetColor("_BaseColor", Color.white); s.SetFloat("_AffectAlbedo", 1); s.SetFloat("_AffectNormal", 0); s.SetFloat("_AffectSmoothness", 1); s.SetFloat("_AffectMetal", 0); s.SetFloat("_AffectAO", 0); s.SetFloat("_Smoothness", .05f); s.SetFloat("_DrawOrder", 5); s.enableInstancing = true; HDMaterial.ValidateMaterial(s); EditorUtility.SetDirty(s);
             var mf = MaterialBuilder.Find("mirror_forest"); mf.SetTexture("_UnlitColorMap", null); mf.SetColor("_UnlitColor", new Color(.002f, .003f, .003f)); Done(mf);   // the picture is live: until it is, the glass is dark
+        }
+
+        /// U004-R2: the colours of a home (cream, sage, Nordic red), woven textiles, and what a closed-up house gathers.
+        static void Home()
+        {
+            const string H = "Assets/Art/Home/";
+            Simple("paint_door_cream", "@enamel_cream", "E2D9C4", 1, .5f, 0, .35f); Simple("paint_door_sage", "@enamel_green", "A9B49E", 1, .5f, 0, .35f); Simple("paint_door_red", "@enamel_cream", "8A2F27", 1, .45f, 0, .35f); Simple("paint_door_blue", "@enamel_cream", "5E7182", 1, .45f, 0, .35f);
+            Simple("wall_cream", "wood_planks", "D3C7AC", .5f, .45f, 0, 1.0f); Simple("wall_sage", "wood_planks", "98A68E", .5f, .45f, 0, 1.0f); Simple("wall_red", "wood_planks", "8C3A30", .5f, .4f, 0, 1.0f);
+            Simple("wood_dark", "dark_wood", "6A4A36", 1, .45f, 0, 1); Simple("wood_light", "raw_wooden_floor_01", "D8BC94", 1, .45f, 0, 1); Simple("brass_knob", "@steel", "B8954E", 1, .75f, 1, .2f);
+            Simple("plastic_blue", "-", "3D6A8E", 1, .55f, 0, 0); Simple("plastic_green", "-", "5E8C6A", 1, .55f, 0, 0); Simple("plastic_white", "-", "E6E2D8", 1, .55f, 0, 0); Simple("bristle", "-", "EDEAE0", 1, .2f, 0, 0); var np = Simple("newsprint", "-", "FFFFFF", 1, .15f, 0, 0); np.SetTexture("_BaseColorMap", T(H + "newsprint.png")); Done(np); Simple("china_white", "@porcelain", "F0EDE4", 1, .85f, 0, .2f); Simple("cutlery", "@steel", "D6D6D2", 1, .8f, 1, .2f); Simple("wicker", "hessian_230", "B08C58", 2.5f, .25f, 0, 1.4f); Simple("cardboard", "-", "A8865A", 1, .2f, 0, 0); Simple("fly_body", "-", "080807", 1, .7f, 0, 0);
+            foreach (var (n, t, tile) in new[] { ("runner_rag", "runner_rag", 1f), ("rug_rag", "rug_rag", 1f), ("cushion_red", "cushion_weave", 2f), ("cushion_sage", "cushion_sage", 2f) }) { var m = Simple(n, "-", "FFFFFF", 1, .18f, 0, 0); m.SetTexture("_BaseColorMap", T(H + t + ".png")); m.SetTextureScale("_BaseColorMap", Vector2.one * tile); m.SetTexture("_NormalMap", T(S + "rough_linen_Normal.jpg")); m.SetFloat("_NormalScale", .9f); Done(m); TwoSided(n); }
+            foreach (var w in new[] { "cobweb_a", "cobweb_b" }) { var m = New(w); HDMaterial.SetSurfaceType(m, true); m.SetFloat("_BlendMode", 0); m.SetTexture("_BaseColorMap", T(H + w + ".png")); m.SetColor("_BaseColor", new Color(.75f, .75f, .72f, .55f)); m.SetFloat("_Smoothness", .3f); m.SetFloat("_DoubleSidedEnable", 1); Done(m); m.SetShaderPassEnabled("ShadowCaster", false); }
+            var d = New("dust_mote"); HDMaterial.SetSurfaceType(d, true); d.SetFloat("_BlendMode", 1); d.SetTexture("_BaseColorMap", T(H + "dust_mote.png")); d.SetColor("_BaseColor", new Color(1f, .95f, .86f, .5f)); d.SetFloat("_Smoothness", 0); d.SetFloat("_DoubleSidedEnable", 1); Done(d); d.SetShaderPassEnabled("ShadowCaster", false);
+            var sr = New("shade_rise", "HDRP/Unlit"); HDMaterial.SetSurfaceType(sr, true); sr.SetTexture("_UnlitColorMap", T("Assets/Resources/Journal/shade_rise.png")); sr.SetColor("_UnlitColor", new Color(0, 0, 0, .92f)); sr.SetFloat("_DoubleSidedEnable", 1); Done(sr);
         }
         static void Decal(string d)
         {
