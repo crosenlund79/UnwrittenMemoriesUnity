@@ -5,6 +5,14 @@ Statuses: Proposed -> Approved -> In progress -> Delivered -> Accepted (or Rejec
 
 ## Current
 
+### Bring Claire to Life - character feasibility prototype
+- Branch: `prototype/claire-character` (from `milestone/u004-refinement-2`; not merged). A prototype, not a story milestone and not a release.
+- Status: Delivered 2026-12-23 for the owner's playtest: local build `C:\FrogBox\Builds\UnwrittenMemories\ClairePrototype`. Awaiting feedback.
+- Scope: Claire as a physical person in the existing cabin: Elena 9 HD (Genesis 9) with the owner's fixed configuration, first and third person on V, eleven expressions, blinking, eye tracking, lip-sync groundwork, natural movement, developer controls, a local Windows build. Details: `Docs/CLAIRE_PROTOTYPE.md`.
+- The canonical rule that Claire has no visible body is lifted for this prototype only.
+- Out of scope: story, horror events, layout, controls and graphics settings of the game; alternatives to the configuration; purchases; any distribution. Daz content stays local and out of Git.
+- Acceptance: the owner plays the local build and judges both views, face, movement, clothing and hair.
+
 ### U004 Refinement 2 - The Illusion of Home
 - Branch: `milestone/u004-refinement-2` (from `milestone/u004-refinement`; not merged into `main`). Not U005: no new story.
 - Status: Delivered as pre-release `u004-r2` (version 0.3.2-U004-R2) for developer playtesting. Not creatively approved or accepted yet.

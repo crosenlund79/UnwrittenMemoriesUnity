@@ -205,3 +205,8 @@ CLAUDE.local.md
 *.jks
 *.ulf
 # <<< FrogBox Unity Pack <<<
+
+# Claire prototype: Daz content and everything derived from it is proprietary (Daz EULA).
+# It must never be committed, also not through LFS. Rebuild it locally: Docs/CLAIRE_PROTOTYPE.md
+/Assets/DazLocal/
+/Assets/DazLocal.meta

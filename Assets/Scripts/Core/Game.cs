@@ -42,7 +42,7 @@ namespace UnwrittenMemories
 
         IEnumerator Travel(PlayMode mode)
         {
-            Busy = true; Time.timeScale = 1; UI.CloseAll(); if (PlayerController.I) PlayerController.I.Locked = true;
+            Busy = true; if (Unsaved) { Unsaved = false; State = GameState.Load(); } Time.timeScale = 1; UI.CloseAll(); if (PlayerController.I) PlayerController.I.Locked = true;
             Sound.I.FadeWorld(0, .9f); yield return UI.Fade(1, .9f);
             Dialogue.I.Clear(); Sound.I.StopAll();                                  // every voice ends before its scene does
             yield return new WaitForSecondsRealtime(.35f); yield return SceneManager.LoadSceneAsync("Transit", LoadSceneMode.Single);
@@ -55,10 +55,12 @@ namespace UnwrittenMemories
             Busy = false; Sound.I.FadeWorld(1, 2.5f); yield return UI.Fade(0, mode == PlayMode.Menu ? 3.2f : 2.2f);
         }
 
+        /// Set while something other than her evening is being played (the character prototype): nothing is written, and leaving it reads her own evening back.
+        public bool Unsaved { get; set; }
         /// Keeps the place and the hour, so Continue wakes up where she was.
         public void Remember()
         {
-            if (Mode != PlayMode.Story || !State.started || Holding) return; var p = PlayerController.I; if (p && !p.Locked && Property && Property.evening.forest.Keep(out var at, out float yaw)) { State.at = at; State.yaw = yaw; State.placed = true; }
+            if (Unsaved || Mode != PlayMode.Story || !State.started || Holding) return; var p = PlayerController.I; if (p && !p.Locked && Property && Property.evening.forest.Keep(out var at, out float yaw)) { State.at = at; State.yaw = yaw; State.placed = true; }
             if (HouseTime.I) State.minutes = HouseTime.I.Minutes; State.Save();
         }
         void OnApplicationQuit() => Remember();

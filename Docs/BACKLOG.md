@@ -31,3 +31,5 @@ Findings recorded during approved work. An entry here is never permission to imp
 | 2026-12-21 | The hidden room (cupboard under the stairs) only opens onto its own small space; the basement and its story remain U006 work. The developer unlock is for inspection only. | U004-R2 |
 | 2026-12-21 | Proximity cloth covers towels and curtains. Coats on the hall hooks are still rigid models; cloth coats would need new meshes. | U004-R2 |
 | 2026-12-21 | ElevenLabs: 2,494 of the approved 4,000 R2 credits are unused. | U004-R2 |
+| 2026-12-23 | Claire prototype: strand-like hair, motion captured for this character, real lip-sync (timed mouth shapes) and hands that reach for doors and switches would be the next steps if she gets a body in the game. | Claire prototype |
+| 2026-12-23 | Claire prototype: Daz content needs Interactive Licenses before any distribution. The licence of each item (Elena 9 HD, Megan hair, brows, trousers, boots) has to be checked one by one. | Claire prototype |

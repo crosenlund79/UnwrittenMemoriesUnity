@@ -1,6 +1,6 @@
 # Asset register
 
-Everything here is free to use commercially in Unity. Nothing was purchased.
+Everything in this repository is free to use commercially in Unity. Nothing was purchased for it.
 
 | Source | What | Licence | Notes |
 |---|---|---|---|
@@ -14,6 +14,8 @@ Everything here is free to use commercially in Unity. Nothing was purchased.
 | Made for this project, U004-R1 | 22 new kit models (stove, beds, soft toys, doll, shoes, skis, woodpile, lamps and more) from `Tools/blender/kit_refinement.py`; `tendril`, `print_cotton`, `plaid_wool` in `Assets/Art/Story` from `Tools/make_refinement_textures.py` | Project-owned | |
 | Made for this project, U003 | `Assets/Art/Story` (map, calendar, drawings, dials, gift tag, footprints, mirror plate), from `Tools/make_story_textures.py` and the game's own forest | Project-owned | The map is an invented drawing that uses real place names; it is not traced from a published map. |
 | [Steam Audio 4.8.1](https://github.com/ValveSoftware/steam-audio) | `Assets/Plugins/SteamAudio` | Apache 2.0 | Unmodified. |
+| [Universal Animation Library](https://quaternius.com) (Quaternius) | `Assets/Animation/Claire/UAL1_Standard_RM.fbx`: idle, walk, jog, crouch, sit. Claire prototype | CC0 1.0 | Licence text beside it. `Hands_Relaxed.anim` is project-owned. |
+| Daz 3D and its artists, Claire prototype | Elena 9 HD, Megan Straight Hair, Card Brows 06, Genesis 9 Eyelashes, base shirt, Viking trousers, Worker boots, G9 Iris 09 | Daz EULA. **Not in this repository and not distributable** without Interactive Licenses | Local only, in the git-ignored `Assets/DazLocal`. See `CLAIRE_PROTOTYPE.md`. |
 | EB Garamond | Font | SIL OFL 1.1 | Licence text beside the font. |
 | [Kalam](https://github.com/google/fonts/tree/main/ofl/kalam) (Indian Type Foundry) | `Assets/Resources/Fonts/Kalam.ttf`, Claire's journal hand | SIL OFL 1.1 | Licence text beside the font (`Kalam-OFL.txt`). |
 | ElevenLabs, U004-R2 | Sound effects in `Assets/Audio/Generated/U003`: cloth brush, dog bark, door bump/knock/latch/slam/strain, flies, journal, lantern on/off, pencil, shadow pass, snow burst/roll, snowman howl, light steps and stomping overhead, whispers (raw takes in `Tools/audio_raw/u003`) | As ElevenLabs above | 1,506 credits of the approved 4,000. Sound effects only, no new voices. Listed in `audio_u003_manifest.csv`. |

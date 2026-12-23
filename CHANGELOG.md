@@ -3,6 +3,7 @@
 Game versions (`bundleVersion`) per `.frogbox/docs/CONVENTIONS.md`. Newest first.
 
 ## [Unreleased]
+- Character feasibility prototype (branch `prototype/claire-character`, local build only, no release): Claire as a physical person in the cabin, first and third person on V, eleven expressions, blinking, eye tracking, speech groundwork, sitting, developer panel. See `Docs/CLAIRE_PROTOTYPE.md`. The game itself plays as before; `Game` only gained an `Unsaved` flag that the prototype uses.
 
 ## 0.3.2-U004-R2 - 2026-12-21 (pre-release `u004-r2`, awaiting developer playtesting)
 - U004 Refinement 2, "The Illusion of Home": `Docs/U004_REFINEMENT_2.md`.
